@@ -5,6 +5,8 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;background:#f6f4ef;color:#1e2a32}
+body.embedded .topbar{display:none}
+body.embedded .wrap{padding-top:22px}
 .topbar{position:sticky;top:0;z-index:10;background:rgba(246,244,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e3ded2}
 .topbar-in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
 .topbar a{text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
@@ -38,4 +40,5 @@ h1{font-size:30px;line-height:1.35;letter-spacing:.3px;margin-bottom:8px}
 <div class="page"><img src="pages/p-5.jpg" alt="第 5 页" loading="lazy"><p class="pageno">5 / 6</p></div>
 <div class="page"><img src="pages/p-6.jpg" alt="第 6 页" loading="lazy"><p class="pageno">6 / 6</p></div>
 </div>
+<script>if(window.self!==window.top)document.body.classList.add('embedded');</script>
 </body></html>
