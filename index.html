@@ -1,65 +1,94 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黄文艳 - 简历</title>
+<title>黄文艳 - 简历与作品集</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f4f7f9; color: #1e2a32; }
+body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f6f4ef; color: #1e2a32; }
 .shell { min-height: 100vh; }
-.list { max-width: 960px; margin: 0 auto; padding: 30px 20px 36px; }
-header { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
-header h1 { font-size: 28px; letter-spacing: .5px; background: #d4e8dc; color: #176b5b; padding: 8px 24px; border-radius: 999px; white-space: nowrap; }
-header p { font-size: 14px; color: #5a6b70; }
-.item { --accent: #176b5b; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease, transform .3s ease, box-shadow .3s ease; }
-@keyframes card-float { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(-8px); } }
-.item:hover { animation: card-float 2.4s ease-in-out infinite; box-shadow: 0 14px 30px rgba(23, 107, 91, .18); border-color: var(--accent); }
-.item[data-doc="main"] { --accent: #176b5b; }
-.item[data-doc="playbook"] { --accent: #C97B3F; }
-.item[data-doc="main"] .chip { background: #d4e8dc; color: #176b5b; }
-.item[data-doc="main"] .tags { color: #5da88a; }
-.item[data-doc="main"] .primary { background: #d4e8dc; color: #176b5b; }
-.item[data-doc="main"] .ghost { border-color: #8fc7ab; color: #176b5b; }
-.item.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.item-main { flex: 1; min-width: 0; }
-.chip { display: inline-block; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
-.item h2 { font-size: 20px; margin-bottom: 4px; }
+.list { max-width: 1240px; margin: 0 auto; padding: 52px 28px 64px; }
+
+/* ---------- header ---------- */
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 2px solid #1e2a32; margin-bottom: 40px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 4px; color: #176b5b; margin-bottom: 12px; }
+header h1 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; font-size: 46px; font-weight: 700; letter-spacing: 1px; line-height: 1.15; }
+header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: italic; letter-spacing: 2px; color: #7a857f; margin-top: 8px; }
+.head-side { text-align: right; font-size: 14px; line-height: 1.9; color: #3f514d; padding-bottom: 4px; }
+.head-side .name { font-size: 17px; font-weight: 700; color: #1e2a32; letter-spacing: 2px; }
+
+/* ---------- two columns ---------- */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+.col-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+.col-no { font-family: Georgia, 'Songti SC', serif; font-style: italic; font-size: 30px; color: var(--col-accent); }
+.col-head h2 { font-size: 22px; letter-spacing: 2px; white-space: nowrap; }
+.col-head .col-en { font-family: Georgia, serif; font-style: italic; font-size: 14px; letter-spacing: 1.5px; color: #9aa39d; white-space: nowrap; }
+.col-head::after { content: ''; flex: 1; border-top: 1px solid #d8d2c2; transform: translateY(-5px); }
+.col-resume { --col-accent: #176b5b; }
+.col-portfolio { --col-accent: #2456a6; }
+
+/* ---------- cards ---------- */
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 16px; overflow: hidden; margin-bottom: 22px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
+.item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
+.item[data-doc="litho-brief"] { --accent: #2456a6; --soft: #e3ebf7; }
+.item[data-doc="litho-article"] { --accent: #1d6f8e; --soft: #e0eef3; }
+.item[data-doc="douyin-report"] { --accent: #a8741a; --soft: #f7ecd4; }
+.item.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.thumb { display: block; width: 100%; aspect-ratio: 16 / 8.2; object-fit: cover; object-position: top center; background: #eef0ee; border-bottom: 1px solid #eee9db; }
+.thumb-portrait { object-fit: contain; object-position: center; padding: 14px 0 0; }
+.item-body { padding: 18px 22px 20px; }
+.chip { display: inline-block; background: var(--soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 9px; }
+.item h3 { font-size: 19px; line-height: 1.4; margin-bottom: 5px; }
 .tags { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-.desc { font-size: 14px; line-height: 1.6; color: #3f514d; }
-.item-actions { display: flex; gap: 10px; flex: none; flex-wrap: nowrap; min-width: 320px; }
-.item-actions a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
-.shell.viewing .item-actions a { flex: 1 1 0; text-align: center; }
+.desc { font-size: 14px; line-height: 1.65; color: #3f514d; }
+.item-actions { display: flex; gap: 9px; margin-top: 16px; flex-wrap: wrap; }
+.item-actions a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 9px 16px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
+.item-actions a:hover { filter: brightness(1.07); }
 .primary { background: var(--accent); color: #fff; }
-.ghost { border: 1.5px solid var(--accent); color: var(--accent); }
+.ghost { border: 1.5px solid var(--accent); color: var(--accent); background: #fff; }
+
+/* ---------- viewer (desktop split) ---------- */
 .viewer { display: none; }
 .shell.viewing { display: flex; }
-.shell.viewing .list { flex: 0 0 420px; max-width: none; margin: 0; }
-.shell.viewing .list { padding-top: 16px; padding-bottom: 20px; }
-.shell.viewing header { margin-bottom: 12px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; cursor: pointer; }
+.shell.viewing .list { flex: 0 0 400px; max-width: none; margin: 0; padding: 22px 20px 28px; }
+.shell.viewing header { margin-bottom: 24px; padding-bottom: 16px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; cursor: pointer; }
+.shell.viewing header h1 { font-size: 30px; }
+.shell.viewing .head-side { display: none; }
+.shell.viewing .columns { grid-template-columns: 1fr; gap: 8px; }
+.shell.viewing .col-head { margin-bottom: 12px; }
+.shell.viewing .thumb, .shell.viewing .desc { display: none; }
 .shell.viewing .item:not(.active) { filter: blur(2px); opacity: .55; cursor: pointer; }
-.shell.viewing .item { flex-direction: column; align-items: stretch; gap: 0; padding: 14px 20px; margin-bottom: 10px; }
-.shell.viewing .chip { margin-bottom: 0; margin-right: 8px; vertical-align: middle; }
-.shell.viewing .item h2 { display: inline; vertical-align: middle; }
-.shell.viewing .item-actions { margin-top: 10px; }
-.shell.viewing .item-actions a { padding: 8px 10px; }
-.shell.viewing .item-actions { margin-top: 12px; }
-.shell.viewing .viewer { display: flex; flex: 1; min-width: 0; flex-direction: column; position: sticky; top: 0; height: 100vh; border-left: 1px solid #dde1e3; background: #e8ecef; }
-.viewer-bar { background: #fff; border-bottom: 1px solid #dde1e3; padding: 10px 0; font-size: 14px; flex: none; }
-.viewer-bar-in { max-width: 800px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 12px; transform: translateX(-0.2cm); }
-.viewer-bar .title { flex: none; min-width: 0; max-width: 55%; background: var(--accent, #0369A1); color: #fff; font-weight: 700; padding: 5px 14px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shell.viewing .item { margin-bottom: 12px; }
+.shell.viewing .item-body { padding: 14px 18px 16px; }
+.shell.viewing .item-actions a { flex: 1 1 0; text-align: center; padding: 8px 6px; font-size: 13px; }
+.shell.viewing .viewer { display: flex; flex: 1; min-width: 0; flex-direction: column; position: sticky; top: 0; height: 100vh; border-left: 1px solid #e3ded2; background: #eceae3; }
+.viewer-bar { background: #fff; border-bottom: 1px solid #e3ded2; padding: 10px 0; font-size: 14px; flex: none; }
+.viewer-bar-in { max-width: 860px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 12px; }
+.viewer-bar .title { flex: none; min-width: 0; max-width: 55%; background: var(--accent, #176b5b); color: #fff; font-weight: 700; padding: 5px 14px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #viewerHome { margin: 0 auto; }
-.viewer-bar a { color: var(--accent, #0369A1); text-decoration: none; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 5px 12px; border: 1.5px solid var(--accent, #0369A1); border-radius: 999px; }
-.viewer-bar button { border: 1.5px solid var(--accent, #0369A1); background: #fff; color: var(--accent, #0369A1); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.viewer-bar a { color: var(--accent, #176b5b); text-decoration: none; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 5px 12px; border: 1.5px solid var(--accent, #176b5b); border-radius: 999px; }
+.viewer-bar button { border: 1.5px solid var(--accent, #176b5b); background: #fff; color: var(--accent, #176b5b); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-family: inherit; }
 .viewer iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+
 @media (max-width: 899px) {
   .shell.viewing { display: block; }
-  .shell.viewing .list { max-width: 960px; margin: 0 auto; }
+  .shell.viewing .list { max-width: 1240px; margin: 0 auto; }
   .viewer { display: none !important; }
 }
-@media (max-width: 640px) {
-  .item { flex-direction: column; align-items: stretch; gap: 0; }
-  .item-actions { margin-top: 12px; min-width: 0; }
-  .item-actions a { text-align: center; }
+@media (max-width: 820px) {
+  .columns { grid-template-columns: 1fr; gap: 12px; }
+  .list { padding: 36px 18px 48px; }
+  header h1 { font-size: 34px; }
+  .head-side { text-align: left; }
 }
+@media (max-width: 640px) {
+  .col-head h2 { font-size: 19px; }
+  .col-head .col-en { font-size: 12px; letter-spacing: .5px; }
+  .col-no { font-size: 24px; }
+  .item-actions a { flex: 1 1 0; text-align: center; padding: 9px 6px; font-size: 13px; }
+}
+
+/* ---------- lightbox ---------- */
 .lightbox { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(18, 28, 26, .93); align-items: center; justify-content: center; padding: 10px; }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 100%; max-height: calc(100vh - 20px); object-fit: contain; border-radius: 4px; box-shadow: 0 10px 48px rgba(0,0,0,.55); }
@@ -71,35 +100,94 @@ header p { font-size: 14px; color: #5a6b70; }
 </head><body>
 <div class="shell" id="shell">
 <div class="list">
-<header><h1>Resume &amp; Manual</h1></header>
+<header>
+<div>
+<p class="eyebrow">HUANG WENYAN · SHANGHAI</p>
+<h1>简历与作品集<span class="en">Resume &amp; Portfolio</span></h1>
+</div>
+<div class="head-side">
+<p class="name">黄文艳</p>
+<p>客户项目管理 · 数字营销 · AI 工具落地</p>
+</div>
+</header>
+
+<div class="columns">
+<section class="col-resume">
+<div class="col-head"><span class="col-no">01</span><h2>简历与手册</h2><span class="col-en">Resume &amp; Manual</span></div>
+
 <div class="item" data-doc="tech-ops">
-<div class="item-main">
+<img class="thumb thumb-portrait" src="./tech-ops/resume-tech-ops-preview.png" alt="中文简历 · 通用版预览">
+<div class="item-body">
 <span class="chip">通用版</span>
-<h2>中文简历 · 通用版</h2>
+<h3>中文简历 · 通用版</h3>
 <p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
-</div>
 <div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
 </div>
+</div>
+
 <div class="item" data-doc="playbook">
-<div class="item-main">
+<img class="thumb thumb-portrait" src="./playbook/playbook-preview.jpg" alt="Creator Partnerships 求职作战手册预览">
+<div class="item-body">
 <span class="chip">求职手册</span>
-<h2>Creator Partnerships 求职作战手册</h2>
+<h3>Creator Partnerships 求职作战手册</h3>
 <p class="tags">岗位拆解 · 能力对标 · 补齐路线</p>
 <p class="desc">岗位拆解，25-45k·15薪，共 11 页。</p>
+<div class="item-actions"><a class="primary" href="./playbook/" data-view="playbook">查看在线版</a><a class="ghost" href="./playbook/playbook-preview.jpg" data-preview="Creator Partnerships 求职作战手册" data-pdf="./playbook/creator-partnerships-playbook.pdf">横版预览图</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div>
 </div>
-<div class="item-actions"><a class="primary" href="./playbook/" data-view="playbook">查看在线版</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div>
 </div>
+
 <div class="item" data-doc="main">
-<div class="item-main">
+<img class="thumb thumb-portrait" src="./main/resume-main-preview.png" alt="中文简历 · 曾用版预览">
+<div class="item-body">
 <span class="chip">曾用版</span>
-<h2>中文简历 · 曾用版</h2>
+<h3>中文简历 · 曾用版</h3>
 <p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
 <p class="desc">之前投递在用的版本。</p>
-</div>
 <div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 曾用版" data-pdf="./main/resume-main.pdf">横版预览图</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a></div>
 </div>
 </div>
+</section>
+
+<section class="col-portfolio">
+<div class="col-head"><span class="col-no">02</span><h2>作品集</h2><span class="col-en">Portfolio</span></div>
+
+<div class="item" data-doc="litho-brief">
+<img class="thumb" src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面">
+<div class="item-body">
+<span class="chip">市场简报</span>
+<h3>光刻设备双轨战略：自主研发与翻新再造市场简报</h3>
+<p class="tags">半导体设备 · 竞品分析 · 线索挖掘</p>
+<p class="desc">双轨业务的市场机会与竞争格局，含线索台账和内容营销与销售支持体系，共 6 页。</p>
+<div class="item-actions"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">查看在线版</a><a class="ghost" href="./portfolio/litho-brief/preview.jpg" data-preview="光刻设备双轨战略市场简报" data-pdf="./portfolio/litho-brief/litho-market-brief.pdf">预览图</a><a class="ghost" href="./portfolio/litho-brief/litho-market-brief.pdf">下载 PDF</a></div>
+</div>
+</div>
+
+<div class="item" data-doc="litho-article">
+<img class="thumb" src="./portfolio/litho-article/cover.jpg" alt="一台光刻机的价值，不止于制造的那一刻封面">
+<div class="item-body">
+<span class="chip">公众号文章</span>
+<h3>一台光刻机的价值，不止于制造的那一刻</h3>
+<p class="tags">半导体设备 · 全生命周期 · 内容写作</p>
+<p class="desc">从自主研发到翻新再造，讲清半导体设备的全生命周期价值，共 6 页。</p>
+<div class="item-actions"><a class="primary" href="./portfolio/litho-article/" data-view="litho-article">查看在线版</a><a class="ghost" href="./portfolio/litho-article/preview.jpg" data-preview="一台光刻机的价值，不止于制造的那一刻" data-pdf="./portfolio/litho-article/litho-lifecycle-article.pdf">横版预览图</a><a class="ghost" href="./portfolio/litho-article/litho-lifecycle-article.pdf">下载 PDF</a></div>
+</div>
+</div>
+
+<div class="item" data-doc="douyin-report">
+<img class="thumb" src="./portfolio/douyin-report/cover.jpg" alt="2026抖音餐饮线上化生态洞察报告封面">
+<div class="item-body">
+<span class="chip">行业报告</span>
+<h3>2026抖音餐饮线上化生态洞察报告</h3>
+<p class="tags">抖音本地生活 · 数据洞察 · 餐饮线上化</p>
+<p class="desc">平台数据、政策红利与获客方式变迁，拆解餐饮商家线上经营机会，共 11 页。</p>
+<div class="item-actions"><a class="primary" href="./portfolio/douyin-report/" data-view="douyin-report">查看在线版</a><a class="ghost" href="./portfolio/douyin-report/preview.jpg" data-preview="2026抖音餐饮线上化生态洞察报告" data-pdf="./portfolio/douyin-report/douyin-catering-report.pdf">预览图</a><a class="ghost" href="./portfolio/douyin-report/douyin-catering-report.pdf">下载 PDF</a></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+
 <div class="viewer" id="viewer">
 <div class="viewer-bar"><div class="viewer-bar-in">
 <span class="title" id="viewerTitle"></span>
@@ -111,18 +199,22 @@ header p { font-size: 14px; color: #5a6b70; }
 <iframe id="viewerFrame" title="文件预览"></iframe>
 </div>
 </div>
+
 <div class="lightbox" id="lightbox" aria-hidden="true">
 <span class="lightbox-title" id="lightboxTitle"></span>
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">&times;</button>
 <a class="lightbox-download" id="lightboxDownload" href="#" download title="下载 PDF">&#8595;</a>
-<img id="lightboxImg" src="" alt="横版预览图">
+<img id="lightboxImg" src="" alt="预览图">
 </div>
 <script>
 (function () {
   var docs = {
-    main: { url: './main/', title: '中文简历 · 曾用版', pdf: './main/resume-main.pdf', accent: '#176b5b' },
     'tech-ops': { url: './tech-ops/', title: '中文简历 · 通用版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#176b5b' },
-    playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F' }
+    playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F' },
+    main: { url: './main/', title: '中文简历 · 曾用版', pdf: './main/resume-main.pdf', accent: '#176b5b' },
+    'litho-brief': { url: './portfolio/litho-brief/', title: '光刻设备双轨战略市场简报', pdf: './portfolio/litho-brief/litho-market-brief.pdf', accent: '#2456a6' },
+    'litho-article': { url: './portfolio/litho-article/', title: '一台光刻机的价值，不止于制造的那一刻', pdf: './portfolio/litho-article/litho-lifecycle-article.pdf', accent: '#1d6f8e' },
+    'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a' }
   };
   var shell = document.getElementById('shell');
   var frame = document.getElementById('viewerFrame');
@@ -163,8 +255,8 @@ header p { font-size: 14px; color: #5a6b70; }
   closeBtn.addEventListener('click', closeDoc);
   document.getElementById('viewerHome').addEventListener('click', closeDoc);
   document.querySelector('header').addEventListener('click', function () { if (shell.classList.contains('viewing')) closeDoc(); });
-  var m = location.hash.match(/view=(main|tech-ops|playbook)/);
-  if (m && window.innerWidth >= 900) openDoc(m[1]);
+  var m = location.hash.match(/view=([\w-]+)/);
+  if (m && docs[m[1]] && window.innerWidth >= 900) openDoc(m[1]);
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxTitle = document.getElementById('lightboxTitle');
