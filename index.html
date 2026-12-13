@@ -197,7 +197,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="lightbox" id="lightbox" aria-hidden="true">
 <span class="lightbox-title" id="lightboxTitle"></span>
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">&times;</button>
-<a class="lightbox-download" id="lightboxDownload" href="#" download title="下载 PDF">&#8595;</a>
+<a class="lightbox-download" id="lightboxDownload" href="#" download title="下载图片">&#8595;</a>
 <img id="lightboxImg" src="" alt="预览图">
 </div>
 <script>
@@ -269,7 +269,10 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
   function openLightbox(src, label, pdf) {
     lightboxImg.src = src;
     lightboxTitle.textContent = label;
-    document.getElementById('lightboxDownload').href = pdf;
+    var dl = document.getElementById('lightboxDownload');
+    dl.href = src;
+    dl.download = label + (src.indexOf('.png') >= 0 ? '.png' : '.jpg');
+    dl.title = '下载图片';
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
