@@ -218,7 +218,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
   var closeBtn = document.getElementById('viewerClose');
   function openDoc(key) {
     var d = docs[key]; if (!d) return;
-    frame.src = d.url;
+    frame.src = d.url + '?embed=1';
     title.textContent = d.title;
     openFull.href = d.url;
     dlPdf.href = d.pdf;
