@@ -24,7 +24,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .col-portfolio { --col-accent: #2456a6; }
 
 /* ---------- cards ---------- */
-.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 12px; display: flex; align-items: stretch; min-height: 150px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 12px; display: flex; align-items: stretch; height: 172px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
 .item:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
 .item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
 .item[data-doc="litho-brief"] { --accent: #2456a6; --soft: #e3ebf7; }
@@ -80,7 +80,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
   header h1 { font-size: 24px; white-space: normal; }
   header h1 .en { display: block; margin: 4px 0 0; font-size: 14px; }
   .thumb { flex-basis: 100px; width: 100px; }
-  .item { min-height: 0; }
+  .item { height: auto; min-height: 148px; }
   .item-body { padding: 12px 14px 13px; }
 }
 @media (max-width: 640px) {
