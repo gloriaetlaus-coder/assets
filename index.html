@@ -1,48 +1,47 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>黄文艳 - 简历与作品集</title>
+<title>简历手册与作品集</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f6f4ef; color: #1e2a32; }
 .shell { min-height: 100vh; }
-.list { max-width: 1240px; margin: 0 auto; padding: 52px 28px 64px; }
+.list { max-width: 1280px; margin: 0 auto; padding: 20px 28px 24px; }
 
 /* ---------- header ---------- */
-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 2px solid #1e2a32; margin-bottom: 40px; }
-.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 4px; color: #176b5b; margin-bottom: 12px; }
-header h1 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; font-size: 46px; font-weight: 700; letter-spacing: 1px; line-height: 1.15; }
-header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: italic; letter-spacing: 2px; color: #7a857f; margin-top: 8px; }
-.head-side { text-align: right; font-size: 14px; line-height: 1.9; color: #3f514d; padding-bottom: 4px; }
-.head-side .name { font-size: 17px; font-weight: 700; color: #1e2a32; letter-spacing: 2px; }
+header { padding-bottom: 12px; border-bottom: 2px solid #1e2a32; margin-bottom: 16px; }
+header h1 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; font-size: 30px; font-weight: 700; letter-spacing: 1px; line-height: 1.2; white-space: nowrap; }
+header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-spacing: 1.5px; color: #7a857f; margin-left: 16px; }
 
 /* ---------- two columns ---------- */
-.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-.col-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
-.col-no { font-family: Georgia, 'Songti SC', serif; font-style: italic; font-size: 30px; color: var(--col-accent); }
-.col-head h2 { font-size: 22px; letter-spacing: 2px; white-space: nowrap; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.col-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.col-no { font-family: Georgia, 'Songti SC', serif; font-style: italic; font-size: 24px; color: var(--col-accent); }
+.col-head h2 { font-size: 19px; letter-spacing: 2px; white-space: nowrap; }
 .col-head .col-en { font-family: Georgia, serif; font-style: italic; font-size: 14px; letter-spacing: 1.5px; color: #9aa39d; white-space: nowrap; }
 .col-head::after { content: ''; flex: 1; border-top: 1px solid #d8d2c2; transform: translateY(-5px); }
 .col-resume { --col-accent: #176b5b; }
 .col-portfolio { --col-accent: #2456a6; }
 
 /* ---------- cards ---------- */
-.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 16px; overflow: hidden; margin-bottom: 22px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
-.item:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 12px; display: flex; align-items: stretch; min-height: 150px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
 .item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
 .item[data-doc="litho-brief"] { --accent: #2456a6; --soft: #e3ebf7; }
 .item[data-doc="litho-article"] { --accent: #1d6f8e; --soft: #e0eef3; }
 .item[data-doc="douyin-report"] { --accent: #a8741a; --soft: #f7ecd4; }
 .item.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
-.thumb { display: block; width: 100%; aspect-ratio: 16 / 8.2; object-fit: cover; object-position: top center; background: #eef0ee; border-bottom: 1px solid #eee9db; }
-.thumb-portrait { object-fit: contain; object-position: center; padding: 14px 0 0; }
-.item-body { padding: 18px 22px 20px; }
-.chip { display: inline-block; background: var(--soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 9px; }
-.item h3 { font-size: 19px; line-height: 1.4; margin-bottom: 5px; }
-.tags { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-.desc { font-size: 14px; line-height: 1.65; color: #3f514d; }
-.item-actions { display: flex; gap: 9px; margin-top: 16px; flex-wrap: wrap; }
-.item-actions a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 9px 16px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
+.thumb { display: block; flex: 0 0 182px; width: 182px; object-fit: cover; object-position: top center; background: #eef0ee; border-right: 1px solid #eee9db; }
+.thumb-portrait { object-fit: contain; object-position: center; padding: 10px 6px; }
+.thumb-contain { object-fit: contain; object-position: center; background: var(--soft); padding: 8px; }
+.item-body { padding: 14px 18px 15px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.chip { background: var(--soft); color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 2px 11px; border-radius: 999px; }
+.item h3 { font-size: 16px; line-height: 1.35; margin-bottom: 4px; }
+.tags { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+.desc { font-size: 13px; line-height: 1.55; color: #3f514d; }
+.item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 11px; flex-wrap: wrap; }
+.item-actions a { text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
 .item-actions a:hover { filter: brightness(1.07); }
 .primary { background: var(--accent); color: #fff; }
 .ghost { border: 1.5px solid var(--accent); color: var(--accent); background: #fff; }
@@ -51,15 +50,15 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 .viewer { display: none; }
 .shell.viewing { display: flex; }
 .shell.viewing .list { flex: 0 0 400px; max-width: none; margin: 0; padding: 22px 20px 28px; }
-.shell.viewing header { margin-bottom: 24px; padding-bottom: 16px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; cursor: pointer; }
-.shell.viewing header h1 { font-size: 30px; }
-.shell.viewing .head-side { display: none; }
+.shell.viewing header { margin-bottom: 18px; padding-bottom: 10px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; cursor: pointer; }
+.shell.viewing header h1 { font-size: 22px; white-space: normal; }
+.shell.viewing header h1 .en { display: block; margin: 4px 0 0; font-size: 13px; }
 .shell.viewing .columns { grid-template-columns: 1fr; gap: 8px; }
 .shell.viewing .col-head { margin-bottom: 12px; }
 .shell.viewing .thumb, .shell.viewing .desc { display: none; }
 .shell.viewing .item:not(.active) { filter: blur(2px); opacity: .55; cursor: pointer; }
 .shell.viewing .item { margin-bottom: 12px; }
-.shell.viewing .item-body { padding: 14px 18px 16px; }
+.shell.viewing .item-body { padding: 12px 16px 14px; }
 .shell.viewing .item-actions a { flex: 1 1 0; text-align: center; padding: 8px 6px; font-size: 13px; }
 .shell.viewing .viewer { display: flex; flex: 1; min-width: 0; flex-direction: column; position: sticky; top: 0; height: 100vh; border-left: 1px solid #e3ded2; background: #eceae3; }
 .viewer-bar { background: #fff; border-bottom: 1px solid #e3ded2; padding: 10px 0; font-size: 14px; flex: none; }
@@ -77,15 +76,19 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 }
 @media (max-width: 820px) {
   .columns { grid-template-columns: 1fr; gap: 12px; }
-  .list { padding: 36px 18px 48px; }
-  header h1 { font-size: 34px; }
-  .head-side { text-align: left; }
+  .list { padding: 22px 16px 36px; }
+  header h1 { font-size: 24px; white-space: normal; }
+  header h1 .en { display: block; margin: 4px 0 0; font-size: 14px; }
+  .thumb { flex-basis: 100px; width: 100px; }
+  .item { min-height: 0; }
+  .item-body { padding: 12px 14px 13px; }
 }
 @media (max-width: 640px) {
   .col-head h2 { font-size: 19px; }
   .col-head .col-en { font-size: 12px; letter-spacing: .5px; }
   .col-no { font-size: 24px; }
-  .item-actions a { flex: 1 1 0; text-align: center; padding: 9px 6px; font-size: 13px; }
+  .item-actions { flex-wrap: nowrap; gap: 6px; }
+  .item-actions a { flex: 1 1 0; text-align: center; padding: 7px 2px; font-size: 12px; }
 }
 
 /* ---------- lightbox ---------- */
@@ -100,16 +103,7 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 </head><body>
 <div class="shell" id="shell">
 <div class="list">
-<header>
-<div>
-<p class="eyebrow">HUANG WENYAN · SHANGHAI</p>
-<h1>简历与作品集<span class="en">Resume &amp; Portfolio</span></h1>
-</div>
-<div class="head-side">
-<p class="name">黄文艳</p>
-<p>客户项目管理 · 数字营销 · AI 工具落地</p>
-</div>
-</header>
+<header><h1>简历手册与作品集<span class="en">Resume, Manual &amp; Portfolio</span></h1></header>
 
 <div class="columns">
 <section class="col-resume">
@@ -118,9 +112,8 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 <div class="item" data-doc="tech-ops">
 <img class="thumb thumb-portrait" src="./tech-ops/resume-tech-ops-preview.png" alt="中文简历 · 通用版预览">
 <div class="item-body">
-<span class="chip">通用版</span>
+<div class="meta-row"><span class="chip">通用版</span><span class="tags">客户项目管理 · 客户维护 · 项目统筹</span></div>
 <h3>中文简历 · 通用版</h3>
-<p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
 <div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
 </div>
@@ -129,9 +122,8 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 <div class="item" data-doc="playbook">
 <img class="thumb thumb-portrait" src="./playbook/playbook-preview.jpg" alt="Creator Partnerships 求职作战手册预览">
 <div class="item-body">
-<span class="chip">求职手册</span>
+<div class="meta-row"><span class="chip">求职手册</span><span class="tags">岗位拆解 · 能力对标 · 补齐路线</span></div>
 <h3>Creator Partnerships 求职作战手册</h3>
-<p class="tags">岗位拆解 · 能力对标 · 补齐路线</p>
 <p class="desc">岗位拆解，25-45k·15薪，共 11 页。</p>
 <div class="item-actions"><a class="primary" href="./playbook/" data-view="playbook">查看在线版</a><a class="ghost" href="./playbook/playbook-preview.jpg" data-preview="Creator Partnerships 求职作战手册" data-pdf="./playbook/creator-partnerships-playbook.pdf">横版预览图</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div>
 </div>
@@ -140,9 +132,8 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 <div class="item" data-doc="main">
 <img class="thumb thumb-portrait" src="./main/resume-main-preview.png" alt="中文简历 · 曾用版预览">
 <div class="item-body">
-<span class="chip">曾用版</span>
+<div class="meta-row"><span class="chip">曾用版</span><span class="tags">业务拓展 · 客户维护 · 项目统筹</span></div>
 <h3>中文简历 · 曾用版</h3>
-<p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
 <p class="desc">之前投递在用的版本。</p>
 <div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 曾用版" data-pdf="./main/resume-main.pdf">横版预览图</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a></div>
 </div>
@@ -153,12 +144,11 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 <div class="col-head"><span class="col-no">02</span><h2>作品集</h2><span class="col-en">Portfolio</span></div>
 
 <div class="item" data-doc="litho-brief">
-<img class="thumb" src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面">
+<img class="thumb thumb-contain" src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面">
 <div class="item-body">
-<span class="chip">市场简报</span>
+<div class="meta-row"><span class="chip">市场简报</span><span class="tags">半导体设备 · 竞品分析 · 线索挖掘</span></div>
 <h3>光刻设备双轨战略：自主研发与翻新再造市场简报</h3>
-<p class="tags">半导体设备 · 竞品分析 · 线索挖掘</p>
-<p class="desc">双轨业务的市场机会与竞争格局，含线索台账和内容营销与销售支持体系，共 6 页。</p>
+<p class="desc">市场机会、竞争格局、线索台账与销售支持体系，共 6 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">查看在线版</a><a class="ghost" href="./portfolio/litho-brief/preview.jpg" data-preview="光刻设备双轨战略市场简报" data-pdf="./portfolio/litho-brief/litho-market-brief.pdf">预览图</a><a class="ghost" href="./portfolio/litho-brief/litho-market-brief.pdf">下载 PDF</a></div>
 </div>
 </div>
@@ -166,21 +156,19 @@ header h1 .en { display: block; font-size: 19px; font-weight: 400; font-style: i
 <div class="item" data-doc="litho-article">
 <img class="thumb" src="./portfolio/litho-article/cover.jpg" alt="一台光刻机的价值，不止于制造的那一刻封面">
 <div class="item-body">
-<span class="chip">公众号文章</span>
+<div class="meta-row"><span class="chip">公众号文章</span><span class="tags">半导体设备 · 全生命周期 · 内容写作</span></div>
 <h3>一台光刻机的价值，不止于制造的那一刻</h3>
-<p class="tags">半导体设备 · 全生命周期 · 内容写作</p>
-<p class="desc">从自主研发到翻新再造，讲清半导体设备的全生命周期价值，共 6 页。</p>
+<p class="desc">从自主研发到翻新再造，讲清设备全生命周期价值，共 6 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/litho-article/" data-view="litho-article">查看在线版</a><a class="ghost" href="./portfolio/litho-article/preview.jpg" data-preview="一台光刻机的价值，不止于制造的那一刻" data-pdf="./portfolio/litho-article/litho-lifecycle-article.pdf">横版预览图</a><a class="ghost" href="./portfolio/litho-article/litho-lifecycle-article.pdf">下载 PDF</a></div>
 </div>
 </div>
 
 <div class="item" data-doc="douyin-report">
-<img class="thumb" src="./portfolio/douyin-report/cover.jpg" alt="2026抖音餐饮线上化生态洞察报告封面">
+<img class="thumb thumb-contain" src="./portfolio/douyin-report/cover.jpg" alt="2026抖音餐饮线上化生态洞察报告封面">
 <div class="item-body">
-<span class="chip">行业报告</span>
+<div class="meta-row"><span class="chip">行业报告</span><span class="tags">抖音本地生活 · 数据洞察 · 餐饮线上化</span></div>
 <h3>2026抖音餐饮线上化生态洞察报告</h3>
-<p class="tags">抖音本地生活 · 数据洞察 · 餐饮线上化</p>
-<p class="desc">平台数据、政策红利与获客方式变迁，拆解餐饮商家线上经营机会，共 11 页。</p>
+<p class="desc">平台数据、政策红利与获客方式变迁，共 11 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/douyin-report/" data-view="douyin-report">查看在线版</a><a class="ghost" href="./portfolio/douyin-report/preview.jpg" data-preview="2026抖音餐饮线上化生态洞察报告" data-pdf="./portfolio/douyin-report/douyin-catering-report.pdf">预览图</a><a class="ghost" href="./portfolio/douyin-report/douyin-catering-report.pdf">下载 PDF</a></div>
 </div>
 </div>
