@@ -1,18 +1,200 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>供应商 SQL 分析系统（SQLite）</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans CJK SC',sans-serif;background:#f6f4ef;color:#1e2a32;line-height:1.75}
-.site-nav{position:sticky;top:0;display:flex;justify-content:space-between;background:#2456a6;color:#fff;padding:10px 16px;font-size:14px}
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>供应商 SQL 分析系统</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans CJK SC',sans-serif;background:#f6f4ef;color:#1e2a32;line-height:1.7}
+.site-nav{position:sticky;top:0;display:flex;justify-content:space-between;background:#2456a6;color:#fff;padding:10px 16px;font-size:14px;z-index:50}
 .site-nav a{color:#fff;text-decoration:none;font-weight:700}
-.wrap{max-width:860px;margin:0 auto;padding:40px 24px 64px}h1{font-size:28px;margin-bottom:14px}
-p{margin:10px 0}ul{margin:10px 0 10px 22px}li{margin:6px 0}
-.dl{display:inline-block;margin-top:20px;background:#2456a6;color:#fff;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:999px}
-.note{color:#667672;font-size:13.5px;margin-top:16px}</style>
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 60px}h1{font-size:27px;margin-bottom:10px;text-align:center}
+.sub{text-align:center;color:#5a6a66;margin-bottom:24px}
+h2{font-size:18px;margin:28px 0 10px;color:#2456a6}
+.tbl{overflow-x:auto;background:#fff;border:1px solid #e3ded2;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{border-bottom:1px solid #eee9db;padding:7px 10px;text-align:left}
+th{background:#e3ebf7;font-weight:700}
+pre{background:#1e2a32;color:#e8f0ec;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6;margin:8px 0}
+.note{color:#667672;font-size:13px;text-align:center;margin-top:22px}
+.dl{display:block;width:fit-content;margin:22px auto 0;background:#2456a6;color:#fff;text-decoration:none;font-weight:700;padding:10px 24px;border-radius:999px}
+@media print{.site-nav{display:none!important}}</style>
 <link rel="icon" type="image/png" href="../../favicon.png"></head><body>
-<div class="site-nav"><a href="../../">&larr; 简历首页</a><a href="./supplier-sql-demo.zip">下载文件</a></div>
-<div class="wrap"><h1>供应商 SQL 分析系统（SQLite）</h1><p>具身智能数据供应商管理四件套之二。用 SQLite 建库加 10 条分析查询，回答哪家供应商真正划算，附 Streamlit 演示界面。</p>
-<ul><li>5 家虚构供应商、120 条订单/交付/质检/成本记录</li>
-<li>schema + seed + analysis 三份 SQL，10 条查询全部验证</li>
-<li>与 Excel 版同一套数据口径，可对照看</li></ul><a class="dl" href="./supplier-sql-demo.zip">下载 supplier-sql-demo.zip</a>
-<p class="note">虚构模拟数据，个人独立学习制作。</p></div>
+<div class="site-nav"><a href="../../">&larr; 首页</a><a href="./supplier-sql-demo.zip">下载文件</a></div>
+<div class="wrap"><h1>供应商 SQL 分析系统</h1><p class="sub">SQLite · 5 家供应商 · 120 条记录 · 10 条分析查询</p><h2>数据库表</h2><h2>suppliers（5 行，显示前 12 行）</h2><div class="tbl"><table><thead><tr><th>supplier_id</th><th>supplier_name</th><th>business_type</th><th>region</th><th>contact_person</th><th>cooperation_start_date</th><th>supplier_level</th></tr></thead><tbody><tr><td>1</td><td>云帆数据科技</td><td>真机数据采集</td><td>上海</td><td>张经理</td><td>2025-03-01</td><td>A</td></tr><tr><td>2</td><td>星驰智能采集</td><td>Ego 数据采集</td><td>北京</td><td>李经理</td><td>2025-04-15</td><td>A</td></tr><tr><td>3</td><td>优米数联</td><td>UMI 数据采集</td><td>深圳</td><td>王经理</td><td>2025-05-20</td><td>B</td></tr><tr><td>4</td><td>精标数据服务</td><td>数据标注</td><td>成都</td><td>陈经理</td><td>2025-06-10</td><td>C</td></tr><tr><td>5</td><td>质检先锋科技</td><td>数据质检</td><td>武汉</td><td>刘经理</td><td>2025-07-01</td><td>B</td></tr></tbody></table></div><h2>purchase_orders（120 行，显示前 12 行）</h2><div class="tbl"><table><thead><tr><th>order_id</th><th>supplier_id</th><th>data_type</th><th>business_stage</th><th>quantity</th><th>unit_price</th><th>currency</th><th>exchange_rate</th><th>order_date</th><th>planned_delivery_date</th><th>payment_terms_days</th><th>status</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>真机数据</td><td>数据采集</td><td>1363</td><td>23.52</td><td>CNY</td><td>1.0</td><td>2025-09-07</td><td>2025-09-25</td><td>30</td><td>已完成</td></tr><tr><td>2</td><td>2</td><td>Ego 第一视角</td><td>数据采集</td><td>1919</td><td>17.55</td><td>CNY</td><td>1.0</td><td>2025-12-17</td><td>2025-12-27</td><td>30</td><td>已完成</td></tr><tr><td>3</td><td>3</td><td>UMI</td><td>数据采集</td><td>1055</td><td>23.76</td><td>CNY</td><td>1.0</td><td>2025-12-27</td><td>2026-01-11</td><td>45</td><td>已完成</td></tr><tr><td>4</td><td>4</td><td>标注数据</td><td>数据标注</td><td>5988</td><td>1.87</td><td>CNY</td><td>1.0</td><td>2025-11-11</td><td>2025-11-25</td><td>45</td><td>已完成</td></tr><tr><td>5</td><td>5</td><td>质检数据</td><td>数据质检</td><td>2131</td><td>5.14</td><td>CNY</td><td>1.0</td><td>2025-09-15</td><td>2025-09-25</td><td>30</td><td>已完成</td></tr><tr><td>6</td><td>1</td><td>真机数据</td><td>数据采集</td><td>1997</td><td>25.63</td><td>CNY</td><td>1.0</td><td>2025-11-07</td><td>2025-11-25</td><td>45</td><td>已完成</td></tr><tr><td>7</td><td>2</td><td>Ego 第一视角</td><td>数据采集</td><td>1514</td><td>20.76</td><td>CNY</td><td>1.0</td><td>2025-12-29</td><td>2026-01-13</td><td>30</td><td>已完成</td></tr><tr><td>8</td><td>3</td><td>UMI</td><td>数据采集</td><td>1165</td><td>2.76</td><td>USD</td><td>7.1</td><td>2026-01-07</td><td>2026-01-26</td><td>45</td><td>已完成</td></tr><tr><td>9</td><td>4</td><td>标注数据</td><td>数据标注</td><td>5519</td><td>2.04</td><td>CNY</td><td>1.0</td><td>2025-12-02</td><td>2025-12-23</td><td>30</td><td>已完成</td></tr><tr><td>10</td><td>5</td><td>质检数据</td><td>数据质检</td><td>3276</td><td>3.99</td><td>CNY</td><td>1.0</td><td>2025-10-22</td><td>2025-11-09</td><td>45</td><td>已完成</td></tr><tr><td>11</td><td>1</td><td>真机数据</td><td>数据采集</td><td>1476</td><td>21.51</td><td>CNY</td><td>1.0</td><td>2025-09-09</td><td>2025-09-29</td><td>60</td><td>已完成</td></tr><tr><td>12</td><td>2</td><td>Ego 第一视角</td><td>数据采集</td><td>2493</td><td>13.06</td><td>CNY</td><td>1.0</td><td>2025-12-29</td><td>2026-01-18</td><td>30</td><td>已完成</td></tr></tbody></table></div><h2>deliveries（120 行，显示前 12 行）</h2><div class="tbl"><table><thead><tr><th>delivery_id</th><th>order_id</th><th>supplier_id</th><th>delivered_quantity</th><th>first_pass_quantity</th><th>final_pass_quantity</th><th>rework_quantity</th><th>delivery_date</th><th>planned_delivery_date</th><th>delivery_status</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1355</td><td>1310</td><td>1344</td><td>45</td><td>2025-09-25</td><td>2025-09-25</td><td>已交付</td></tr><tr><td>2</td><td>2</td><td>2</td><td>1838</td><td>1599</td><td>1795</td><td>239</td><td>2025-12-27</td><td>2025-12-27</td><td>已交付</td></tr><tr><td>3</td><td>3</td><td>3</td><td>1034</td><td>952</td><td>1025</td><td>82</td><td>2026-01-09</td><td>2026-01-11</td><td>已交付</td></tr><tr><td>4</td><td>4</td><td>4</td><td>5893</td><td>4921</td><td>5661</td><td>972</td><td>2025-11-23</td><td>2025-11-25</td><td>已交付</td></tr><tr><td>5</td><td>5</td><td>5</td><td>2124</td><td>1955</td><td>2106</td><td>169</td><td>2025-09-23</td><td>2025-09-25</td><td>已交付</td></tr><tr><td>6</td><td>6</td><td>1</td><td>1996</td><td>1893</td><td>1979</td><td>103</td><td>2025-11-25</td><td>2025-11-25</td><td>已交付</td></tr><tr><td>7</td><td>7</td><td>2</td><td>1446</td><td>1253</td><td>1426</td><td>193</td><td>2026-01-11</td><td>2026-01-13</td><td>已交付</td></tr><tr><td>8</td><td>8</td><td>3</td><td>1136</td><td>1047</td><td>1116</td><td>89</td><td>2026-01-26</td><td>2026-01-26</td><td>已交付</td></tr><tr><td>9</td><td>9</td><td>4</td><td>5377</td><td>4324</td><td>5126</td><td>1053</td><td>2025-12-26</td><td>2025-12-23</td><td>延期交付</td></tr><tr><td>10</td><td>10</td><td>5</td><td>3196</td><td>2978</td><td>3145</td><td>218</td><td>2025-11-08</td><td>2025-11-09</td><td>已交付</td></tr><tr><td>11</td><td>11</td><td>1</td><td>1411</td><td>1338</td><td>1404</td><td>73</td><td>2025-09-28</td><td>2025-09-29</td><td>已交付</td></tr><tr><td>12</td><td>12</td><td>2</td><td>2459</td><td>2071</td><td>2414</td><td>388</td><td>2026-01-18</td><td>2026-01-18</td><td>已交付</td></tr></tbody></table></div><h2>quality_inspections（120 行，显示前 12 行）</h2><div class="tbl"><table><thead><tr><th>inspection_id</th><th>delivery_id</th><th>order_id</th><th>supplier_id</th><th>inspected_quantity</th><th>first_pass_quantity</th><th>final_pass_quantity</th><th>rework_quantity</th><th>defect_type</th><th>inspection_date</th><th>result</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1355</td><td>1310</td><td>1344</td><td>45</td><td>无明显缺陷</td><td>2025-09-25</td><td>合格</td></tr><tr><td>2</td><td>2</td><td>2</td><td>2</td><td>1838</td><td>1599</td><td>1795</td><td>239</td><td>动作不完整</td><td>2025-12-27</td><td>返工后合格</td></tr><tr><td>3</td><td>3</td><td>3</td><td>3</td><td>1034</td><td>952</td><td>1025</td><td>82</td><td>标注错误</td><td>2026-01-09</td><td>返工后合格</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>5893</td><td>4921</td><td>5661</td><td>972</td><td>画面模糊</td><td>2025-11-23</td><td>返工后合格</td></tr><tr><td>5</td><td>5</td><td>5</td><td>5</td><td>2124</td><td>1955</td><td>2106</td><td>169</td><td>格式不符</td><td>2025-09-23</td><td>返工后合格</td></tr><tr><td>6</td><td>6</td><td>6</td><td>1</td><td>1996</td><td>1893</td><td>1979</td><td>103</td><td>标注错误</td><td>2025-11-25</td><td>合格</td></tr><tr><td>7</td><td>7</td><td>7</td><td>2</td><td>1446</td><td>1253</td><td>1426</td><td>193</td><td>动作不完整</td><td>2026-01-11</td><td>返工后合格</td></tr><tr><td>8</td><td>8</td><td>8</td><td>3</td><td>1136</td><td>1047</td><td>1116</td><td>89</td><td>无明显缺陷</td><td>2026-01-26</td><td>返工后合格</td></tr><tr><td>9</td><td>9</td><td>9</td><td>4</td><td>5377</td><td>4324</td><td>5126</td><td>1053</td><td>画面模糊</td><td>2025-12-26</td><td>返工后合格</td></tr><tr><td>10</td><td>10</td><td>10</td><td>5</td><td>3196</td><td>2978</td><td>3145</td><td>218</td><td>标注错误</td><td>2025-11-08</td><td>合格</td></tr><tr><td>11</td><td>11</td><td>11</td><td>1</td><td>1411</td><td>1338</td><td>1404</td><td>73</td><td>画面模糊</td><td>2025-09-28</td><td>合格</td></tr><tr><td>12</td><td>12</td><td>12</td><td>2</td><td>2459</td><td>2071</td><td>2414</td><td>388</td><td>画面模糊</td><td>2026-01-18</td><td>返工后合格</td></tr></tbody></table></div><h2>cost_records（120 行，显示前 12 行）</h2><div class="tbl"><table><thead><tr><th>cost_id</th><th>order_id</th><th>delivery_id</th><th>supplier_id</th><th>freight_fee</th><th>inspection_fee</th><th>rework_fee</th><th>non_deductible_tax</th><th>refund_amount</th><th>total_cost_cny</th><th>cost_date</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>368.65</td><td>579.19</td><td>99.18</td><td>539.77</td><td>0.0</td><td>33644.55</td><td>2025-09-25</td></tr><tr><td>2</td><td>2</td><td>2</td><td>2</td><td>383.98</td><td>755.91</td><td>410.59</td><td>347.52</td><td>0.0</td><td>35576.45</td><td>2025-12-27</td></tr><tr><td>3</td><td>3</td><td>3</td><td>3</td><td>282.48</td><td>573.48</td><td>129.46</td><td>60.0</td><td>0.0</td><td>26112.22</td><td>2026-01-09</td></tr><tr><td>4</td><td>4</td><td>4</td><td>4</td><td>494.12</td><td>755.35</td><td>2895.63</td><td>214.99</td><td>0.0</td><td>15557.65</td><td>2025-11-23</td></tr><tr><td>5</td><td>5</td><td>5</td><td>5</td><td>912.14</td><td>1397.46</td><td>324.09</td><td>87.04</td><td>0.0</td><td>13674.07</td><td>2025-09-23</td></tr><tr><td>6</td><td>6</td><td>6</td><td>1</td><td>475.11</td><td>491.98</td><td>243.18</td><td>915.78</td><td>0.0</td><td>53309.16</td><td>2025-11-25</td></tr><tr><td>7</td><td>7</td><td>7</td><td>2</td><td>400.79</td><td>821.72</td><td>368.14</td><td>899.37</td><td>0.0</td><td>33920.66</td><td>2026-01-11</td></tr><tr><td>8</td><td>8</td><td>8</td><td>3</td><td>1916.3</td><td>1406.92</td><td>252.49</td><td>410.21</td><td>0.0</td><td>26815.26</td><td>2026-01-26</td></tr><tr><td>9</td><td>9</td><td>9</td><td>4</td><td>1387.55</td><td>1436.22</td><td>1400.76</td><td>178.23</td><td>0.0</td><td>15661.52</td><td>2025-12-26</td></tr><tr><td>10</td><td>10</td><td>10</td><td>5</td><td>1258.96</td><td>576.14</td><td>314.01</td><td>27.84</td><td>0.0</td><td>15248.19</td><td>2025-11-08</td></tr><tr><td>11</td><td>11</td><td>11</td><td>1</td><td>1612.31</td><td>1269.0</td><td>100.8</td><td>92.32</td><td>0.0</td><td>34823.19</td><td>2025-09-28</td></tr><tr><td>12</td><td>12</td><td>12</td><td>2</td><td>1165.31</td><td>468.22</td><td>530.39</td><td>451.88</td><td>0.0</td><td>35174.38</td><td>2026-01-18</td></tr></tbody></table></div><h2>分析查询与结果</h2><h2>查询 1</h2><pre>DROP VIEW IF EXISTS vw_order_cost_detail</pre><p>&#x27;NoneType&#x27; object is not iterable</p><h2>查询 2</h2><pre>CREATE VIEW vw_order_cost_detail AS
+SELECT
+    po.order_id,
+    s.supplier_name,
+    s.business_type,
+    po.data_type,
+    po.business_stage,
+    po.quantity,
+    po.unit_price * po.exchange_rate AS unit_price_cny,          -- 折算成人民币的单价
+    po.quantity * po.unit_price * po.exchange_rate AS purchase_amount_cny, -- 采购金额（元）
+    d.delivered_quantity,
+    d.first_pass_quantity,
+    d.final_pass_quantity,
+    d.rework_quantity,
+    d.delivery_date,
+    d.planned_delivery_date,
+    CASE WHEN d.delivery_date &lt;= d.planned_delivery_date THEN 1 ELSE 0 END AS is_ontime,
+    cr.freight_fee,
+    cr.inspection_fee,
+    cr.rework_fee,
+    cr.non_deductible_tax,
+    cr.refund_amount,
+    cr.total_cost_cny,
+    CASE WHEN d.final_pass_quantity &gt; 0
+         THEN cr.total_cost_cny * 1.0 / d.final_pass_quantity
+    END AS qualified_unit_cost_cny
+FROM purchase_orders po
+JOIN suppliers s      ON s.supplier_id = po.supplier_id
+LEFT JOIN deliveries d   ON d.order_id = po.order_id
+LEFT JOIN cost_records cr ON cr.order_id = po.order_id</pre><p>&#x27;NoneType&#x27; object is not iterable</p><h2>查询 3</h2><pre>CREATE VIEW vw_supplier_performance AS
+SELECT
+    s.supplier_id,
+    s.supplier_name,
+    s.business_type,
+    s.supplier_level,
+    COUNT(DISTINCT po.order_id) AS order_count,
+    SUM(po.quantity * po.unit_price * po.exchange_rate) AS total_purchase_cny,
+    SUM(d.delivered_quantity) AS total_delivered,
+    SUM(d.first_pass_quantity) AS total_first_pass,
+    SUM(d.final_pass_quantity) AS total_final_pass,
+    SUM(d.rework_quantity) AS total_rework,
+    ROUND(100.0 * SUM(d.final_pass_quantity) / NULLIF(SUM(d.delivered_quantity), 0), 2) AS final_pass_rate_pct,
+    ROUND(100.0 * SUM(d.first_pass_quantity) / NULLIF(SUM(d.delivered_quantity), 0), 2) AS first_pass_rate_pct,
+    ROUND(100.0 * SUM(d.rework_quantity) / NULLIF(SUM(d.delivered_quantity), 0), 2) AS rework_rate_pct,
+    ROUND(100.0 * AVG(CASE WHEN d.delivery_date &lt;= d.planned_delivery_date THEN 1.0 ELSE 0 END), 2) AS ontime_rate_pct,
+    ROUND(SUM(cr.total_cost_cny) * 1.0 / NULLIF(SUM(d.final_pass_quantity), 0), 2) AS avg_qualified_unit_cost_cny
+FROM suppliers s
+LEFT JOIN purchase_orders po ON po.supplier_id = s.supplier_id
+LEFT JOIN deliveries d       ON d.order_id = po.order_id
+LEFT JOIN cost_records cr    ON cr.order_id = po.order_id
+GROUP BY s.supplier_id, s.supplier_name, s.business_type, s.supplier_level</pre><p>view vw_supplier_performance already exists</p><h2>查询 4</h2><pre>CREATE VIEW vw_monthly_cost AS
+SELECT
+    strftime(&#x27;%Y-%m&#x27;, po.order_date) AS month,
+    COUNT(*) AS order_count,
+    SUM(po.quantity) AS total_quantity,
+    ROUND(SUM(po.quantity * po.unit_price * po.exchange_rate), 2) AS purchase_amount_cny,
+    ROUND(SUM(cr.total_cost_cny), 2) AS total_cost_cny
+FROM purchase_orders po
+LEFT JOIN cost_records cr ON cr.order_id = po.order_id
+GROUP BY strftime(&#x27;%Y-%m&#x27;, po.order_date)</pre><p>view vw_monthly_cost already exists</p><h2>查询 5 ==================== 查询任务 ==================== 下面每条查询前面都有中文解释：先讲“这条查什么、怎么算”，再给 SQL。 想单独跑某一条：复制从 SELECT 到分号的部分即可。  查询 1：每家供应商的累计采购金额 解释：按供应商分组，把每张订单的“数量 × 单价 × 汇率”加起来。 JOIN suppliers 是为了显示供应商名字，而不是只显示编号。 ORDER BY 金额从大到小，一眼看出谁是最大供应商。 </h2><pre>SELECT
+    s.supplier_name AS 供应商,
+    s.business_type AS 主营业务,
+    COUNT(po.order_id) AS 订单数,
+    SUM(po.quantity) AS 累计采购数量_条,
+    ROUND(SUM(po.quantity * po.unit_price * po.exchange_rate), 2) AS 累计采购金额_元
+FROM suppliers s
+JOIN purchase_orders po ON po.supplier_id = s.supplier_id
+GROUP BY s.supplier_id, s.supplier_name, s.business_type
+ORDER BY 累计采购金额_元 DESC</pre><div class="tbl"><table><thead><tr><th>供应商</th><th>主营业务</th><th>订单数</th><th>累计采购数量_条</th><th>累计采购金额_元</th></tr></thead><tbody><tr><td>云帆数据科技</td><td>真机数据采集</td><td>24</td><td>53679</td><td>1007012.66</td></tr><tr><td>星驰智能采集</td><td>Ego 数据采集</td><td>24</td><td>47349</td><td>725939.59</td></tr><tr><td>优米数联</td><td>UMI 数据采集</td><td>24</td><td>38775</td><td>724764.51</td></tr><tr><td>精标数据服务</td><td>数据标注</td><td>24</td><td>124313</td><td>386555.95</td></tr><tr><td>质检先锋科技</td><td>数据质检</td><td>24</td><td>80592</td><td>376165.23</td></tr></tbody></table></div><h2>查询 6  查询 2：每家供应商的数据验收合格率 解释：验收合格率 = 最终合格数量 ÷ 交付数量。 注意这里用“最终合格”（返工后），不是“首次合格”—— 首次合格率看第一次做得好不好，最终合格率看最后交到手里的能不能用。 乘 100.0 是为了得到百分比（SQLite 里整数除整数会丢小数）。 </h2><pre>SELECT
+    s.supplier_name AS 供应商,
+    SUM(d.delivered_quantity) AS 交付数量,
+    SUM(d.final_pass_quantity) AS 最终合格数量,
+    ROUND(100.0 * SUM(d.final_pass_quantity) / NULLIF(SUM(d.delivered_quantity), 0), 2) AS 验收合格率_pct
+FROM suppliers s
+JOIN deliveries d ON d.supplier_id = s.supplier_id
+GROUP BY s.supplier_id, s.supplier_name
+ORDER BY 验收合格率_pct DESC</pre><div class="tbl"><table><thead><tr><th>供应商</th><th>交付数量</th><th>最终合格数量</th><th>验收合格率_pct</th></tr></thead><tbody><tr><td>云帆数据科技</td><td>52217</td><td>51890</td><td>99.37</td></tr><tr><td>质检先锋科技</td><td>78872</td><td>77959</td><td>98.84</td></tr><tr><td>优米数联</td><td>38161</td><td>37597</td><td>98.52</td></tr><tr><td>星驰智能采集</td><td>46182</td><td>45438</td><td>98.39</td></tr><tr><td>精标数据服务</td><td>120947</td><td>117412</td><td>97.08</td></tr></tbody></table></div><h2>查询 7  查询 3：每家供应商的返工率 解释：返工率 = 返工数量 ÷ 交付数量。 返工率高 = 第一次交付质量差，要花额外时间和返工费去修。 结合查询 2 一起看：合格率高但返工率也高，说明“最后能用，但修得很辛苦”。 </h2><pre>SELECT
+    s.supplier_name AS 供应商,
+    SUM(d.delivered_quantity) AS 交付数量,
+    SUM(d.rework_quantity) AS 返工数量,
+    ROUND(100.0 * SUM(d.rework_quantity) / NULLIF(SUM(d.delivered_quantity), 0), 2) AS 返工率_pct
+FROM suppliers s
+JOIN deliveries d ON d.supplier_id = s.supplier_id
+GROUP BY s.supplier_id, s.supplier_name
+ORDER BY 返工率_pct DESC</pre><div class="tbl"><table><thead><tr><th>供应商</th><th>交付数量</th><th>返工数量</th><th>返工率_pct</th></tr></thead><tbody><tr><td>精标数据服务</td><td>120947</td><td>20786</td><td>17.19</td></tr><tr><td>星驰智能采集</td><td>46182</td><td>5022</td><td>10.87</td></tr><tr><td>优米数联</td><td>38161</td><td>3585</td><td>9.39</td></tr><tr><td>质检先锋科技</td><td>78872</td><td>5053</td><td>6.41</td></tr><tr><td>云帆数据科技</td><td>52217</td><td>1855</td><td>3.55</td></tr></tbody></table></div><h2>查询 8  查询 4：不同数据类型的平均采购成本 解释：按 data_type 分组，算每种数据的平均单价（已折算成人民币）和平均每单金额。 真机数据最贵、标注数据最便宜是符合业务直觉的； 如果某类数据的平均单价突然偏离直觉，就值得去查查询 8 的异常订单。 </h2><pre>SELECT
+    po.data_type AS 数据类型,
+    COUNT(*) AS 订单数,
+    ROUND(AVG(po.unit_price * po.exchange_rate), 2) AS 平均单价_元_per条,
+    ROUND(MIN(po.unit_price * po.exchange_rate), 2) AS 最低单价_元,
+    ROUND(MAX(po.unit_price * po.exchange_rate), 2) AS 最高单价_元,
+    ROUND(AVG(po.quantity * po.unit_price * po.exchange_rate), 2) AS 平均每单金额_元
+FROM purchase_orders po
+GROUP BY po.data_type
+ORDER BY 平均单价_元_per条 DESC</pre><div class="tbl"><table><thead><tr><th>数据类型</th><th>订单数</th><th>平均单价_元_per条</th><th>最低单价_元</th><th>最高单价_元</th><th>平均每单金额_元</th></tr></thead><tbody><tr><td>真机数据</td><td>20</td><td>26.03</td><td>21.51</td><td>43.18</td><td>46410.36</td></tr><tr><td>UMI</td><td>24</td><td>21.49</td><td>15.99</td><td>45.4</td><td>29907.79</td></tr><tr><td>Ego 第一视角</td><td>23</td><td>16.33</td><td>11.3</td><td>20.76</td><td>31734.84</td></tr><tr><td>质检数据</td><td>26</td><td>4.22</td><td>2.98</td><td>6.55</td><td>14305.11</td></tr><tr><td>标注数据</td><td>27</td><td>3.27</td><td>1.81</td><td>9.26</td><td>17504.07</td></tr></tbody></table></div><h2>查询 9  查询 5：不同业务环节的成本对比 解释：按 business_stage（数据采集 / 数据标注 / 数据质检）分组， 对比总成本、采购金额和附加费用（运费 + 质检费 + 返工费 + 税 - 返款）。 附加费用占比高，说明这个环节的隐性成本大，不能只看报价单价。 </h2><pre>SELECT
+    po.business_stage AS 业务环节,
+    COUNT(*) AS 订单数,
+    ROUND(SUM(po.quantity * po.unit_price * po.exchange_rate), 2) AS 采购金额_元,
+    ROUND(SUM(cr.total_cost_cny), 2) AS 总成本_元,
+    ROUND(SUM(cr.freight_fee + cr.inspection_fee + cr.rework_fee + cr.non_deductible_tax - cr.refund_amount), 2) AS 附加费用_元,
+    ROUND(100.0 * SUM(cr.freight_fee + cr.inspection_fee + cr.rework_fee + cr.non_deductible_tax - cr.refund_amount)
+          / NULLIF(SUM(cr.total_cost_cny), 0), 2) AS 附加费用占比_pct
+FROM purchase_orders po
+JOIN cost_records cr ON cr.order_id = po.order_id
+GROUP BY po.business_stage
+ORDER BY 总成本_元 DESC</pre><div class="tbl"><table><thead><tr><th>业务环节</th><th>订单数</th><th>采购金额_元</th><th>总成本_元</th><th>附加费用_元</th><th>附加费用占比_pct</th></tr></thead><tbody><tr><td>数据采集</td><td>67</td><td>2375895.21</td><td>2561457.75</td><td>185562.55</td><td>7.24</td></tr><tr><td>数据标注</td><td>27</td><td>472609.96</td><td>567304.72</td><td>94694.77</td><td>16.69</td></tr><tr><td>数据质检</td><td>26</td><td>371932.78</td><td>443341.44</td><td>71408.65</td><td>16.11</td></tr></tbody></table></div><h2>查询 10  查询 6：供应商准时交付率 解释：准时 = 实际交付日期 ≤ 计划交付日期。 CASE WHEN … THEN 1 ELSE 0 END 把每一次交付变成 1（准时）或 0（延期）， 再用 AVG 求平均，就是准时率。COUNT 准时次数 ÷ 总次数也是同一回事。 </h2><pre>SELECT
+    s.supplier_name AS 供应商,
+    COUNT(d.delivery_id) AS 交付次数,
+    SUM(CASE WHEN d.delivery_date &lt;= d.planned_delivery_date THEN 1 ELSE 0 END) AS 准时次数,
+    ROUND(100.0 * AVG(CASE WHEN d.delivery_date &lt;= d.planned_delivery_date THEN 1.0 ELSE 0 END), 2) AS 准时交付率_pct
+FROM suppliers s
+JOIN deliveries d ON d.supplier_id = s.supplier_id
+GROUP BY s.supplier_id, s.supplier_name
+ORDER BY 准时交付率_pct DESC</pre><div class="tbl"><table><thead><tr><th>供应商</th><th>交付次数</th><th>准时次数</th><th>准时交付率_pct</th></tr></thead><tbody><tr><td>云帆数据科技</td><td>24</td><td>23</td><td>95.83</td></tr><tr><td>星驰智能采集</td><td>24</td><td>22</td><td>91.67</td></tr><tr><td>优米数联</td><td>24</td><td>22</td><td>91.67</td></tr><tr><td>质检先锋科技</td><td>24</td><td>20</td><td>83.33</td></tr><tr><td>精标数据服务</td><td>24</td><td>18</td><td>75.0</td></tr></tbody></table></div><h2>查询 11  查询 7：实际合格数据单位成本排名 解释：真正有意义的成本不是“报价单价”，而是“每条合格数据到底花了多少钱”： 实际合格单位成本 = 总成本 ÷ 最终合格数量。 报价便宜但返工多、合格少的供应商，算下来可能反而最贵。 这里直接用视图 vw_order_cost_detail，省去重复写 JOIN。 </h2><pre>SELECT
+    supplier_name AS 供应商,
+    COUNT(*) AS 订单数,
+    ROUND(AVG(qualified_unit_cost_cny), 2) AS 平均合格单位成本_元_per条,
+    ROUND(MIN(qualified_unit_cost_cny), 2) AS 最低_元,
+    ROUND(MAX(qualified_unit_cost_cny), 2) AS 最高_元
+FROM vw_order_cost_detail
+WHERE qualified_unit_cost_cny IS NOT NULL
+GROUP BY supplier_name
+ORDER BY 平均合格单位成本_元_per条 ASC</pre><div class="tbl"><table><thead><tr><th>供应商</th><th>订单数</th><th>平均合格单位成本_元_per条</th><th>最低_元</th><th>最高_元</th></tr></thead><tbody><tr><td>精标数据服务</td><td>24</td><td>4.86</td><td>2.47</td><td>20.16</td></tr><tr><td>质检先锋科技</td><td>24</td><td>6.0</td><td>3.8</td><td>18.74</td></tr><tr><td>星驰智能采集</td><td>24</td><td>18.5</td><td>4.94</td><td>46.5</td></tr><tr><td>优米数联</td><td>24</td><td>23.24</td><td>4.64</td><td>50.93</td></tr><tr><td>云帆数据科技</td><td>24</td><td>23.82</td><td>2.94</td><td>33.23</td></tr></tbody></table></div><h2>查询 12  查询 8：采购成本异常识别 解释：用 CTE 先算出每种数据类型的平均单价，再找出单价超过同类均价 1.5 倍的订单。 CTE（WITH …）就是给中间结果起个名字，让复杂查询分两步写、好读好改。 阈值 1.5 倍是业务经验值，可以按实际情况改成 1.3 或 2.0。 注意：异常 ≠ 一定有问题，它只是提醒“这几单值得人工复核”。 </h2><pre>WITH type_avg AS (
+    SELECT data_type, AVG(unit_price * exchange_rate) AS avg_price_cny
+    FROM purchase_orders
+    GROUP BY data_type
+)
+SELECT
+    po.order_id AS 订单号,
+    s.supplier_name AS 供应商,
+    po.data_type AS 数据类型,
+    po.order_date AS 下单日期,
+    ROUND(po.unit_price * po.exchange_rate, 2) AS 单价_元,
+    ROUND(t.avg_price_cny, 2) AS 同类均价_元,
+    ROUND(po.unit_price * po.exchange_rate / t.avg_price_cny, 2) AS 高出均价倍数
+FROM purchase_orders po
+JOIN suppliers s ON s.supplier_id = po.supplier_id
+JOIN type_avg t ON t.data_type = po.data_type
+WHERE po.unit_price * po.exchange_rate &gt; 1.5 * t.avg_price_cny
+ORDER BY 高出均价倍数 DESC</pre><div class="tbl"><table><thead><tr><th>订单号</th><th>供应商</th><th>数据类型</th><th>下单日期</th><th>单价_元</th><th>同类均价_元</th><th>高出均价倍数</th></tr></thead><tbody><tr><td>58</td><td>优米数联</td><td>标注数据</td><td>2025-11-15</td><td>9.26</td><td>3.27</td><td>2.83</td></tr><tr><td>93</td><td>优米数联</td><td>UMI</td><td>2025-11-03</td><td>45.4</td><td>21.49</td><td>2.11</td></tr><tr><td>17</td><td>星驰智能采集</td><td>真机数据</td><td>2025-11-02</td><td>43.18</td><td>26.03</td><td>1.66</td></tr><tr><td>111</td><td>云帆数据科技</td><td>标注数据</td><td>2026-01-05</td><td>5.32</td><td>3.27</td><td>1.63</td></tr><tr><td>31</td><td>云帆数据科技</td><td>质检数据</td><td>2026-01-18</td><td>6.55</td><td>4.22</td><td>1.55</td></tr><tr><td>66</td><td>云帆数据科技</td><td>质检数据</td><td>2025-10-26</td><td>6.51</td><td>4.22</td><td>1.54</td></tr></tbody></table></div><h2>查询 13  查询 9：连续多个周期质量不达标的供应商识别 解释：先按“供应商 × 月”算首次合格率，达标线是 90%； 再把同一个供应商相邻两个月的记录拼在一起（自连接）， 只要连续两个月都低于 90%，就列出来。 业务含义：单月波动可能是偶然，连续不达标才说明供应商的质量真的出了问题， 需要约谈、整改或减少订单。 </h2><pre>WITH monthly_quality AS (
+    SELECT
+        d.supplier_id,
+        s.supplier_name,
+        strftime(&#x27;%Y-%m&#x27;, d.delivery_date) AS month,
+        ROUND(100.0 * SUM(d.first_pass_quantity) / NULLIF(SUM(d.delivered_quantity), 0), 2) AS first_pass_rate_pct
+    FROM deliveries d
+    JOIN suppliers s ON s.supplier_id = d.supplier_id
+    GROUP BY d.supplier_id, s.supplier_name, strftime(&#x27;%Y-%m&#x27;, d.delivery_date)
+),
+bad_months AS (
+    SELECT * FROM monthly_quality WHERE first_pass_rate_pct &lt; 90
+)
+SELECT
+    a.supplier_name AS 供应商,
+    a.month AS 第一个月,
+    a.first_pass_rate_pct AS 第一个月首次合格率_pct,
+    b.month AS 第二个月,
+    b.first_pass_rate_pct AS 第二个月首次合格率_pct
+FROM bad_months a
+JOIN bad_months b
+  ON b.supplier_id = a.supplier_id
+ AND b.month = strftime(&#x27;%Y-%m&#x27;, date(a.month || &#x27;-01&#x27;, &#x27;+1 month&#x27;))
+ORDER BY a.supplier_name, a.month</pre><div class="tbl"><table><thead><tr><th>供应商</th><th>第一个月</th><th>第一个月首次合格率_pct</th><th>第二个月</th><th>第二个月首次合格率_pct</th></tr></thead><tbody><tr><td>星驰智能采集</td><td>2025-11</td><td>88.63</td><td>2025-12</td><td>86.32</td></tr><tr><td>星驰智能采集</td><td>2025-12</td><td>86.32</td><td>2026-01</td><td>87.88</td></tr><tr><td>精标数据服务</td><td>2025-09</td><td>84.04</td><td>2025-10</td><td>83.35</td></tr><tr><td>精标数据服务</td><td>2025-10</td><td>83.35</td><td>2025-11</td><td>82.46</td></tr><tr><td>精标数据服务</td><td>2025-11</td><td>82.46</td><td>2025-12</td><td>81.61</td></tr><tr><td>精标数据服务</td><td>2025-12</td><td>81.61</td><td>2026-01</td><td>83.33</td></tr><tr><td>精标数据服务</td><td>2026-01</td><td>83.33</td><td>2026-02</td><td>83.44</td></tr></tbody></table></div><h2>查询 14  查询 10：最近一个月与上个月的采购成本变化 解释：不写死具体月份，而是取数据里最晚的下单日期所在的月份当“最近一个月”， 再往前推一个月当“上个月”，这样新增数据后不用改 SQL。 变化金额 = 最近一月 - 上一月；变化率 = 变化金额 ÷ 上一月。 用视图 vw_monthly_cost，月份汇总已经算好了。 </h2><pre>WITH ranked AS (
+    SELECT
+        month,
+        purchase_amount_cny,
+        total_cost_cny,
+        ROW_NUMBER() OVER (ORDER BY month DESC) AS rn
+    FROM vw_monthly_cost
+)
+SELECT
+    (SELECT month FROM ranked WHERE rn = 2) AS 上个月,
+    (SELECT purchase_amount_cny FROM ranked WHERE rn = 2) AS 上个月采购金额_元,
+    (SELECT month FROM ranked WHERE rn = 1) AS 最近一个月,
+    (SELECT purchase_amount_cny FROM ranked WHERE rn = 1) AS 最近一个月采购金额_元,
+    ROUND((SELECT purchase_amount_cny FROM ranked WHERE rn = 1)
+        - (SELECT purchase_amount_cny FROM ranked WHERE rn = 2), 2) AS 变化金额_元,
+    ROUND(100.0 * ((SELECT purchase_amount_cny FROM ranked WHERE rn = 1)
+        - (SELECT purchase_amount_cny FROM ranked WHERE rn = 2))
+        / NULLIF((SELECT purchase_amount_cny FROM ranked WHERE rn = 2), 0), 2) AS 变化率_pct</pre><div class="tbl"><table><thead><tr><th>上个月</th><th>上个月采购金额_元</th><th>最近一个月</th><th>最近一个月采购金额_元</th><th>变化金额_元</th><th>变化率_pct</th></tr></thead><tbody><tr><td>2025-12</td><td>704158.3</td><td>2026-01</td><td>462138.49</td><td>-242019.81</td><td>-34.37</td></tr></tbody></table></div>
+<a class="dl" href="./supplier-sql-demo.zip">下载 supplier-sql-demo.zip</a><p class="note">虚构模拟数据，个人独立学习制作。</p></div>
 <script>if(window.self!==window.top){var n=document.querySelector('.site-nav');if(n)n.style.display='none';}</script>
 </body></html>
