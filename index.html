@@ -14,7 +14,7 @@ header h1 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; font-
 header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-spacing: 1.5px; color: #7a857f; margin-left: 16px; }
 
 /* ---------- two columns ---------- */
-.columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
+.columns { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; align-items: start; }
 .col-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
 .col-no { font-family: Georgia, 'Songti SC', serif; font-style: italic; font-size: 24px; color: var(--col-accent); }
 .col-head h2 { font-size: 18px; letter-spacing: 1.5px; white-space: nowrap; }
@@ -27,10 +27,12 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .shell.viewing .item { height: auto; }
 .col-head::after { content: ''; flex: 1; border-top: 1px solid #d8d2c2; transform: translateY(-5px); }
 .col-resume { --col-accent: #176b5b; }
-.col-portfolio { --col-accent: #2456a6; }
+.col-latest { --col-accent: #2456a6; }
+.col-archive { --col-accent: #8a7a5c; }
+.col-assets { --col-accent: #7a5ba6; }
 
 /* ---------- cards ---------- */
-.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: stretch; height: 146px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: stretch; height: 178px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
 .item:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
 .item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
 .item[data-doc="interview-review"] { --accent: #b06367; --soft: #f6e8e9; }
@@ -42,7 +44,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .item[data-doc="github-review"] { --accent: #2456a6; --soft: #e3ebf7; }
 .item[data-doc="resume-layout"] { --accent: #176b5b; --soft: #d4e8dc; }
 .item.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
-.thumb { display: block; flex: 0 0 104px; width: 104px; object-fit: cover; object-position: top center; background: #eef0ee; border-right: 1px solid #eee9db; }
+.thumb { display: block; flex: 0 0 82px; width: 82px; object-fit: cover; object-position: top center; background: #eef0ee; border-right: 1px solid #eee9db; }
 .thumb-portrait { object-fit: contain; object-position: center; padding: 10px 6px; }
 .thumb-contain { object-fit: contain; object-position: center; background: var(--soft); padding: 8px; }
 .item-body { padding: 12px 14px 13px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -51,8 +53,8 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .item h3 { font-size: 15px; line-height: 1.35; margin-bottom: 4px; }
 .tags { font-size: 11.5px; color: var(--accent); font-weight: 700; }
 .desc { font-size: 12.5px; line-height: 1.55; color: #3f514d; }
-.item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 11px; flex-wrap: wrap; }
-.item-actions a { text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
+.item-actions { display: flex; gap: 5px; margin-top: auto; padding-top: 9px; flex-wrap: nowrap; }
+.item-actions a { text-decoration: none; font-size: 11px; font-weight: 700; padding: 5px 7px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
 .item-actions a:hover { filter: brightness(1.07); }
 .primary { background: var(--accent); color: #fff; }
 .ghost { border: 1.5px solid var(--accent); color: var(--accent); background: #fff; }
@@ -175,7 +177,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="item-body">
 <div class="meta-row"><span class="chip">作品复盘</span><span class="tags">Vibe Coding · 11 个仓库 · 简历取舍</span></div>
 <h3>2026 年 AI / Vibe Coding 作品复盘</h3>
-<p class="desc">今年做过的网站与工具清单，哪些能进简历写清楚了。</p>
+<p class="desc">网站与工具清单，附简历取舍。</p>
 <div class="item-actions"><a class="primary" href="./assets/github-review/" data-view="github-review">查看在线版</a><a class="ghost" href="./assets/github-review/preview.jpg" data-preview="2026 年 AI / Vibe Coding 作品复盘" data-pdf="./assets/github-review/github-2026-review.md">横版预览图</a><a class="ghost" href="./assets/github-review/github-2026-review.md">下载 MD</a></div>
 </div>
 </div>
@@ -191,8 +193,8 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </div>
 </section>
 
-<section class="col-portfolio">
-<div class="col-head"><span class="col-no">03</span><span class="col-arrow">▾</span><h2>最新简历与作品集</h2><span class="col-en">Latest Resume &amp; Portfolio</span></div>
+<section class="col-latest">
+<div class="col-head"><span class="col-no">03</span><span class="col-arrow">▾</span><h2>最新简历</h2><span class="col-en">Latest Resume</span></div>
 
 <div class="item" data-doc="tech-ops">
 <img class="thumb thumb-portrait" src="./tech-ops/cover.jpg" alt="中文简历 · 通用版预览">
@@ -204,12 +206,26 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </div>
 </div>
 
+<div class="item" data-doc="resume-en">
+<img class="thumb thumb-contain" src="./resume-en/cover.jpg" alt="英文简历 · 通用版预览">
+<div class="item-body">
+<div class="meta-row"><span class="chip">英文版</span><span class="tags">Integrated Marketing · Project Coordination</span></div>
+<h3>英文简历 · 通用版</h3>
+<p class="desc">Updated 2026-12-16.</p>
+<div class="item-actions"><a class="primary" href="./resume-en/" data-view="resume-en">查看在线版</a><a class="ghost" href="./resume-en/preview.jpg" data-preview="英文简历 · 通用版" data-pdf="./resume-en/resume-en.pdf">横版预览图</a><a class="ghost" href="./resume-en/resume-en.pdf">下载 PDF</a></div>
+</div>
+</div>
+</section>
+
+<section class="col-archive">
+<div class="col-head"><span class="col-no">04</span><span class="col-arrow">▾</span><h2>曾用作品集</h2><span class="col-en">Past Portfolio</span></div>
+
 <div class="item" data-doc="litho-brief">
 <img class="thumb thumb-contain" src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面">
 <div class="item-body">
 <div class="meta-row"><span class="chip">市场简报</span><span class="tags">半导体设备 · 竞品分析 · 线索挖掘</span></div>
 <h3>光刻设备双轨战略：自主研发与翻新再造市场简报</h3>
-<p class="desc">市场机会、竞争格局与线索台账，共 6 页。</p>
+<p class="desc">竞争格局与线索台账，共 6 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">查看在线版</a><a class="ghost" href="./portfolio/litho-brief/preview.jpg" data-preview="光刻设备双轨战略市场简报" data-pdf="./portfolio/litho-brief/litho-market-brief.pdf">预览图</a><a class="ghost" href="./portfolio/litho-brief/litho-market-brief.pdf">下载 PDF</a></div>
 </div>
 </div>
@@ -267,6 +283,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
     'career-positioning': { url: './assets/career-positioning/', title: '职业定位与目标方向（合并版）', pdf: './assets/career-positioning/career-positioning.md', accent: '#7a5ba6' },
     'github-review': { url: './assets/github-review/', title: '2026 年 AI / Vibe Coding 作品复盘', pdf: './assets/github-review/github-2026-review.md', accent: '#2456a6' },
     'resume-layout': { url: './assets/resume-layout/', title: '简历排版规范', pdf: './assets/resume-layout/resume-layout.md', accent: '#176b5b' },
+    'resume-en': { url: './resume-en/', title: '英文简历 · 通用版', pdf: './resume-en/resume-en.pdf', accent: '#176b5b' },
     'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a' }
   };
   var shell = document.getElementById('shell');
