@@ -52,7 +52,8 @@ li b { color: #176b5b; font-weight: 700; }
 .edu-line.muted { display: block; margin-top: 1mm; font-size: 9.4pt; line-height: 1.5; color: #3f514d; }
 .page-footer { position: absolute; left: 12mm; right: 12mm; bottom: 3.6mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7d8b88; border-top: 1px solid #d8e0de; padding-top: 1.4mm; }
 
-.key-line { margin-top: 2.2mm; font-size: 9.4pt; line-height: 1.55; color: #334642; text-align: justify; }
+.key-line { margin-top: 2.2mm; font-size: 9.4pt; line-height: 1.55; color: #334642; text-align: justify; position: relative; padding-left: 3.8mm; }
+.key-line::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.8mm; height: 1.8mm; background: #d39335; }
 .key-line b { color: #176b5b; }
 @media screen { body { max-width: 834px; margin: 0 auto; padding: 24px 20px 48px; } }
 </style>
@@ -156,7 +157,7 @@ li b { color: #176b5b; font-weight: 700; }
     <h2><span class="num"><span>05</span><span>教育背景与证书</span></span></h2>
     <div class="section-frame">
     <div class="edu-line"><b>华东师范大学 · 法学本科</b><span class="edu-date">2019 - 2021</span></div>
-    <div class="edu-line"><b>常州工程职业技术学院 · 经济管理（大专）</b><span class="edu-date">2014 - 2017</span></div>
+    <div class="edu-line"><b>常州工程职业技术学院 · 经济管理</b><span class="edu-date">2014 - 2017</span></div>
     <p class="edu-line muted">大学英语四级 CET-4 · 全国计算机等级一级 · 普通话二级甲等 · 会计从业资格证 · 驾驶证 C1</p>
     </div>
   </div>
