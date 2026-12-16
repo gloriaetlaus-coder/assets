@@ -14,8 +14,9 @@ header h1 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; font-
 header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-spacing: 1.5px; color: #7a857f; margin-left: 16px; }
 
 /* ---------- two columns ---------- */
-.columns { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; align-items: start; }
-.col-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.columns section { min-width: 0; }
+.col-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; overflow: hidden; }
 .col-no { font-family: Georgia, 'Songti SC', serif; font-style: italic; font-size: 24px; color: var(--col-accent); }
 .col-head h2 { font-size: 18px; letter-spacing: 1.5px; white-space: nowrap; }
 .col-head .col-en { font-family: Georgia, serif; font-style: italic; font-size: 12px; letter-spacing: 1.5px; color: #9aa39d; white-space: nowrap; }
@@ -32,7 +33,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .col-assets { --col-accent: #7a5ba6; }
 
 /* ---------- cards ---------- */
-.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: stretch; height: 178px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: stretch; height: 188px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
 .item:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
 .item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
 .item[data-doc="interview-review"] { --accent: #b06367; --soft: #f6e8e9; }
@@ -125,7 +126,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 
 <div class="columns">
 <section class="col-resume">
-<div class="col-head"><span class="col-no">01</span><span class="col-arrow">▾</span><h2>职业路径规划复盘</h2><span class="col-en">Career Planning &amp; Reviews</span></div>
+<div class="col-head"><span class="col-no">01</span><span class="col-arrow">▾</span><h2>职业路径规划复盘</h2><span class="col-en">Career Reviews</span></div>
 
 <div class="item" data-doc="interview-review">
 <img class="thumb thumb-portrait" src="./interview-review/preview.jpg" alt="引众面试复盘预览">
@@ -142,7 +143,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="item-body">
 <div class="meta-row"><span class="chip">JD 体检</span><span class="tags">19 项逐条对照 · 8 周补全计划</span></div>
 <h3>市场部经理 JD 逐项体检 · 8周补全计划</h3>
-<p class="desc">9 条已具备、5 条改写即用、5 条真缺口，共 18 页。</p>
+<p class="desc">9 条已具备、5 条改写、5 条缺口，共 18 页。</p>
 <div class="item-actions"><a class="primary" href="./jd-check/" data-view="jd-check">查看在线版</a><a class="ghost" href="./jd-check/preview.jpg" data-preview="市场部经理 JD 逐项体检 · 8周补全计划" data-pdf="./jd-check/mkt-jd-check.pdf">横版预览图</a><a class="ghost" href="./jd-check/mkt-jd-check.pdf">下载 PDF</a></div>
 </div>
 </div>
