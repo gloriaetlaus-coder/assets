@@ -6,7 +6,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f6f4ef; color: #1e2a32; }
 .shell { min-height: 100vh; }
-.list { max-width: 1280px; margin: 0 auto; padding: 20px 28px 24px; }
+.list { max-width: 1460px; margin: 0 auto; padding: 18px 24px 22px; }
 
 /* ---------- header ---------- */
 header { padding-bottom: 12px; border-bottom: 2px solid #1e2a32; margin-bottom: 16px; }
@@ -14,11 +14,11 @@ header h1 { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; font-
 header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-spacing: 1.5px; color: #7a857f; margin-left: 16px; }
 
 /* ---------- two columns ---------- */
-.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+.columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: start; }
 .col-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .col-no { font-family: Georgia, 'Songti SC', serif; font-style: italic; font-size: 24px; color: var(--col-accent); }
-.col-head h2 { font-size: 19px; letter-spacing: 2px; white-space: nowrap; }
-.col-head .col-en { font-family: Georgia, serif; font-style: italic; font-size: 14px; letter-spacing: 1.5px; color: #9aa39d; white-space: nowrap; }
+.col-head h2 { font-size: 18px; letter-spacing: 1.5px; white-space: nowrap; }
+.col-head .col-en { font-family: Georgia, serif; font-style: italic; font-size: 12px; letter-spacing: 1.5px; color: #9aa39d; white-space: nowrap; }
 .col-arrow { display: none; font-size: 15px; color: var(--col-accent); transition: transform .25s ease; }
 .shell.viewing .col-arrow { display: inline-block; }
 .shell.viewing .col-head { cursor: pointer; user-select: none; }
@@ -30,7 +30,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .col-portfolio { --col-accent: #2456a6; }
 
 /* ---------- cards ---------- */
-.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 10px; display: flex; align-items: stretch; height: 148px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 10px; display: flex; align-items: stretch; height: 154px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
 .item:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
 .item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
 .item[data-doc="interview-review"] { --accent: #b06367; --soft: #f6e8e9; }
@@ -38,18 +38,21 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .item[data-doc="litho-brief"] { --accent: #2456a6; --soft: #e3ebf7; }
 .item[data-doc="litho-article"] { --accent: #1d6f8e; --soft: #e0eef3; }
 .item[data-doc="douyin-report"] { --accent: #a8741a; --soft: #f7ecd4; }
+.item[data-doc="career-positioning"] { --accent: #7a5ba6; --soft: #efe9f7; }
+.item[data-doc="github-review"] { --accent: #2456a6; --soft: #e3ebf7; }
+.item[data-doc="resume-layout"] { --accent: #176b5b; --soft: #d4e8dc; }
 .item.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
-.thumb { display: block; flex: 0 0 182px; width: 182px; object-fit: cover; object-position: top center; background: #eef0ee; border-right: 1px solid #eee9db; }
+.thumb { display: block; flex: 0 0 104px; width: 104px; object-fit: cover; object-position: top center; background: #eef0ee; border-right: 1px solid #eee9db; }
 .thumb-portrait { object-fit: contain; object-position: center; padding: 10px 6px; }
 .thumb-contain { object-fit: contain; object-position: center; background: var(--soft); padding: 8px; }
-.item-body { padding: 14px 18px 15px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-body { padding: 12px 14px 13px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .chip { background: var(--soft); color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 2px 11px; border-radius: 999px; }
-.item h3 { font-size: 16px; line-height: 1.35; margin-bottom: 4px; }
-.tags { font-size: 12.5px; color: var(--accent); font-weight: 700; }
-.desc { font-size: 13px; line-height: 1.55; color: #3f514d; }
+.item h3 { font-size: 15px; line-height: 1.35; margin-bottom: 4px; }
+.tags { font-size: 11.5px; color: var(--accent); font-weight: 700; }
+.desc { font-size: 12.5px; line-height: 1.55; color: #3f514d; }
 .item-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 11px; flex-wrap: wrap; }
-.item-actions a { text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
+.item-actions a { text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
 .item-actions a:hover { filter: brightness(1.07); }
 .primary { background: var(--accent); color: #fff; }
 .ghost { border: 1.5px solid var(--accent); color: var(--accent); background: #fff; }
@@ -83,13 +86,16 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
   .shell.viewing .list { max-width: 1240px; margin: 0 auto; }
   .viewer { display: none !important; }
 }
+@media (max-width: 1100px) {
+  .columns { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 820px) {
   .columns { grid-template-columns: 1fr; gap: 12px; }
   .list { padding: 22px 16px 36px; }
   header h1 { font-size: 24px; white-space: normal; }
   header h1 .en { display: block; margin: 4px 0 0; font-size: 14px; }
   .thumb { flex-basis: 100px; width: 100px; }
-  .item { height: auto; min-height: 148px; }
+  .item { height: auto; min-height: 154px; }
   .item-body { padding: 12px 14px 13px; }
 }
 @media (max-width: 640px) {
@@ -151,16 +157,50 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </div>
 </section>
 
+<section class="col-assets">
+<div class="col-head"><span class="col-no">02</span><span class="col-arrow">▾</span><h2>个人数字资产</h2><span class="col-en">Digital Assets</span></div>
+
+<div class="item" data-doc="career-positioning">
+<img class="thumb thumb-contain" src="./assets/career-positioning/cover.jpg" alt="职业定位与目标方向封面">
+<div class="item-body">
+<div class="meta-row"><span class="chip">职业定位</span><span class="tags">目标方向 · 筛选标准 · 事实边界</span></div>
+<h3>职业定位与目标方向（合并版）</h3>
+<p class="desc">2026-12-16 更新版，职位筛选与面试准备的统一依据。</p>
+<div class="item-actions"><a class="primary" href="./assets/career-positioning/" data-view="career-positioning">查看在线版</a><a class="ghost" href="./assets/career-positioning/preview.jpg" data-preview="职业定位与目标方向（合并版）" data-pdf="./assets/career-positioning/career-positioning.md">横版预览图</a><a class="ghost" href="./assets/career-positioning/career-positioning.md">下载 MD</a></div>
+</div>
+</div>
+
+<div class="item" data-doc="github-review">
+<img class="thumb thumb-contain" src="./assets/github-review/cover.jpg" alt="2026 年 GitHub 作品复盘封面">
+<div class="item-body">
+<div class="meta-row"><span class="chip">作品复盘</span><span class="tags">Vibe Coding · 11 个仓库 · 简历取舍</span></div>
+<h3>2026 年 AI / Vibe Coding 作品复盘</h3>
+<p class="desc">今年做过的网站与工具清单，哪些能进简历写清楚了。</p>
+<div class="item-actions"><a class="primary" href="./assets/github-review/" data-view="github-review">查看在线版</a><a class="ghost" href="./assets/github-review/preview.jpg" data-preview="2026 年 AI / Vibe Coding 作品复盘" data-pdf="./assets/github-review/github-2026-review.md">横版预览图</a><a class="ghost" href="./assets/github-review/github-2026-review.md">下载 MD</a></div>
+</div>
+</div>
+
+<div class="item" data-doc="resume-layout">
+<img class="thumb thumb-contain" src="./assets/resume-layout/cover.jpg" alt="简历排版规范封面">
+<div class="item-body">
+<div class="meta-row"><span class="chip">排版规范</span><span class="tags">对齐纪律 · 间距 · 交付清单</span></div>
+<h3>简历排版规范</h3>
+<p class="desc">多轮改版沉淀的 UI 规则，任何工具改简历前先读这份。</p>
+<div class="item-actions"><a class="primary" href="./assets/resume-layout/" data-view="resume-layout">查看在线版</a><a class="ghost" href="./assets/resume-layout/preview.jpg" data-preview="简历排版规范" data-pdf="./assets/resume-layout/resume-layout.md">横版预览图</a><a class="ghost" href="./assets/resume-layout/resume-layout.md">下载 MD</a></div>
+</div>
+</div>
+</section>
+
 <section class="col-portfolio">
-<div class="col-head"><span class="col-no">02</span><span class="col-arrow">▾</span><h2>最新简历与作品集</h2><span class="col-en">Latest Resume &amp; Portfolio</span></div>
+<div class="col-head"><span class="col-no">03</span><span class="col-arrow">▾</span><h2>最新简历与作品集</h2><span class="col-en">Latest Resume &amp; Portfolio</span></div>
 
 <div class="item" data-doc="tech-ops">
-<img class="thumb thumb-portrait" src="./tech-ops/resume-tech-ops-preview.png" alt="中文简历 · 通用版预览">
+<img class="thumb thumb-portrait" src="./tech-ops/cover.jpg" alt="中文简历 · 通用版预览">
 <div class="item-body">
-<div class="meta-row"><span class="chip">通用版</span><span class="tags">客户项目管理 · 客户维护 · 项目统筹</span></div>
+<div class="meta-row"><span class="chip">通用版</span><span class="tags">整合营销 · 内容策划 · 项目统筹</span></div>
 <h3>中文简历 · 通用版</h3>
-<p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
-<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
+<p class="desc">2026-12-16 更新：8 年整合营销与客户项目统筹。</p>
+<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.jpg" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
 </div>
 </div>
 
@@ -169,7 +209,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="item-body">
 <div class="meta-row"><span class="chip">市场简报</span><span class="tags">半导体设备 · 竞品分析 · 线索挖掘</span></div>
 <h3>光刻设备双轨战略：自主研发与翻新再造市场简报</h3>
-<p class="desc">市场机会、竞争格局、线索台账与销售支持体系，共 6 页。</p>
+<p class="desc">市场机会、竞争格局与线索台账，共 6 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">查看在线版</a><a class="ghost" href="./portfolio/litho-brief/preview.jpg" data-preview="光刻设备双轨战略市场简报" data-pdf="./portfolio/litho-brief/litho-market-brief.pdf">预览图</a><a class="ghost" href="./portfolio/litho-brief/litho-market-brief.pdf">下载 PDF</a></div>
 </div>
 </div>
@@ -179,7 +219,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="item-body">
 <div class="meta-row"><span class="chip">公众号文章</span><span class="tags">半导体设备 · 全生命周期 · 内容写作</span></div>
 <h3>一台光刻机的价值，不止于制造的那一刻</h3>
-<p class="desc">从自主研发到翻新再造，讲清设备全生命周期价值，共 6 页。</p>
+<p class="desc">讲清设备全生命周期价值，共 6 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/litho-article/" data-view="litho-article">查看在线版</a><a class="ghost" href="./portfolio/litho-article/preview.jpg" data-preview="一台光刻机的价值，不止于制造的那一刻" data-pdf="./portfolio/litho-article/litho-lifecycle-article.pdf">横版预览图</a><a class="ghost" href="./portfolio/litho-article/litho-lifecycle-article.pdf">下载 PDF</a></div>
 </div>
 </div>
@@ -189,7 +229,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="item-body">
 <div class="meta-row"><span class="chip">行业报告</span><span class="tags">抖音本地生活 · 数据洞察 · 餐饮线上化</span></div>
 <h3>2026抖音餐饮线上化生态洞察报告</h3>
-<p class="desc">平台数据、政策红利与获客方式变迁，共 11 页。</p>
+<p class="desc">平台数据与获客方式变迁，共 11 页。</p>
 <div class="item-actions"><a class="primary" href="./portfolio/douyin-report/" data-view="douyin-report">查看在线版</a><a class="ghost" href="./portfolio/douyin-report/preview.jpg" data-preview="2026抖音餐饮线上化生态洞察报告" data-pdf="./portfolio/douyin-report/douyin-catering-report.pdf">预览图</a><a class="ghost" href="./portfolio/douyin-report/douyin-catering-report.pdf">下载 PDF</a></div>
 </div>
 </div>
@@ -224,6 +264,9 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
     playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F' },
     'litho-brief': { url: './portfolio/litho-brief/', title: '光刻设备双轨战略市场简报', pdf: './portfolio/litho-brief/litho-market-brief.pdf', accent: '#2456a6' },
     'litho-article': { url: './portfolio/litho-article/', title: '一台光刻机的价值，不止于制造的那一刻', pdf: './portfolio/litho-article/litho-lifecycle-article.pdf', accent: '#1d6f8e' },
+    'career-positioning': { url: './assets/career-positioning/', title: '职业定位与目标方向（合并版）', pdf: './assets/career-positioning/career-positioning.md', accent: '#7a5ba6' },
+    'github-review': { url: './assets/github-review/', title: '2026 年 AI / Vibe Coding 作品复盘', pdf: './assets/github-review/github-2026-review.md', accent: '#2456a6' },
+    'resume-layout': { url: './assets/resume-layout/', title: '简历排版规范', pdf: './assets/resume-layout/resume-layout.md', accent: '#176b5b' },
     'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a' }
   };
   var shell = document.getElementById('shell');
