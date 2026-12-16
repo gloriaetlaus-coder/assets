@@ -4,70 +4,61 @@
 <title>简历、复盘与作品集</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif;background:#f6f4ef;color:#1e2a32}
+body{font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif;color:#1e2a32;
+background:linear-gradient(135deg,#fdf6ec 0%,#f3f7f2 45%,#eef3fa 100%);min-height:100vh}
 .shell{min-height:100vh}
-.list{max-width:1480px;margin:0 auto;padding:14px 24px 12px}
-header{padding-bottom:8px;border-bottom:2px solid #1e2a32;margin-bottom:12px;cursor:pointer}
-header h1{font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif;font-size:27px;font-weight:700;letter-spacing:1px;line-height:1.2;white-space:nowrap}
+.list{max-width:1500px;margin:0 auto;padding:16px 26px 14px}
+header{padding-bottom:9px;border-bottom:2px solid #1e2a32;margin-bottom:14px;cursor:pointer}
+header h1{font-size:28px;font-weight:700;letter-spacing:1px;line-height:1.2;white-space:nowrap}
 header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.5px;color:#7a857f;margin-left:16px}
-.row{display:grid;grid-template-columns:118px repeat(3,minmax(0,1fr)) 118px repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;align-items:stretch}
-.works-wrap{display:flex;gap:10px}
-.works-rows{flex:1;min-width:0}
-.intro-panel{flex:0 0 322px;background:#1e2a32;color:#f2efe6;border-radius:14px;padding:18px 20px;margin-bottom:10px;display:flex;flex-direction:column;justify-content:center}
-.intro-panel h3{font-family:Georgia,'Songti SC',serif;font-size:19px;margin-bottom:8px}
-.intro-panel p{font-size:13px;line-height:1.7;color:#cfd6d1}
-@media(max-width:1100px){.intro-panel{display:none}}
-.sec-label{flex:0 0 118px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 4px}
-.sec-spacer{flex:0 0 118px}
-.sec-label .no{font-family:Georgia,serif;font-style:italic;font-size:22px;color:var(--c);line-height:1}
-.sec-label .nm{font-weight:700;font-size:15px;letter-spacing:1px;line-height:1.35}
-.sec-label .en{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#9aa39d}
-.dir{flex:0 0 30px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:4px;font-weight:700;font-size:13px;color:#fff;background:var(--c);border-radius:10px}
-.flip{min-width:0;height:158px;perspective:900px;cursor:pointer}
+.columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
+.col-head{display:flex;flex-direction:column;gap:1px;margin-bottom:10px;min-height:64px}
+.col-head .no{font-style:italic;font-size:23px;color:var(--c);line-height:1}
+.col-head .nm{font-weight:700;font-size:16px;letter-spacing:1px;line-height:1.35}
+.col-head .en{font-style:italic;font-size:11.5px;color:#9aa39d}
+.flip{height:148px;margin-bottom:10px;perspective:900px;cursor:pointer}
 .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
 @media(hover:hover){.flip:hover .flip-inner{transform:rotateY(180deg)}}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid #e3ded2;background:#fff}
-.front{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 52%,#ffffff),var(--accent))}
-.front img{display:none}
-.front .short{color:#fff;font-weight:700;font-size:21px;letter-spacing:3px;text-align:center;padding:0 8px;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-.row .flip:nth-of-type(3n+1) .front{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 68%,#ffffff),color-mix(in srgb,var(--accent) 88%,#ffffff))}
-.row .flip:nth-of-type(3n+2) .front{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,#ffffff),var(--accent))}
-.row .flip:nth-of-type(3n) .front{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,#ffffff),color-mix(in srgb,var(--accent) 82%,#000000))}
-.back{transform:rotateY(180deg);padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--accent)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;
+border:1px solid rgba(255,255,255,.75);box-shadow:0 6px 20px rgba(90,110,100,.13),inset 0 1px 0 rgba(255,255,255,.85);
+backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.front{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.front .short{color:#24332e;font-weight:700;font-size:21px;letter-spacing:3px;text-align:center;padding:0 8px}
+.back{transform:rotateY(180deg);padding:11px 13px;display:flex;flex-direction:column;background:rgba(255,255,255,.78)}
 .back .tags{font-size:11px;font-weight:700;color:var(--accent)}
 .back h3{font-size:13.5px;line-height:1.35;margin:2px 0}
 .back p{font-size:11.5px;line-height:1.5;color:#3f514d}
-.acts{display:flex;gap:5px;margin-top:auto;flex-wrap:nowrap}
-.acts a{text-decoration:none;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;white-space:nowrap}
-.acts .primary{background:var(--accent);color:#fff}
-.acts .ghost{border:1.5px solid var(--accent);color:var(--accent);background:#fff}
+.acts{margin-top:auto}
+.acts a{display:inline-block;text-decoration:none;font-size:12px;font-weight:700;padding:6px 18px;border-radius:999px;background:var(--accent);color:#fff}
 .viewer{display:none}
 .shell.viewing{display:flex}
-.shell.viewing .list{flex:0 0 400px;max-width:none;margin:0;padding:20px 18px 24px}
-.shell.viewing .row{flex-wrap:wrap}
-.shell.viewing .flip{flex:1 1 160px;height:150px}
-.shell.viewing .sec-label,.shell.viewing .sec-spacer{flex:1 1 100%}
-.shell.viewing .dir{writing-mode:horizontal-tb;flex:1 1 100%;padding:5px}
+.shell.viewing .list{flex:0 0 380px;max-width:none;margin:0;padding:16px 18px 20px;overflow-y:auto;max-height:100vh;
+background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.7)}
+.shell.viewing header h1{font-size:20px;white-space:normal}
+.shell.viewing header h1 .en{display:block;margin:2px 0 0;font-size:12.5px}
+.shell.viewing .columns{grid-template-columns:1fr;gap:2px}
+.shell.viewing .col-head{flex-direction:row;align-items:baseline;gap:8px;min-height:0;margin:12px 0 6px}
+.shell.viewing .col-head .no{font-size:16px}
+.shell.viewing .col-head .nm{font-size:14px}
+.shell.viewing .flip{height:46px;margin-bottom:6px;perspective:none}
+.shell.viewing .flip-inner{transform:none!important;transition:none}
+.shell.viewing .face.back{display:none}
+.shell.viewing .front{justify-content:flex-start;padding:0 16px}
+.shell.viewing .front .short{font-size:15px;letter-spacing:2px}
+.shell.viewing .flip{opacity:.48;filter:saturate(.55) blur(.4px);transition:opacity .3s ease,filter .3s ease}
+.shell.viewing .flip:hover{opacity:.8;filter:none}
+.shell.viewing .flip.active{opacity:1;filter:none}
+.shell.viewing .flip.active .face{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent),0 6px 18px rgba(90,110,100,.18)}
 .shell.viewing .viewer{display:flex;flex:1;flex-direction:column;min-width:0}
-.viewer-bar{background:#fff;border-bottom:1px solid #e3ded2}
-.viewer-bar-in{max-width:860px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:52px}
+.viewer-bar{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-bottom:1px solid #e3ded2}
+.viewer-bar-in{padding:0 20px;display:flex;align-items:center;gap:14px;height:52px}
 .viewer-bar .title{flex:none;min-width:0;max-width:55%;background:var(--accent,#176b5b);color:#fff;font-weight:700;padding:5px 14px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .viewer-bar button,.viewer-bar a{font:inherit;font-size:13.5px;font-weight:700;color:#3f514d;background:none;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
 #viewerFrame{flex:1;width:100%;border:0;background:#fff}
-.lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(18,28,26,.93);align-items:center;justify-content:center;padding:10px}
-.lightbox.open{display:flex}
-.lightbox img{max-width:100%;max-height:calc(100vh - 20px);object-fit:contain;border-radius:4px;box-shadow:0 10px 48px rgba(0,0,0,.55)}
-.lightbox-title{position:fixed;top:14px;left:16px;z-index:101;color:#fff;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.lightbox-close{position:fixed;top:10px;right:14px;z-index:101;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1e2a32;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.lightbox-download{position:fixed;top:60px;right:14px;z-index:101;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#1e2a32;display:flex;align-items:center;justify-content:center;text-decoration:none}
-@media(max-width:899px){.shell.viewing{display:block}.shell.viewing .viewer{display:none}}
-@media(max-width:820px){
- .list{padding:14px 14px 20px}header h1{font-size:22px;white-space:normal}header h1 .en{display:block;margin:2px 0 0;font-size:13px}
- .row{flex-wrap:wrap}.sec-label,.sec-spacer{flex:1 1 100%}.sec-spacer{display:none}
- .dir{writing-mode:horizontal-tb;flex:1 1 100%;padding:6px;letter-spacing:3px}
- .flip{flex:1 1 44%;height:170px}
-}
+@media(max-width:1100px){.columns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){.shell.viewing{display:block}.shell.viewing .viewer{display:none}.shell.viewing .list{max-height:none}}
+@media(max-width:640px){.columns{grid-template-columns:repeat(2,minmax(0,1fr))}header h1{font-size:22px;white-space:normal}header h1 .en{display:block;margin:2px 0 0;font-size:13px}.flip{height:140px}}
 </style>
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -75,107 +66,127 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="shell" id="shell">
 <div class="list">
 <header><h1>简历、复盘与作品集<span class="en">Resume, Reviews &amp; Portfolio</span></h1></header>
-
-<div class="row"><div class="sec-label" style="--c:#b06367"><span class="no">01</span><span class="nm">市场方向</span><span class="en">Marketing</span></div><div class="flip" data-doc="salon-plan" style="--accent:#b06367">
+<div class="columns">
+<section class="col" style="--c:#b06367">
+<div class="col-head"><span class="no">01</span><span class="nm">市场方向</span><span class="en">Marketing</span></div>
+<div class="flip" data-doc="salon-plan" style="--accent:#b06367;--c1:rgba(234,214,215,0.72);--c2:rgba(210,167,169,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/salon-plan/cover.jpg" alt="20 人行业沙龙策划案封面"><div class="short">沙龙策划</div></div>
+<div class="face front"><div class="short">沙龙策划</div></div>
 <div class="face back"><div class="tags">活动策划 · 示范作品</div><h3>20 人行业沙龙策划案</h3><p>AI 私有化落地闭门沙龙，20 人规模，共 7 页。</p>
-<div class="acts"><a class="primary" href="./works/salon-plan/" data-view="salon-plan">在线版</a><a class="ghost" href="./works/salon-plan/preview.jpg" data-preview="20 人行业沙龙策划案" data-pdf="./works/salon-plan/salon-plan.pdf">预览图</a><a class="ghost" href="./works/salon-plan/salon-plan.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="material-diagnosis" style="--accent:#2f6f5e">
+<div class="acts"><a class="primary" href="./works/salon-plan/" data-view="salon-plan">打开</a></div></div>
+</div></div><div class="flip" data-doc="material-diagnosis" style="--accent:#2f6f5e;--c1:rgba(199,231,223,0.72);--c2:rgba(149,210,194,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/material-diagnosis/cover.jpg" alt="市场物料诊断封面"><div class="short">物料诊断</div></div>
+<div class="face front"><div class="short">物料诊断</div></div>
 <div class="face back"><div class="tags">官网与内容诊断</div><h3>市场物料诊断</h3><p>官网与内容物料诊断与改进清单，共 3 页。</p>
-<div class="acts"><a class="primary" href="./works/material-diagnosis/" data-view="material-diagnosis">在线版</a><a class="ghost" href="./works/material-diagnosis/preview.jpg" data-preview="市场物料诊断" data-pdf="./works/material-diagnosis/material-diagnosis.pdf">预览图</a><a class="ghost" href="./works/material-diagnosis/material-diagnosis.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="annual-plan" style="--accent:#2456a6">
+<div class="acts"><a class="primary" href="./works/material-diagnosis/" data-view="material-diagnosis">打开</a></div></div>
+</div></div><div class="flip" data-doc="annual-plan" style="--accent:#2456a6;--c1:rgba(180,200,233,0.72);--c2:rgba(125,160,217,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/annual-plan/cover.jpg" alt="年度市场推广计划封面"><div class="short">年度计划</div></div>
+<div class="face front"><div class="short">年度计划</div></div>
 <div class="face back"><div class="tags">年度规划 · 示范版</div><h3>年度市场推广计划</h3><p>2026 年度市场推广计划，共 6 页。</p>
-<div class="acts"><a class="primary" href="./works/annual-plan/" data-view="annual-plan">在线版</a><a class="ghost" href="./works/annual-plan/preview.jpg" data-preview="年度市场推广计划" data-pdf="./works/annual-plan/annual-plan.pdf">预览图</a><a class="ghost" href="./works/annual-plan/annual-plan.pdf">下载 PDF</a></div></div>
-</div></div><div></div><div class="flip" data-doc="gpu-whitepaper" style="--accent:#7a5ba6">
+<div class="acts"><a class="primary" href="./works/annual-plan/" data-view="annual-plan">打开</a></div></div>
+</div></div><div class="flip" data-doc="gpu-whitepaper" style="--accent:#7a5ba6;--c1:rgba(195,181,215,0.72);--c2:rgba(157,134,190,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/gpu-whitepaper/cover.jpg" alt="GPU 服务器选型白皮书封面"><div class="short">GPU白皮书</div></div>
+<div class="face front"><div class="short">GPU白皮书</div></div>
 <div class="face back"><div class="tags">选型白皮书 · V1.0</div><h3>GPU 服务器选型白皮书</h3><p>算清 AI 落地要花多少钱，共 9 页。</p>
-<div class="acts"><a class="primary" href="./works/gpu-whitepaper/" data-view="gpu-whitepaper">在线版</a><a class="ghost" href="./works/gpu-whitepaper/preview.jpg" data-preview="GPU 服务器选型白皮书" data-pdf="./works/gpu-whitepaper/gpu-whitepaper.pdf">预览图</a><a class="ghost" href="./works/gpu-whitepaper/gpu-whitepaper.pdf">下载 PDF</a></div></div>
-</div></div></div>
-<div class="row"><div class="sec-label" style="--c:#2456a6"><span class="no">02</span><span class="nm">具身智能</span><span class="en">Embodied AI</span></div><div class="flip" data-doc="excel-model" style="--accent:#2f6f5e">
+<div class="acts"><a class="primary" href="./works/gpu-whitepaper/" data-view="gpu-whitepaper">打开</a></div></div>
+</div></div>
+</section>
+<section class="col" style="--c:#2456a6">
+<div class="col-head"><span class="no">02</span><span class="nm">具身智能</span><span class="en">Embodied AI</span></div>
+<div class="flip" data-doc="excel-model" style="--accent:#2f6f5e;--c1:rgba(212,237,230,0.72);--c2:rgba(162,216,201,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/excel-model/cover.jpg" alt="采购成本核算与质量分析模型封面"><div class="short">成本模型</div></div>
+<div class="face front"><div class="short">成本模型</div></div>
 <div class="face back"><div class="tags">Excel 公式建模</div><h3>采购成本核算与质量分析模型</h3><p>6 张表，成本自动核算与质量分析。</p>
-<div class="acts"><a class="primary" href="./works/excel-model/" data-view="excel-model">在线版</a><a class="ghost" href="./works/excel-model/preview.jpg" data-preview="采购成本核算与质量分析模型" data-pdf="./works/excel-model/supplier-cost-model.xlsx">预览图</a><a class="ghost" href="./works/excel-model/supplier-cost-model.xlsx">下载 Excel</a></div></div>
-</div></div><div class="flip" data-doc="sql-system" style="--accent:#2456a6">
+<div class="acts"><a class="primary" href="./works/excel-model/" data-view="excel-model">打开</a></div></div>
+</div></div><div class="flip" data-doc="sql-system" style="--accent:#2456a6;--c1:rgba(194,210,237,0.72);--c2:rgba(138,170,221,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/sql-system/cover.jpg" alt="供应商 SQL 分析系统封面"><div class="short">SQL系统</div></div>
+<div class="face front"><div class="short">SQL系统</div></div>
 <div class="face back"><div class="tags">SQLite · 10 条查询</div><h3>供应商 SQL 分析系统</h3><p>5 家供应商 120 条记录的分析系统。</p>
-<div class="acts"><a class="primary" href="./works/sql-system/" data-view="sql-system">在线版</a><a class="ghost" href="./works/sql-system/preview.jpg" data-preview="供应商 SQL 分析系统" data-pdf="./works/sql-system/supplier-sql-demo.zip">预览图</a><a class="ghost" href="./works/sql-system/supplier-sql-demo.zip">下载 ZIP</a></div></div>
-</div></div><div class="flip" data-doc="supplier-map" style="--accent:#a8741a">
+<div class="acts"><a class="primary" href="./works/sql-system/" data-view="sql-system">打开</a></div></div>
+</div></div><div class="flip" data-doc="supplier-map" style="--accent:#a8741a;--c1:rgba(233,214,180,0.72);--c2:rgba(217,183,125,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/supplier-map/cover.jpg" alt="供应商资源地图与准入评估封面"><div class="short">资源地图</div></div>
+<div class="face front"><div class="short">资源地图</div></div>
 <div class="face back"><div class="tags">12 家供应商 · 五维评分</div><h3>供应商资源地图与准入评估</h3><p>能力矩阵、合规一票否决、采购模拟。</p>
-<div class="acts"><a class="primary" href="./works/supplier-map/" data-view="supplier-map">在线版</a><a class="ghost" href="./works/supplier-map/preview.jpg" data-preview="供应商资源地图与准入评估" data-pdf="./works/supplier-map/">预览图</a><a class="ghost" href="./works/supplier-map/">在线演示</a></div></div>
-</div></div><div></div><div class="flip" data-doc="workflow-agent" style="--accent:#7a5ba6">
+<div class="acts"><a class="primary" href="./works/supplier-map/" data-view="supplier-map">打开</a></div></div>
+</div></div><div class="flip" data-doc="workflow-agent" style="--accent:#7a5ba6;--c1:rgba(195,181,215,0.72);--c2:rgba(157,134,190,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./works/workflow-agent/cover.jpg" alt="Workflow & AI Agent Demo封面"><div class="short">Agent演示</div></div>
+<div class="face front"><div class="short">Agent演示</div></div>
 <div class="face back"><div class="tags">匹配→审批→验收→结算</div><h3>Workflow & AI Agent Demo</h3><p>确定性规则引擎加人工审批节点。</p>
-<div class="acts"><a class="primary" href="./works/workflow-agent/" data-view="workflow-agent">在线版</a><a class="ghost" href="./works/workflow-agent/preview.jpg" data-preview="Workflow & AI Agent Demo" data-pdf="./works/workflow-agent/embodied-workflow-agent.zip">预览图</a><a class="ghost" href="./works/workflow-agent/embodied-workflow-agent.zip">下载 ZIP</a></div></div>
-</div></div></div>
-<div class="row"><div class="sec-label" style="--c:#176b5b"><span class="no">03</span><span class="nm">职业路径规划复盘</span><span class="en">Career Reviews</span></div><div class="flip" data-doc="interview-review" style="--accent:#b06367">
+<div class="acts"><a class="primary" href="./works/workflow-agent/" data-view="workflow-agent">打开</a></div></div>
+</div></div>
+</section>
+<section class="col" style="--c:#176b5b">
+<div class="col-head"><span class="no">03</span><span class="nm">职业路径规划复盘</span><span class="en">Career Reviews</span></div>
+<div class="flip" data-doc="interview-review" style="--accent:#b06367;--c1:rgba(234,214,215,0.72);--c2:rgba(210,167,169,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./interview-review/cover.jpg" alt="引众面试复盘 · B端获客认知 · 破局剧本封面"><div class="short">面试复盘</div></div>
+<div class="face front"><div class="short">面试复盘</div></div>
 <div class="face back"><div class="tags">B端获客认知</div><h3>引众面试复盘 · B端获客认知 · 破局剧本</h3><p>被拒不是经验不够，是没答出拓客那道题，共 12 页。</p>
-<div class="acts"><a class="primary" href="./interview-review/" data-view="interview-review">在线版</a><a class="ghost" href="./interview-review/preview.jpg" data-preview="引众面试复盘 · B端获客认知 · 破局剧本" data-pdf="./interview-review/mkt-interview-review.pdf">预览图</a><a class="ghost" href="./interview-review/mkt-interview-review.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="jd-check" style="--accent:#2f6f5e">
+<div class="acts"><a class="primary" href="./interview-review/" data-view="interview-review">打开</a></div></div>
+</div></div><div class="flip" data-doc="jd-check" style="--accent:#2f6f5e;--c1:rgba(199,231,223,0.72);--c2:rgba(149,210,194,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./jd-check/cover.jpg" alt="市场部经理 JD 逐项体检 · 8周补全计划封面"><div class="short">JD体检</div></div>
+<div class="face front"><div class="short">JD体检</div></div>
 <div class="face back"><div class="tags">19 项逐条对照</div><h3>市场部经理 JD 逐项体检 · 8周补全计划</h3><p>9 条已具备、5 条改写、5 条缺口，共 18 页。</p>
-<div class="acts"><a class="primary" href="./jd-check/" data-view="jd-check">在线版</a><a class="ghost" href="./jd-check/preview.jpg" data-preview="市场部经理 JD 逐项体检 · 8周补全计划" data-pdf="./jd-check/mkt-jd-check.pdf">预览图</a><a class="ghost" href="./jd-check/mkt-jd-check.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="playbook" style="--accent:#C97B3F">
+<div class="acts"><a class="primary" href="./jd-check/" data-view="jd-check">打开</a></div></div>
+</div></div><div class="flip" data-doc="playbook" style="--accent:#C97B3F;--c1:rgba(233,203,180,0.72);--c2:rgba(217,165,125,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./playbook/cover.jpg" alt="Creator Partnerships 求职作战手册封面"><div class="short">求职手册</div></div>
+<div class="face front"><div class="short">求职手册</div></div>
 <div class="face back"><div class="tags">岗位拆解 · 话术</div><h3>Creator Partnerships 求职作战手册</h3><p>岗位拆解、能力对标、补齐路线，共 11 页。</p>
-<div class="acts"><a class="primary" href="./playbook/" data-view="playbook">在线版</a><a class="ghost" href="./playbook/playbook-preview.jpg" data-preview="Creator Partnerships 求职作战手册" data-pdf="./playbook/creator-partnerships-playbook.pdf">预览图</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div></div>
-</div></div><div class="sec-label" style="--c:#7a5ba6"><span class="no">04</span><span class="nm">个人数字资产</span><span class="en">Digital Assets</span></div><div class="flip" data-doc="career-positioning" style="--accent:#7a5ba6">
+<div class="acts"><a class="primary" href="./playbook/" data-view="playbook">打开</a></div></div>
+</div></div>
+</section>
+<section class="col" style="--c:#7a5ba6">
+<div class="col-head"><span class="no">04</span><span class="nm">个人数字资产</span><span class="en">Digital Assets</span></div>
+<div class="flip" data-doc="career-positioning" style="--accent:#7a5ba6;--c1:rgba(223,215,233,0.72);--c2:rgba(185,169,208,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./assets/career-positioning/cover.jpg" alt="职业定位与目标方向（合并版）封面"><div class="short">职业定位</div></div>
+<div class="face front"><div class="short">职业定位</div></div>
 <div class="face back"><div class="tags">目标方向 · 事实边界</div><h3>职业定位与目标方向（合并版）</h3><p>2026-12-16 更新，筛选与面试的统一依据。</p>
-<div class="acts"><a class="primary" href="./assets/career-positioning/" data-view="career-positioning">在线版</a><a class="ghost" href="./assets/career-positioning/preview.jpg" data-preview="职业定位与目标方向（合并版）" data-pdf="./assets/career-positioning/career-positioning.md">预览图</a><a class="ghost" href="./assets/career-positioning/career-positioning.md">下载 MD</a></div></div>
-</div></div><div class="flip" data-doc="github-review" style="--accent:#2456a6">
+<div class="acts"><a class="primary" href="./assets/career-positioning/" data-view="career-positioning">打开</a></div></div>
+</div></div><div class="flip" data-doc="github-review" style="--accent:#2456a6;--c1:rgba(194,210,237,0.72);--c2:rgba(138,170,221,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./assets/github-review/cover.jpg" alt="2026 年 AI / Vibe Coding 作品复盘封面"><div class="short">作品复盘</div></div>
+<div class="face front"><div class="short">作品复盘</div></div>
 <div class="face back"><div class="tags">11 个仓库 · 简历取舍</div><h3>2026 年 AI / Vibe Coding 作品复盘</h3><p>网站与工具清单，附简历取舍。</p>
-<div class="acts"><a class="primary" href="./assets/github-review/" data-view="github-review">在线版</a><a class="ghost" href="./assets/github-review/preview.jpg" data-preview="2026 年 AI / Vibe Coding 作品复盘" data-pdf="./assets/github-review/github-2026-review.md">预览图</a><a class="ghost" href="./assets/github-review/github-2026-review.md">下载 MD</a></div></div>
-</div></div><div class="flip" data-doc="resume-layout" style="--accent:#176b5b">
+<div class="acts"><a class="primary" href="./assets/github-review/" data-view="github-review">打开</a></div></div>
+</div></div><div class="flip" data-doc="resume-layout" style="--accent:#176b5b;--c1:rgba(180,233,223,0.72);--c2:rgba(125,217,200,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./assets/resume-layout/cover.jpg" alt="简历排版规范封面"><div class="short">排版规范</div></div>
+<div class="face front"><div class="short">排版规范</div></div>
 <div class="face back"><div class="tags">对齐纪律 · 交付清单</div><h3>简历排版规范</h3><p>多轮改版沉淀的 UI 规则。</p>
-<div class="acts"><a class="primary" href="./assets/resume-layout/" data-view="resume-layout">在线版</a><a class="ghost" href="./assets/resume-layout/preview.jpg" data-preview="简历排版规范" data-pdf="./assets/resume-layout/resume-layout.md">预览图</a><a class="ghost" href="./assets/resume-layout/resume-layout.md">下载 MD</a></div></div>
-</div></div></div>
-<div class="row"><div class="sec-label" style="--c:#2456a6"><span class="no">05</span><span class="nm">最新简历</span><span class="en">Latest Resume</span></div><div class="flip" data-doc="tech-ops" style="--accent:#176b5b">
+<div class="acts"><a class="primary" href="./assets/resume-layout/" data-view="resume-layout">打开</a></div></div>
+</div></div>
+</section>
+<section class="col" style="--c:#2456a6">
+<div class="col-head"><span class="no">05</span><span class="nm">最新简历</span><span class="en">Latest Resume</span></div>
+<div class="flip" data-doc="tech-ops" style="--accent:#176b5b;--c1:rgba(208,241,235,0.72);--c2:rgba(152,225,211,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./tech-ops/cover.jpg" alt="中文简历 · 通用版封面"><div class="short">中文简历</div></div>
+<div class="face front"><div class="short">中文简历</div></div>
 <div class="face back"><div class="tags">整合营销 · 内容策划 · 项目统筹</div><h3>中文简历 · 通用版</h3><p>2026-12-16 更新，8 年整合营销与客户项目统筹。</p>
-<div class="acts"><a class="primary" href="./tech-ops/" data-view="tech-ops">在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.jpg" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="resume-en" style="--accent:#176b5b">
+<div class="acts"><a class="primary" href="./tech-ops/" data-view="tech-ops">打开</a></div></div>
+</div></div><div class="flip" data-doc="resume-en" style="--accent:#176b5b;--c1:rgba(194,237,229,0.72);--c2:rgba(138,221,205,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./resume-en/cover.jpg" alt="英文简历 · 通用版封面"><div class="short">英文简历</div></div>
+<div class="face front"><div class="short">英文简历</div></div>
 <div class="face back"><div class="tags">Integrated Marketing</div><h3>英文简历 · 通用版</h3><p>English version, updated 2026-12-16.</p>
-<div class="acts"><a class="primary" href="./resume-en/" data-view="resume-en">在线版</a><a class="ghost" href="./resume-en/preview.jpg" data-preview="英文简历 · 通用版" data-pdf="./resume-en/resume-en.pdf">预览图</a><a class="ghost" href="./resume-en/resume-en.pdf">下载 PDF</a></div></div>
-</div></div><div></div><div class="sec-label" style="--c:#8a7a5c"><span class="no">06</span><span class="nm">曾用作品集</span><span class="en">Past Portfolio</span></div><div class="flip" data-doc="litho-brief" style="--accent:#2456a6">
+<div class="acts"><a class="primary" href="./resume-en/" data-view="resume-en">打开</a></div></div>
+</div></div>
+</section>
+<section class="col" style="--c:#8a7a5c">
+<div class="col-head"><span class="no">06</span><span class="nm">曾用作品集</span><span class="en">Past Portfolio</span></div>
+<div class="flip" data-doc="litho-brief" style="--accent:#2456a6;--c1:rgba(208,221,241,0.72);--c2:rgba(152,180,225,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面"><div class="short">光刻简报</div></div>
+<div class="face front"><div class="short">光刻简报</div></div>
 <div class="face back"><div class="tags">半导体设备 · 竞品分析</div><h3>光刻设备双轨战略市场简报</h3><p>竞争格局与线索台账，共 6 页。</p>
-<div class="acts"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">在线版</a><a class="ghost" href="./portfolio/litho-brief/preview.jpg" data-preview="光刻设备双轨战略市场简报" data-pdf="./portfolio/litho-brief/litho-market-brief.pdf">预览图</a><a class="ghost" href="./portfolio/litho-brief/litho-market-brief.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="litho-article" style="--accent:#1d6f8e">
+<div class="acts"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">打开</a></div></div>
+</div></div><div class="flip" data-doc="litho-article" style="--accent:#1d6f8e;--c1:rgba(194,225,237,0.72);--c2:rgba(138,198,221,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./portfolio/litho-article/cover.jpg" alt="一台光刻机的价值，不止于制造的那一刻封面"><div class="short">光刻文章</div></div>
+<div class="face front"><div class="short">光刻文章</div></div>
 <div class="face back"><div class="tags">半导体设备 · 内容写作</div><h3>一台光刻机的价值，不止于制造的那一刻</h3><p>讲清设备全生命周期价值，共 6 页。</p>
-<div class="acts"><a class="primary" href="./portfolio/litho-article/" data-view="litho-article">在线版</a><a class="ghost" href="./portfolio/litho-article/preview.jpg" data-preview="一台光刻机的价值，不止于制造的那一刻" data-pdf="./portfolio/litho-article/litho-lifecycle-article.pdf">预览图</a><a class="ghost" href="./portfolio/litho-article/litho-lifecycle-article.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="douyin-report" style="--accent:#a8741a">
+<div class="acts"><a class="primary" href="./portfolio/litho-article/" data-view="litho-article">打开</a></div></div>
+</div></div><div class="flip" data-doc="douyin-report" style="--accent:#a8741a;--c1:rgba(233,214,180,0.72);--c2:rgba(217,183,125,0.72)">
 <div class="flip-inner">
-<div class="face front"><img src="./portfolio/douyin-report/cover.jpg" alt="2026抖音餐饮线上化生态洞察报告封面"><div class="short">抖音报告</div></div>
+<div class="face front"><div class="short">抖音报告</div></div>
 <div class="face back"><div class="tags">抖音本地生活 · 数据洞察</div><h3>2026抖音餐饮线上化生态洞察报告</h3><p>平台数据与获客方式变迁，共 11 页。</p>
-<div class="acts"><a class="primary" href="./portfolio/douyin-report/" data-view="douyin-report">在线版</a><a class="ghost" href="./portfolio/douyin-report/preview.jpg" data-preview="2026抖音餐饮线上化生态洞察报告" data-pdf="./portfolio/douyin-report/douyin-catering-report.pdf">预览图</a><a class="ghost" href="./portfolio/douyin-report/douyin-catering-report.pdf">下载 PDF</a></div></div>
-</div></div></div>
-
+<div class="acts"><a class="primary" href="./portfolio/douyin-report/" data-view="douyin-report">打开</a></div></div>
+</div></div>
+</section>
+</div>
 </div>
 <div class="viewer" id="viewer">
 <div class="viewer-bar"><div class="viewer-bar-in">
@@ -187,12 +198,6 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 </div></div>
 <iframe id="viewerFrame" title="文件预览"></iframe>
 </div>
-</div>
-<div class="lightbox" id="lightbox" aria-hidden="true">
-<span class="lightbox-title" id="lightboxTitle"></span>
-<button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button>
-<a class="lightbox-download" id="lightboxDownload" href="#" download title="下载图片"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 V19 M5.5 13 L12 19.5 L18.5 13"/></svg></a>
-<img id="lightboxImg" src="" alt="预览图">
 </div>
 <script>
 (function () {
@@ -231,11 +236,13 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
     dlPdf.href = d.pdf;
     shell.classList.add('viewing');
     shell.style.setProperty('--accent', d.accent);
+    document.querySelectorAll('.flip').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-doc') === key); });
     if (history.replaceState) history.replaceState(null, '', '#view=' + key);
   }
   function closeDoc() {
     frame.removeAttribute('src');
     shell.classList.remove('viewing');
+    document.querySelectorAll('.flip').forEach(function (el) { el.classList.remove('active'); el.classList.remove('flipped'); });
     if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
   document.querySelectorAll('[data-view]').forEach(function (a) {
@@ -245,6 +252,10 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
   });
   document.querySelectorAll('.flip').forEach(function (el) {
     el.addEventListener('click', function (ev) {
+      if (shell.classList.contains('viewing')) {
+        if (!ev.target.closest('a')) openDoc(el.getAttribute('data-doc'));
+        return;
+      }
       if (ev.target.closest('a')) return;
       el.classList.toggle('flipped');
     });
@@ -254,34 +265,6 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
   document.querySelector('header').addEventListener('click', function () { if (shell.classList.contains('viewing')) closeDoc(); });
   var m = location.hash.match(/view=([\w-]+)/);
   if (m && docs[m[1]] && window.innerWidth >= 900) openDoc(m[1]);
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightboxImg');
-  var lightboxTitle = document.getElementById('lightboxTitle');
-  function openLightbox(src, label) {
-    lightboxImg.src = src;
-    lightboxTitle.textContent = label;
-    var dl = document.getElementById('lightboxDownload');
-    dl.href = src;
-    dl.download = label + (src.indexOf('.png') >= 0 ? '.png' : '.jpg');
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    lightboxImg.removeAttribute('src');
-    document.body.style.overflow = '';
-  }
-  document.querySelectorAll('[data-preview]').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      openLightbox(a.getAttribute('href'), a.getAttribute('data-preview'));
-    });
-  });
-  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function (ev) { if (ev.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
 })();
 </script>
 </body></html>
