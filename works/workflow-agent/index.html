@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplier Management Assistant · 具身智能数据供应商管理 Demo</title>
+<style>
+  :root{color-scheme:light;--teal:#176b5b;--teal-dark:#0f4f42;--teal-soft:#e3f0ec;--ink:#1d2a27;--muted:#5d6f6a;--line:#d8e0de;--bg:#f4f7f6;--card:#fff;--amber:#9a6a00;--amber-bg:#fdf3d7;--red:#b3261e;--red-bg:#fdecea;--green:#176b5b;--green-bg:#e3f0ec}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+  header{background:linear-gradient(120deg,var(--teal-dark),var(--teal));color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:.02em}
+  header p{margin:0;opacity:.92;max-width:860px}
+  .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:1px 10px;font-size:12.5px;margin-right:6px}
+  main{padding:20px 0 48px}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  h2{font-size:18px;margin:0 0 4px;color:var(--teal-dark)}
+  h3{font-size:15.5px;margin:14px 0 6px;color:var(--teal-dark)}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:13.5px}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:1.55fr 1fr}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+  .form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+  label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+  label.field input,label.field select{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:150px;color:var(--ink);background:#fff}
+  .checks{display:flex;gap:10px;align-items:center;font-size:14px;padding-bottom:9px}
+  button{font-size:14.5px;border-radius:9px;border:1px solid var(--teal);background:var(--teal);color:#fff;padding:9px 18px;cursor:pointer}
+  button:hover{background:var(--teal-dark)}
+  button.secondary{background:#fff;color:var(--teal)}
+  button.secondary:hover{background:var(--teal-soft)}
+  button.danger{background:#fff;color:var(--red);border-color:var(--red)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .stepper{display:flex;overflow-x:auto;gap:0;padding:6px 0 2px}
+  .step{flex:1 0 104px;text-align:center;position:relative;padding:0 4px}
+  .step .dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:13px;font-weight:600;position:relative;z-index:1}
+  .step::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:2px;background:var(--line)}
+  .step:first-child::before{display:none}
+  .step.done .dot{background:var(--teal);border-color:var(--teal);color:#fff}
+  .step.done::before{background:var(--teal)}
+  .step.current .dot{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+  .step.blocked .dot{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+  .step .name{font-size:12.5px;color:var(--muted)}
+  .step.current .name,.step.done .name{color:var(--ink);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;white-space:nowrap}
+  .table-scroll{overflow-x:auto}
+  .tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;line-height:1.7;white-space:nowrap}
+  .tag.ok{background:var(--green-bg);color:var(--green)}
+  .tag.no{background:var(--red-bg);color:var(--red)}
+  .tag.warn{background:var(--amber-bg);color:var(--amber)}
+  .tag.grey{background:#eef1f0;color:var(--muted)}
+  .reason{color:var(--red);font-size:12.5px}
+  .risk{color:var(--amber);font-size:12.5px}
+  .scorebar{height:7px;background:#e8eeec;border-radius:99px;overflow:hidden;min-width:74px}
+  .scorebar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+  .costbar-row{display:grid;grid-template-columns:110px 1fr 150px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+  .costbar{height:16px;background:#e8eeec;border-radius:6px;overflow:hidden}
+  .costbar i{display:block;height:100%;background:var(--teal)}
+  .costbar i.over{background:var(--red)}
+  .log{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#10201c;color:#cfe8df;border-radius:10px;padding:12px 14px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+  .log .perm{color:#ffd97a}
+  .report{background:var(--teal-soft);border:1px solid #c4ddd4;border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-size:14px}
+  .gate{border:1.5px dashed var(--amber);background:#fffdf4;border-radius:10px;padding:14px 16px}
+  .gate h3{margin-top:0;color:var(--amber)}
+  .notice{border-radius:10px;padding:11px 14px;margin:10px 0;font-size:14px}
+  .notice.warn{background:var(--amber-bg);color:#6d4d00}
+  .notice.err{background:var(--red-bg);color:var(--red)}
+  .notice.ok{background:var(--green-bg);color:var(--teal-dark)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .kpi .v{font-size:21px;font-weight:700;color:var(--teal-dark)}
+  .kpi .k{font-size:12.5px;color:var(--muted)}
+  .muted{color:var(--muted);font-size:13px}
+  footer{color:var(--muted);font-size:13px;padding:0 0 36px}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Supplier Management Assistant</h1>
+    <p>具身智能数据供应商管理 Workflow &amp; AI Agent Demo。第一版用确定性规则和 SQL 完成匹配、成本核算、质量分析与流程模拟，不依赖大模型；Agent 只做分析和建议，准入、定价、合同、付款、跨境与重大风险处置必须人工审批。</p>
+    <p style="margin-top:10px"><span class="badge">虚构模拟数据</span><span class="badge">零服务器成本</span><span class="badge">HTML / JS + SQLite + Python</span><span class="badge">DeepSeek 为可选第二版</span></p>
+  </div>
+</header>
+<main class="wrap">
+
+  <section class="card">
+    <h2>采购需求录入</h2>
+    <p class="sub">预置模拟案例：5000 条合格 UMI 数据，预算 80000 元，验收合格率不低于 95%，30 天以内交付。数字都可以改，改完重新运行匹配。</p>
+    <div class="form-row">
+      <label class="field">数据类型
+        <select id="in-type"><option>UMI</option><option>Ego</option><option>真机</option></select>
+      </label>
+      <div class="checks" id="in-services">
+        <label><input type="checkbox" value="采集" checked> 采集</label>
+        <label><input type="checkbox" value="标注" checked> 标注</label>
+        <label><input type="checkbox" value="质检" checked> 质检</label>
+      </div>
+      <label class="field">合格数据量（条）<input id="in-qty" type="number" value="5000" min="1"></label>
+      <label class="field">预算（元）<input id="in-budget" type="number" value="80000" min="1"></label>
+      <label class="field">最低合格率（%）<input id="in-pass" type="number" value="95" min="1" max="100" step="0.1"></label>
+      <label class="field">交付期限（天）<input id="in-deadline" type="number" value="30" min="1"></label>
+      <button id="btn-run">运行供应商匹配</button>
+      <button id="btn-reset" class="secondary">重置流程</button>
+    </div>
+    <div class="stepper" id="stepper"></div>
+  </section>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>供应商匹配与报价比较</h2>
+      <p class="sub">硬性门槛任一不满足即淘汰并写明原因；通过者按成本 40、质量 30、交付 15、风险 15 打分。报价是每条交付数据的价格，订购量按历史合格率放大到能拿到足够合格数据，实际合格成本等于预计总价除以合格条数。</p>
+      <div id="match-area"><p class="muted">点上方「运行供应商匹配」开始。</p></div>
+      <h3>预计总价对比（通过筛选的供应商）</h3>
+      <div id="cost-area"><p class="muted">尚无结果。</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Agent 工具调用</h2>
+      <p class="sub">Agent 的每一步都留痕，并标明权限等级。只读工具可直接调用，写草稿工具只产出待审文件，必须人工审批的动作 Agent 只能发起。</p>
+      <div class="log" id="tool-log">等待运行…</div>
+      <h3>采购推荐报告（草稿）</h3>
+      <div class="report" id="report">尚无报告。</div>
+    </section>
+  </div>
+
+  <section class="card" id="approval-card">
+    <h2>人工审批节点</h2>
+    <p class="sub">最终供应商与价格确认属于人工审批事项，Agent 的推荐不构成价格或合同承诺。</p>
+    <div id="approval-area"><p class="muted">完成匹配后，这里会出现审批操作。</p></div>
+  </section>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>交付跟踪与质量验收模拟</h2>
+      <p class="sub">模拟首检合格率比该供应商历史水平低 2.6 个百分点。低于门槛即触发异常，暂停结算并给出处理建议，重大处置由人工确认。</p>
+      <div id="delivery-area"><p class="muted">审批通过后可模拟交付。</p></div>
+    </section>
+    <section class="card">
+      <h2>结算与绩效复盘</h2>
+      <p class="sub">付款与结算必须人工审批。没有审批人确认，系统直接拦截，Agent 不能自行付款。</p>
+      <div id="settlement-area"><p class="muted">验收处理完成后进入结算。</p></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Workflow 流程设计</h2>
+    <p class="sub">十个步骤，每步都有明确的输入、输出、执行规则和异常处理机制。</p>
+    <div class="table-scroll"><table id="workflow-table"></table></div>
+  </section>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>Agent 工具与权限</h2>
+      <p class="sub">任务目标：在硬性门槛内找到实际合格成本最优、风险可控的供应商并生成可审计的推荐。上下文来自采购需求与供应商数据库，质量检查规则是数字全部由规则引擎计算，大模型不参与计算。</p>
+      <div class="table-scroll"><table id="tools-table"></table></div>
+    </section>
+    <section class="card">
+      <h2>权限与安全设计</h2>
+      <p class="sub">以下事项必须由人工审批，Agent 只能提供分析和建议，不得自行作出具有法律或财务约束力的承诺。</p>
+      <div class="table-scroll"><table id="perm-table"></table></div>
+    </section>
+  </div>
+
+</main>
+<footer class="wrap">
+  配套文件：<a href="README.md">README</a> · <a href="schema.sql">数据库结构 schema.sql</a> · <a href="seed.sql">模拟数据 seed.sql</a> ·
+  <a href="agent.py">agent.py（规则引擎）</a> · <a href="test_agent.py">测试案例</a> ·
+  <a href="docs/workflow.md">Workflow 说明</a> · <a href="docs/permissions.md">权限说明</a> · <a href="docs/agent-tools.md">Agent 工具说明</a><br>
+  所有供应商与业务数据均为虚构模拟数据，不对应任何真实企业。
+</footer>
+<script>
+"use strict";
+/* 虚构模拟供应商，与 seed.sql / agent.py 口径一致 */
+const SUPPLIERS = [
+ {id:"S01",name:"星图数据",region:"中国 · 上海",status:"approved",risk:"low",cross:false,capacity:8000,lead:21,ontime:.96,pass:.972,rework:.021,caps:{UMI:{services:["采集","标注","质检"],quote:14.5},Ego:{services:["采集","标注","质检"],quote:12.0},"真机":{services:["采集","标注","质检"],quote:38.0}}},
+ {id:"S02",name:"衡桥智能数据",region:"中国 · 苏州",status:"approved",risk:"medium",cross:false,capacity:6000,lead:25,ontime:.93,pass:.964,rework:.030,caps:{UMI:{services:["采集","标注","质检"],quote:13.8},Ego:{services:["采集","标注","质检"],quote:11.5}}},
+ {id:"S03",name:"云采数据工厂",region:"中国 · 成都",status:"conditional",risk:"high",cross:false,capacity:12000,lead:18,ontime:.88,pass:.895,rework:.110,caps:{UMI:{services:["采集","标注","质检"],quote:9.8}}},
+ {id:"S04",name:"岚山机器人数据",region:"中国 · 深圳",status:"approved",risk:"low",cross:false,capacity:4500,lead:28,ontime:.95,pass:.981,rework:.012,caps:{UMI:{services:["采集","标注","质检"],quote:16.2},"真机":{services:["采集","标注","质检"],quote:42.0}}},
+ {id:"S05",name:"远岸数据服务",region:"境外 · 东南亚",status:"conditional",risk:"medium",cross:true,capacity:7000,lead:34,ontime:.90,pass:.958,rework:.035,caps:{UMI:{services:["采集","标注","质检"],quote:12.9}}},
+ {id:"S06",name:"青禾标注",region:"中国 · 合肥",status:"approved",risk:"low",cross:false,capacity:9000,lead:15,ontime:.97,pass:.960,rework:.025,caps:{UMI:{services:["标注","质检"],quote:7.5}}},
+ {id:"S07",name:"智械采集",region:"中国 · 北京",status:"approved",risk:"low",cross:false,capacity:5000,lead:26,ontime:.94,pass:.968,rework:.020,caps:{"真机":{services:["采集","标注","质检"],quote:35.0}}},
+ {id:"S08",name:"北辰数据",region:"中国 · 西安",status:"approved",risk:"low",cross:false,capacity:5500,lead:24,ontime:.92,pass:.969,rework:.024,caps:{UMI:{services:["采集","标注","质检"],quote:15.0}}},
+ {id:"S09",name:"澜图数据",region:"中国 · 武汉",status:"approved",risk:"medium",cross:false,capacity:8000,lead:20,ontime:.91,pass:.942,rework:.058,caps:{UMI:{services:["采集","标注","质检"],quote:14.0}}},
+ {id:"S10",name:"极光数据实验室",region:"中国 · 杭州",status:"pending",risk:"medium",cross:false,capacity:8000,lead:20,ontime:.95,pass:.970,rework:.022,caps:{UMI:{services:["采集","标注","质检"],quote:12.5}}}
+];
+const STATUS_LABEL={approved:"已准入",conditional:"有条件准入",pending:"准入审核中",suspended:"已暂停"};
+const RISK_LABEL={low:"低",medium:"中",high:"高"};
+const STEPS=["需求录入","供应商筛选","资质检查","成本核算","报价比较","人工审批","交付跟踪","质量验收","异常处理","结算与绩效"];
+let state={stage:0,req:null,results:[],selectedId:null,inspection:null,reworked:false,settled:false,rejected:false};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("zh-CN");
+const pct=x=>(x*100).toFixed(1)+"%";
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+/* ---------- 规则引擎（与 agent.py 同口径） ---------- */
+function calcCost(quote,passRate,qty){
+  const orderQty=Math.ceil(qty/passRate);
+  const total=Math.round(orderQty*quote*100)/100;
+  return {orderQty,total,effective:Math.round(total/qty*100)/100};
+}
+function matchSuppliers(req){
+  const results=SUPPLIERS.map(s=>{
+    const cap=s.caps[req.type];
+    const r={s,eligible:true,fails:[],risks:[],quote:cap?cap.quote:null};
+    if(!cap) r.fails.push("不提供"+req.type+"数据（仅"+Object.keys(s.caps).join("/")+"）");
+    else{
+      const missing=req.services.filter(x=>!cap.services.includes(x));
+      if(missing.length) r.fails.push("服务环节不全，缺"+missing.join("、"));
+    }
+    if(s.status!=="approved") r.fails.push("未正式准入（"+STATUS_LABEL[s.status]+"），正式采购前须人工审批准入");
+    if(s.pass<req.minPass) r.fails.push("历史合格率"+pct(s.pass)+"低于要求"+pct(req.minPass));
+    if(s.lead>req.deadline) r.fails.push("交付周期"+s.lead+"天超过期限"+req.deadline+"天");
+    if(cap){
+      Object.assign(r,calcCost(cap.quote,s.pass,req.qty));
+      if(r.orderQty>s.capacity) r.fails.push("月产能"+fmt(s.capacity)+"条不足以承接订购量"+fmt(r.orderQty)+"条");
+      if(r.total>req.budget) r.fails.push("预计总价"+fmt(r.total)+"元超过预算"+fmt(req.budget)+"元");
+    }
+    if(s.cross) r.risks.push("涉及数据跨境传输，须人工单独授权");
+    if(s.risk==="high") r.risks.push("供应商风险等级高");
+    if(s.rework>0.05) r.risks.push("返工率"+pct(s.rework)+"偏高");
+    if(s.ontime<0.92) r.risks.push("历史准时率"+pct(s.ontime)+"偏低");
+    r.eligible=r.fails.length===0;
+    return r;
+  });
+  const ok=results.filter(r=>r.eligible);
+  if(ok.length){
+    const minEff=Math.min(...ok.map(r=>r.effective));
+    const riskPts={low:15,medium:12,high:6};
+    ok.forEach(r=>{
+      r.breakdown={
+        "成本":Math.round(40*minEff/r.effective*10)/10,
+        "质量":Math.round(30*Math.max(0,Math.min(1,(r.s.pass-0.90)/0.10))*10)/10,
+        "交付":Math.round(15*r.s.ontime*10)/10,
+        "风险":riskPts[r.s.risk]
+      };
+      r.score=Math.round(Object.values(r.breakdown).reduce((a,b)=>a+b,0)*10)/10;
+    });
+  }
+  results.sort((a,b)=>(b.eligible-a.eligible)||((b.score||0)-(a.score||0)));
+  return results;
+}
+
+/* ---------- 渲染 ---------- */
+function renderStepper(){
+  const stageToStep=[0,5,6,7,8,9,10][state.stage]; // 已完成到第几步
+  $("stepper").innerHTML=STEPS.map((name,i)=>{
+    let cls="";
+    if(i<stageToStep) cls="done";
+    else if(i===stageToStep && state.stage>0 && state.stage<6) cls=state.rejected?"blocked":"current";
+    else if(state.stage===0 && i===0) cls="current";
+    const mark=cls==="done"?"✓":(i+1);
+    return `<div class="step ${cls}"><div class="dot">${mark}</div><div class="name">${name}</div></div>`;
+  }).join("");
+}
+function logTool(name,perm,detail){
+  const el=$("tool-log");
+  if(el.dataset.empty!=="0"){el.textContent="";el.dataset.empty="0";}
+  el.innerHTML+=`<span class="perm">[${perm}]</span> ${esc(name)} ${esc(detail)}\n`;
+  el.scrollTop=el.scrollHeight;
+}
+function renderResults(){
+  const rows=state.results.map(r=>{
+    const s=r.s;
+    const statusTag=r.eligible?'<span class="tag ok">通过</span>':'<span class="tag no">未通过</span>';
+    const reasons=r.eligible
+      ? `<span class="muted">${state.req.type}全覆盖，合格率${pct(s.pass)}，${s.lead}天交付，产能${fmt(s.capacity)}条可承接</span>`
+      : r.fails.map(f=>`<div class="reason">${esc(f)}</div>`).join("");
+    const risks=r.risks.length?r.risks.map(x=>`<div class="risk">风险：${esc(x)}</div>`).join(""):"";
+    const score=r.eligible?`<div><strong>${r.score}</strong> <span class="muted">成本${r.breakdown["成本"]} 质量${r.breakdown["质量"]} 交付${r.breakdown["交付"]} 风险${r.breakdown["风险"]}</span></div><div class="scorebar"><i style="width:${r.score}%"></i></div>`:'<span class="muted">—</span>';
+    const pick=r.eligible?`<label><input type="radio" name="pick" value="${s.id}" ${state.selectedId===s.id?"checked":""} onchange="selectSupplier('${s.id}')"> 选定</label>`:'';
+    return `<tr>
+      <td><strong>${esc(s.name)}</strong><br><span class="muted">${esc(s.region)}</span><br>${pick}</td>
+      <td>${statusTag}<br><span class="tag ${s.status==="approved"?"grey":"warn"}">${STATUS_LABEL[s.status]}</span><br><span class="muted">风险${RISK_LABEL[s.risk]}</span></td>
+      <td>${r.quote!=null?r.quote+" 元/条":"—"}<br><span class="muted">合格率${pct(s.pass)} 返工${pct(s.rework)}</span><br><span class="muted">准时${pct(s.ontime)} ${s.lead}天</span></td>
+      <td>${r.orderQty?fmt(r.orderQty)+" 条":"—"}<br>${r.total?fmt(r.total)+" 元":""}<br><span class="muted">实际合格成本 ${r.effective?r.effective+" 元/条":"—"}</span></td>
+      <td>${score}</td>
+      <td>${reasons}${risks}</td>
+    </tr>`;
+  }).join("");
+  $("match-area").innerHTML=`<div class="table-scroll"><table>
+    <tr><th>供应商</th><th>状态</th><th>报价与历史表现</th><th>订购量与预计总价</th><th>综合分</th><th>匹配理由 / 未通过原因</th></tr>${rows}</table></div>`;
+  const ok=state.results.filter(r=>r.eligible);
+  $("cost-area").innerHTML=ok.length?ok.map(r=>`
+    <div class="costbar-row"><span>${esc(r.s.name)}</span>
+      <div class="costbar"><i style="width:${Math.min(100,r.total/state.req.budget*100)}%"></i></div>
+      <span>${fmt(r.total)} 元 / 预算 ${fmt(state.req.budget)}</span></div>`).join("")
+    :'<p class="muted">没有供应商通过全部硬性门槛，建议人工复核是否放宽预算、期限或合格率，或启动新供应商准入。</p>';
+}
+function selected(){return state.results.find(r=>r.s.id===state.selectedId)}
+function renderReport(){
+  const req=state.req, ok=state.results.filter(r=>r.eligible);
+  if(!ok.length){$("report").textContent="结论：无供应商同时满足全部硬性条件。建议人工复核门槛，或启动新供应商准入流程。";return;}
+  const best=ok[0], sel=selected()||best;
+  const cheapest=ok.reduce((a,b)=>a.effective<=b.effective?a:b);
+  let text=`推荐：${best.s.name}（综合分 ${best.score}）\n`
+    +`报价 ${best.quote} 元/条，订购 ${fmt(best.orderQty)} 条，预计总价 ${fmt(best.total)} 元，实际合格成本 ${best.effective} 元/条，预算余量 ${fmt(req.budget-best.total)} 元。\n`;
+  if(cheapest.s.id!==best.s.id)
+    text+=`对比：实际合格成本最低的是${cheapest.s.name}（${cheapest.effective} 元/条，预计 ${fmt(cheapest.total)} 元），综合分 ${cheapest.score}，差距主要在质量余量与风险等级，最低价不等于实际成本最优。\n`;
+  if(sel.s.id!==best.s.id)
+    text+=`当前人工选定：${sel.s.name}（综合分 ${sel.score}，预计 ${fmt(sel.total)} 元，实际合格成本 ${sel.effective} 元/条），与 Agent 推荐不同，审批时请确认理由。\n`;
+  text+=`\n下一步：人工审批确认供应商与最终价格，之后签署合同、交付跟踪、质量验收、结算审批。\n本报告为 Agent 草稿，不构成价格承诺、合同承诺或付款承诺。`;
+  $("report").textContent=text;
+}
+function renderApproval(){
+  const sel=selected();
+  if(!sel){$("approval-area").innerHTML='<p class="muted">没有可审批的供应商。</p>';return;}
+  if(state.stage>=2 && !state.rejected){
+    $("approval-area").innerHTML=`<div class="notice ok">已由人工批准：选定${esc(sel.s.name)}，预计总价 ${fmt(sel.total)} 元。可以进入交付模拟，合同签署仍由人工线下完成。</div>`;
+    return;
+  }
+  if(state.rejected){
+    $("approval-area").innerHTML=`<div class="notice err">人工已驳回本次推荐。流程停在审批节点，可调整需求后重新运行匹配，Agent 不会绕过审批继续推进。</div>`;
+    return;
+  }
+  $("approval-area").innerHTML=`<div class="gate"><h3>等待人工审批</h3>
+    <p>拟选定 <strong>${esc(sel.s.name)}</strong>，订购 ${fmt(sel.orderQty)} 条，预计总价 <strong>${fmt(sel.total)} 元</strong>，实际合格成本 ${sel.effective} 元/条。</p>
+    <p class="muted">Agent 只能发起审批，不能自行确认价格或签署合同。</p>
+    <button onclick="approve()">人工批准</button>
+    <button class="danger" onclick="reject()">人工驳回</button></div>`;
+}
+function renderDelivery(){
+  const sel=selected();
+  if(state.stage<2){$("delivery-area").innerHTML='<p class="muted">审批通过后可模拟交付。</p>';return;}
+  if(state.stage===2){
+    $("delivery-area").innerHTML=`<p>供应商 ${esc(sel.s.name)} 已确认订单，承诺 ${sel.s.lead} 天内交付 ${fmt(sel.orderQty)} 条。</p>
+      <button onclick="simulateDelivery()">模拟交付并首检</button>`;
+    return;
+  }
+  const ins=state.inspection;
+  let html=`<div class="kpis">
+    <div class="kpi"><div class="v">${fmt(ins.delivered)}</div><div class="k">交付条数</div></div>
+    <div class="kpi"><div class="v">${fmt(ins.qualified)}</div><div class="k">首检合格条数</div></div>
+    <div class="kpi"><div class="v">${pct(ins.rate)}</div><div class="k">首检合格率（门槛 ${pct(state.req.minPass)}）</div></div></div>`;
+  if(ins.anomaly && !state.reworked){
+    html+=`<div class="notice warn"><strong>异常触发：</strong>首检合格率低于门槛，结算已暂停。Agent 建议：要求供应商免费返工补采 ${fmt(ins.supplement)} 条并复检，按合同质量条款扣款 2%，复检达标后再提交人工结算审批。重大风险处置须人工确认。</div>
+      <button onclick="confirmRework()">人工确认返工方案并复检</button>`;
+  }else if(ins.anomaly && state.reworked){
+    html+=`<div class="notice ok">返工补采 ${fmt(ins.supplement)} 条，复检合格 ${fmt(ins.supplementQualified)} 条，最终合格 ${fmt(ins.finalQualified)} 条，已达到需求 ${fmt(state.req.qty)} 条。质量扣款 2% 已计入结算草稿。</div>`;
+  }else{
+    html+=`<div class="notice ok">验收通过，最终合格 ${fmt(ins.finalQualified)} 条，可提交人工结算审批。</div>`;
+  }
+  $("delivery-area").innerHTML=html;
+}
+function renderSettlement(){
+  const sel=selected();
+  const ready=state.stage>=4 || (state.stage===3 && state.inspection && !state.inspection.anomaly);
+  if(!ready){$("settlement-area").innerHTML='<p class="muted">验收处理完成后进入结算。</p>';return;}
+  const ins=state.inspection;
+  const deduction=ins.anomaly?Math.round(sel.total*0.02*100)/100:0;
+  const payable=Math.round((sel.total-deduction)*100)/100;
+  const actual=Math.round(payable/ins.finalQualified*100)/100;
+  if(state.settled){
+    $("settlement-area").innerHTML=`<div class="notice ok">结算完成（人工审批后付款）：应付 ${fmt(payable)} 元，实际合格成本 ${actual} 元/条。</div>
+      <h3>绩效复盘</h3><p>${esc(sel.s.name)} 本次首检合格率 ${pct(ins.rate)}，低于历史水平 ${pct(sel.s.pass)}，绩效记录已写入，综合评分下调并列入观察名单；下次采购时质量项按更新后数据重新计算。${ins.anomaly?"返工响应及时，未造成交付延期。":"交付与质量均达标。"}</p>`;
+    return;
+  }
+  $("settlement-area").innerHTML=`<div class="kpis">
+    <div class="kpi"><div class="v">${fmt(sel.total)} 元</div><div class="k">合同预计金额</div></div>
+    <div class="kpi"><div class="v">${fmt(deduction)} 元</div><div class="k">质量扣款</div></div>
+    <div class="kpi"><div class="v">${fmt(payable)} 元</div><div class="k">应付金额</div></div>
+    <div class="kpi"><div class="v">${actual} 元/条</div><div class="k">实际合格成本</div></div></div>
+    <div class="gate"><h3>付款审批（人工）</h3>
+    <label><input type="checkbox" id="pay-approve"> 我是人工审批人，已核对验收结果与扣款，批准付款</label>
+    <p><button onclick="approveSettlement()">批准并结算</button></p>
+    <div id="pay-msg"></div></div>`;
+}
+function renderAll(){renderStepper();if(state.results.length){renderResults();renderReport();}renderApproval();renderDelivery();renderSettlement();}
+
+/* ---------- 动作 ---------- */
+function readReq(){
+  return {
+    type:$("in-type").value,
+    services:[...document.querySelectorAll("#in-services input:checked")].map(x=>x.value),
+    qty:Math.max(1,Number($("in-qty").value)||5000),
+    budget:Math.max(1,Number($("in-budget").value)||80000),
+    minPass:Math.min(1,Math.max(0.01,(Number($("in-pass").value)||95)/100)),
+    deadline:Math.max(1,Number($("in-deadline").value)||30)
+  };
+}
+$("btn-run").addEventListener("click",()=>{
+  state={stage:1,req:readReq(),results:[],selectedId:null,inspection:null,reworked:false,settled:false,rejected:false};
+  if(!state.req.services.length){alert("至少选择一个服务环节");return;}
+  $("tool-log").dataset.empty="1";
+  logTool("search_suppliers","只读",`type=${state.req.type} services=${state.req.services.join("/")}`);
+  logTool("get_supplier_history","只读","合格率 / 返工率 / 准时率");
+  logTool("check_qualification","只读","准入状态 / 合规 / 跨境风险");
+  state.results=matchSuppliers(state.req);
+  logTool("calc_cost","只读","订购量放大与实际合格成本");
+  const ok=state.results.filter(r=>r.eligible);
+  logTool("compare_suppliers","只读",`通过 ${ok.length} 家，淘汰 ${state.results.length-ok.length} 家`);
+  logTool("assess_risk","只读","质量 / 交付 / 合规风险标注");
+  logTool("generate_report","写草稿","采购推荐报告（待人工审批）");
+  state.selectedId=ok.length?ok[0].s.id:null;
+  renderAll();
+});
+$("btn-reset").addEventListener("click",()=>{
+  state={stage:0,req:null,results:[],selectedId:null,inspection:null,reworked:false,settled:false,rejected:false};
+  $("match-area").innerHTML='<p class="muted">点上方「运行供应商匹配」开始。</p>';
+  $("cost-area").innerHTML='<p class="muted">尚无结果。</p>';
+  $("report").textContent="尚无报告。";
+  $("tool-log").textContent="等待运行…";$("tool-log").dataset.empty="1";
+  renderStepper();renderApproval();renderDelivery();renderSettlement();
+});
+function selectSupplier(id){
+  if(state.stage>=2){renderResults();return;}
+  state.selectedId=id;renderResults();renderReport();renderApproval();
+}
+function approve(){
+  logTool("confirm_price","必须人工审批","人工已批准选定供应商与预计价格");
+  state.stage=2;state.rejected=false;renderAll();
+}
+function reject(){
+  logTool("confirm_price","必须人工审批","人工驳回，流程停在审批节点");
+  state.rejected=true;renderAll();
+}
+function simulateDelivery(){
+  const sel=selected();
+  const delivered=sel.orderQty;
+  const rate=Math.round((sel.s.pass-0.026)*1000)/1000;
+  const qualified=Math.floor(delivered*rate);
+  const anomaly=rate<state.req.minPass;
+  const shortfall=Math.max(0,state.req.qty-qualified);
+  const supplement=anomaly?Math.ceil((shortfall+38)/0.95):0;
+  const supplementQualified=anomaly?Math.floor(supplement*0.95):0;
+  state.inspection={delivered,qualified,rate,anomaly,supplement,supplementQualified,
+    finalQualified:qualified+supplementQualified};
+  logTool("suggest_exception_fix","写草稿",anomaly?"首检未达门槛，已生成异常处理建议":"验收通过");
+  state.stage=3;renderAll();
+}
+function confirmRework(){
+  logTool("decide_major_risk","必须人工审批","人工确认返工补采与扣款方案");
+  state.reworked=true;state.stage=4;renderAll();
+}
+function approveSettlement(){
+  if(!$("pay-approve").checked){
+    $("pay-msg").innerHTML='<div class="notice err">拦截：没有人工审批人确认，Agent 不能自行付款与结算。</div>';
+    logTool("approve_payment","必须人工审批","无人工确认，已拦截");
+    return;
+  }
+  logTool("approve_payment","必须人工审批","人工批准付款，结算完成");
+  state.settled=true;state.stage=6;renderAll();
+}
+
+/* ---------- 说明表 ---------- */
+const WORKFLOW=[
+ ["1 采购需求录入","数据类型、环节、合格量、预算、合格率、期限","结构化采购需求单","必填校验，合格量与预算大于 0","参数缺失退回补充，不进入匹配"],
+ ["2 供应商筛选","需求单、供应商能力库","候选供应商名单","数据类型与服务环节全覆盖","无候选时提示放宽条件或启动寻源"],
+ ["3 资质检查","候选名单、准入与合规记录","资质通过名单与风险标注","仅正式准入可进入采购，跨境单独标注","未准入淘汰，跨境须人工授权"],
+ ["4 成本核算","报价、历史合格率、合格量","订购量、预计总价、实际合格成本","订购量等于合格量除以合格率向上取整","超预算或超产能淘汰并写明原因"],
+ ["5 报价比较","通过者成本与历史表现","综合分排名与推荐报告草稿","成本40 质量30 交付15 风险15","无通过者时报告说明并给出放宽建议"],
+ ["6 人工审批","推荐报告、选定供应商与价格","批准或驳回决定","价格确认与合同签署必须人工","驳回则停在审批节点，不自动推进"],
+ ["7 交付跟踪","订单、承诺交付日、批次","交付进度与预警","临近期限未交付自动提醒","延期触发异常，评估替代供应商"],
+ ["8 质量验收","交付数据、合格率门槛","验收结论","合格率低于门槛即异常","暂停结算，进入异常处理"],
+ ["9 异常处理","异常类型与影响范围","返工补采方案与扣款建议","Agent 给建议，重大处置人工确认","复检仍不达标则升级处置或换供应商"],
+ ["10 结算与绩效复盘","验收结果、合同条款、扣款","应付金额与绩效记录","付款必须人工审批，绩效回写数据库","无审批拦截付款，争议挂账待人工处理"]
+];
+$("workflow-table").innerHTML="<tr><th>步骤</th><th>输入</th><th>输出</th><th>执行规则</th><th>异常处理</th></tr>"
+  +WORKFLOW.map(r=>"<tr>"+r.map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("");
+const TOOLS=[
+ ["search_suppliers","按数据类型与环节检索供应商","只读"],
+ ["get_supplier_history","查询历史合格率、返工率、准时率","只读"],
+ ["check_qualification","检查准入状态与合规、跨境风险","只读"],
+ ["calc_cost","核算订购量、预计总价、实际合格成本","只读"],
+ ["compare_suppliers","条件筛选、打分与对比","只读"],
+ ["assess_risk","识别质量、交付、合规风险","只读"],
+ ["generate_report","生成采购推荐报告草稿","写草稿"],
+ ["suggest_exception_fix","对异常提出处理建议草稿","写草稿"],
+ ["approve_admission / confirm_price / sign_contract","准入、定价、合同","必须人工审批"],
+ ["approve_payment / authorize_cross_border / decide_major_risk","付款、跨境授权、重大风险处置","必须人工审批"]
+];
+$("tools-table").innerHTML="<tr><th>工具</th><th>用途</th><th>权限</th></tr>"
+  +TOOLS.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td><span class="tag ${r[2]==="只读"?"ok":r[2]==="写草稿"?"grey":"warn"}">${r[2]}</span></td></tr>`).join("");
+const PERMS=[
+ ["供应商正式准入","Agent 核查资质并给意见","人工批准后才可进入正式采购"],
+ ["最终采购价格确认","Agent 核算成本并推荐","人工确认，Agent 不对外承诺价格"],
+ ["合同签署","Agent 准备要点清单","人工签署，Agent 无签约权限"],
+ ["付款与结算","Agent 生成结算草稿","人工审批后付款，无审批系统拦截"],
+ ["数据跨境传输授权","Agent 标注跨境风险","人工单独授权，默认不放行"],
+ ["重大风险处置","Agent 给出处理建议","人工决定处置方式"]
+];
+$("perm-table").innerHTML="<tr><th>事项</th><th>Agent 能做</th><th>人工决定</th></tr>"
+  +PERMS.map(r=>"<tr>"+r.map(c=>`<td>${esc(c)}</td>`).join("")+"</tr>").join("");
+renderStepper();
+</script>
+</body>
+</html>
