@@ -270,7 +270,7 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
   document.querySelectorAll('.flip').forEach(function (el) {
     el.addEventListener('click', function (ev) {
       if (shell.classList.contains('viewing')) { openDoc(el.getAttribute('data-doc')); return; }
-      if (el.classList.contains('flipped')) {
+      if (el.classList.contains('flipped') || (window.matchMedia('(hover:hover)').matches && el.matches(':hover'))) {
         var key = el.getAttribute('data-doc');
         if (window.innerWidth >= 900) openDoc(key); else window.location.href = docs[key].url;
         return;
