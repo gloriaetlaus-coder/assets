@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>简历、复盘与作品集</title>
+<title>个人数字资产 Personal Assets</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif;color:#1e2a32;
 background:linear-gradient(135deg,#fdf6ec 0%,#f3f7f2 45%,#eef3fa 100%);min-height:100vh}
 .shell{min-height:100vh}
 .list{max-width:1500px;margin:0 auto;padding:16px 26px 14px}
-header{padding-bottom:9px;border-bottom:2px solid #1e2a32;margin-bottom:14px;cursor:pointer}
+header{text-align:center;padding-bottom:9px;border-bottom:2px solid #1e2a32;margin-bottom:14px;cursor:pointer}
 header h1{font-size:28px;font-weight:700;letter-spacing:1px;line-height:1.2;white-space:nowrap}
 header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.5px;color:#7a857f;margin-left:16px}
 .columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:start}
-.col-head{display:flex;flex-direction:column;gap:1px;margin-bottom:10px;min-height:64px}
+.col-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;margin-bottom:10px;min-height:64px;cursor:pointer}
 .col-head .no{font-style:italic;font-size:23px;color:var(--c);line-height:1}
 .col-head .nm{font-weight:700;font-size:16px;letter-spacing:1px;line-height:1.35}
 .col-head .en{font-style:italic;font-size:11.5px;color:#9aa39d}
@@ -25,7 +25,7 @@ border:1px solid rgba(255,255,255,.75);box-shadow:0 6px 20px rgba(90,110,100,.13
 backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .front{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c1),var(--c2))}
 .front .short{color:#24332e;font-weight:700;font-size:21px;letter-spacing:3px;text-align:center;padding:0 8px}
-.back{transform:rotateY(180deg);padding:11px 13px;display:flex;flex-direction:column;background:rgba(255,255,255,.78)}
+.back{transform:rotateY(180deg);padding:11px 13px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;background:rgba(255,255,255,.78)}
 .back .tags{font-size:11px;font-weight:700;color:var(--accent)}
 .back h3{font-size:13.5px;line-height:1.35;margin:2px 0}
 .back p{font-size:11.5px;line-height:1.5;color:#3f514d}
@@ -38,7 +38,10 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 .shell.viewing header h1{font-size:20px;white-space:normal}
 .shell.viewing header h1 .en{display:block;margin:2px 0 0;font-size:12.5px}
 .shell.viewing .columns{grid-template-columns:1fr;gap:2px}
-.shell.viewing .col-head{flex-direction:row;align-items:baseline;gap:8px;min-height:0;margin:12px 0 6px}
+.shell.viewing .col-head{flex-direction:row;align-items:baseline;justify-content:center;gap:8px;min-height:0;margin:12px 0 6px}
+.shell.viewing .col-head::after{content:"▾";font-size:13px;color:var(--c);transition:transform .3s ease}
+.shell.viewing .col.collapsed .col-head::after{transform:rotate(-90deg)}
+.shell.viewing .col.collapsed .flip{display:none}
 .shell.viewing .col-head .no{font-size:16px}
 .shell.viewing .col-head .nm{font-size:14px}
 .shell.viewing .flip{height:46px;margin-bottom:6px;perspective:none}
@@ -52,9 +55,10 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 .shell.viewing .flip.active .face{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent),0 6px 18px rgba(90,110,100,.18)}
 .shell.viewing .viewer{display:flex;flex:1;flex-direction:column;min-width:0}
 .viewer-bar{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-bottom:1px solid #e3ded2}
-.viewer-bar-in{padding:0 20px;display:flex;align-items:center;gap:14px;height:52px}
-.viewer-bar .title{flex:none;min-width:0;max-width:55%;background:var(--accent,#176b5b);color:#fff;font-weight:700;padding:5px 14px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer-bar-in{padding:0 20px;display:flex;align-items:center;justify-content:center;gap:38px;height:54px}
+.viewer-bar .title{flex:none;min-width:0;max-width:40%;color:#1e2a32;font-weight:700;font-size:16px;padding-bottom:3px;border-bottom:2.5px solid var(--accent,#176b5b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .viewer-bar button,.viewer-bar a{font:inherit;font-size:13.5px;font-weight:700;color:#3f514d;background:none;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
+.viewer-bar .badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent,#176b5b);color:#fff;font-size:11px;margin-right:6px;vertical-align:-4px}
 #viewerFrame{flex:1;width:100%;border:0;background:#fff}
 @media(max-width:1100px){.columns{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.shell.viewing{display:block}.shell.viewing .viewer{display:none}.shell.viewing .list{max-height:none}}
@@ -65,125 +69,125 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 </head><body>
 <div class="shell" id="shell">
 <div class="list">
-<header><h1>简历、复盘与作品集<span class="en">Resume, Reviews &amp; Portfolio</span></h1></header>
+<header><h1>个人数字资产<span class="en">Personal Assets</span></h1></header>
 <div class="columns">
-<section class="col" style="--c:#b06367">
+<section class="col" style="--c:#8a6fc9">
 <div class="col-head"><span class="no">01</span><span class="nm">市场方向</span><span class="en">Marketing</span></div>
-<div class="flip" data-doc="salon-plan" style="--accent:#b06367;--c1:rgba(234,214,215,0.72);--c2:rgba(210,167,169,0.72)">
+<div class="flip" data-doc="salon-plan" style="--accent:#8a6fc9;--c1:rgba(219,210,238,0.72);--c2:rgba(177,159,219,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">沙龙策划</div></div>
 <div class="face back"><div class="tags">活动策划 · 示范作品</div><h3>20 人行业沙龙策划案</h3><p>AI 私有化落地闭门沙龙，20 人规模，共 7 页。</p>
-<div class="acts"><a class="primary" href="./works/salon-plan/" data-view="salon-plan">打开</a></div></div>
-</div></div><div class="flip" data-doc="material-diagnosis" style="--accent:#2f6f5e;--c1:rgba(199,231,223,0.72);--c2:rgba(149,210,194,0.72)">
+</div>
+</div></div><div class="flip" data-doc="material-diagnosis" style="--accent:#8a6fc9;--c1:rgba(208,198,233,0.72);--c2:rgba(166,146,214,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">物料诊断</div></div>
 <div class="face back"><div class="tags">官网与内容诊断</div><h3>市场物料诊断</h3><p>官网与内容物料诊断与改进清单，共 3 页。</p>
-<div class="acts"><a class="primary" href="./works/material-diagnosis/" data-view="material-diagnosis">打开</a></div></div>
-</div></div><div class="flip" data-doc="annual-plan" style="--accent:#2456a6;--c1:rgba(180,200,233,0.72);--c2:rgba(125,160,217,0.72)">
+</div>
+</div></div><div class="flip" data-doc="annual-plan" style="--accent:#8a6fc9;--c1:rgba(198,185,229,0.72);--c2:rgba(156,133,209,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">年度计划</div></div>
 <div class="face back"><div class="tags">年度规划 · 示范版</div><h3>年度市场推广计划</h3><p>2026 年度市场推广计划，共 6 页。</p>
-<div class="acts"><a class="primary" href="./works/annual-plan/" data-view="annual-plan">打开</a></div></div>
-</div></div><div class="flip" data-doc="gpu-whitepaper" style="--accent:#7a5ba6;--c1:rgba(195,181,215,0.72);--c2:rgba(157,134,190,0.72)">
+</div>
+</div></div><div class="flip" data-doc="gpu-whitepaper" style="--accent:#8a6fc9;--c1:rgba(187,172,224,0.72);--c2:rgba(145,120,204,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">GPU白皮书</div></div>
 <div class="face back"><div class="tags">选型白皮书 · V1.0</div><h3>GPU 服务器选型白皮书</h3><p>算清 AI 落地要花多少钱，共 9 页。</p>
-<div class="acts"><a class="primary" href="./works/gpu-whitepaper/" data-view="gpu-whitepaper">打开</a></div></div>
+</div>
 </div></div>
 </section>
-<section class="col" style="--c:#2456a6">
+<section class="col" style="--c:#4a7fc9">
 <div class="col-head"><span class="no">02</span><span class="nm">具身智能</span><span class="en">Embodied AI</span></div>
-<div class="flip" data-doc="excel-model" style="--accent:#2f6f5e;--c1:rgba(212,237,230,0.72);--c2:rgba(162,216,201,0.72)">
+<div class="flip" data-doc="excel-model" style="--accent:#4a7fc9;--c1:rgba(208,222,241,0.72);--c2:rgba(153,183,225,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">成本模型</div></div>
 <div class="face back"><div class="tags">Excel 公式建模</div><h3>采购成本核算与质量分析模型</h3><p>6 张表，成本自动核算与质量分析。</p>
-<div class="acts"><a class="primary" href="./works/excel-model/" data-view="excel-model">打开</a></div></div>
-</div></div><div class="flip" data-doc="sql-system" style="--accent:#2456a6;--c1:rgba(194,210,237,0.72);--c2:rgba(138,170,221,0.72)">
+</div>
+</div></div><div class="flip" data-doc="sql-system" style="--accent:#4a7fc9;--c1:rgba(194,212,237,0.72);--c2:rgba(139,173,220,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">SQL系统</div></div>
 <div class="face back"><div class="tags">SQLite · 10 条查询</div><h3>供应商 SQL 分析系统</h3><p>5 家供应商 120 条记录的分析系统。</p>
-<div class="acts"><a class="primary" href="./works/sql-system/" data-view="sql-system">打开</a></div></div>
-</div></div><div class="flip" data-doc="supplier-map" style="--accent:#a8741a;--c1:rgba(233,214,180,0.72);--c2:rgba(217,183,125,0.72)">
+</div>
+</div></div><div class="flip" data-doc="supplier-map" style="--accent:#4a7fc9;--c1:rgba(180,202,233,0.72);--c2:rgba(125,163,216,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">资源地图</div></div>
 <div class="face back"><div class="tags">12 家供应商 · 五维评分</div><h3>供应商资源地图与准入评估</h3><p>能力矩阵、合规一票否决、采购模拟。</p>
-<div class="acts"><a class="primary" href="./works/supplier-map/" data-view="supplier-map">打开</a></div></div>
-</div></div><div class="flip" data-doc="workflow-agent" style="--accent:#7a5ba6;--c1:rgba(195,181,215,0.72);--c2:rgba(157,134,190,0.72)">
+</div>
+</div></div><div class="flip" data-doc="workflow-agent" style="--accent:#4a7fc9;--c1:rgba(167,192,229,0.72);--c2:rgba(112,154,212,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">Agent演示</div></div>
 <div class="face back"><div class="tags">匹配→审批→验收→结算</div><h3>Workflow & AI Agent Demo</h3><p>确定性规则引擎加人工审批节点。</p>
-<div class="acts"><a class="primary" href="./works/workflow-agent/" data-view="workflow-agent">打开</a></div></div>
+</div>
 </div></div>
 </section>
-<section class="col" style="--c:#176b5b">
+<section class="col" style="--c:#3d9970">
 <div class="col-head"><span class="no">03</span><span class="nm">职业路径规划复盘</span><span class="en">Career Reviews</span></div>
-<div class="flip" data-doc="interview-review" style="--accent:#b06367;--c1:rgba(234,214,215,0.72);--c2:rgba(210,167,169,0.72)">
+<div class="flip" data-doc="interview-review" style="--accent:#3d9970;--c1:rgba(211,238,226,0.72);--c2:rgba(160,217,192,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">面试复盘</div></div>
 <div class="face back"><div class="tags">B端获客认知</div><h3>引众面试复盘 · B端获客认知 · 破局剧本</h3><p>被拒不是经验不够，是没答出拓客那道题，共 12 页。</p>
-<div class="acts"><a class="primary" href="./interview-review/" data-view="interview-review">打开</a></div></div>
-</div></div><div class="flip" data-doc="jd-check" style="--accent:#2f6f5e;--c1:rgba(199,231,223,0.72);--c2:rgba(149,210,194,0.72)">
+</div>
+</div></div><div class="flip" data-doc="jd-check" style="--accent:#3d9970;--c1:rgba(198,232,217,0.72);--c2:rgba(147,212,183,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">JD体检</div></div>
 <div class="face back"><div class="tags">19 项逐条对照</div><h3>市场部经理 JD 逐项体检 · 8周补全计划</h3><p>9 条已具备、5 条改写、5 条缺口，共 18 页。</p>
-<div class="acts"><a class="primary" href="./jd-check/" data-view="jd-check">打开</a></div></div>
-</div></div><div class="flip" data-doc="playbook" style="--accent:#C97B3F;--c1:rgba(233,203,180,0.72);--c2:rgba(217,165,125,0.72)">
+</div>
+</div></div><div class="flip" data-doc="playbook" style="--accent:#3d9970;--c1:rgba(186,227,209,0.72);--c2:rgba(135,207,175,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">求职手册</div></div>
 <div class="face back"><div class="tags">岗位拆解 · 话术</div><h3>Creator Partnerships 求职作战手册</h3><p>岗位拆解、能力对标、补齐路线，共 11 页。</p>
-<div class="acts"><a class="primary" href="./playbook/" data-view="playbook">打开</a></div></div>
+</div>
 </div></div>
 </section>
-<section class="col" style="--c:#7a5ba6">
+<section class="col" style="--c:#c96f9a">
 <div class="col-head"><span class="no">04</span><span class="nm">个人数字资产</span><span class="en">Digital Assets</span></div>
-<div class="flip" data-doc="career-positioning" style="--accent:#7a5ba6;--c1:rgba(223,215,233,0.72);--c2:rgba(185,169,208,0.72)">
+<div class="flip" data-doc="career-positioning" style="--accent:#c96f9a;--c1:rgba(238,210,224,0.72);--c2:rgba(219,159,187,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">职业定位</div></div>
 <div class="face back"><div class="tags">目标方向 · 事实边界</div><h3>职业定位与目标方向（合并版）</h3><p>2026-12-16 更新，筛选与面试的统一依据。</p>
-<div class="acts"><a class="primary" href="./assets/career-positioning/" data-view="career-positioning">打开</a></div></div>
-</div></div><div class="flip" data-doc="github-review" style="--accent:#2456a6;--c1:rgba(194,210,237,0.72);--c2:rgba(138,170,221,0.72)">
+</div>
+</div></div><div class="flip" data-doc="github-review" style="--accent:#c96f9a;--c1:rgba(233,198,215,0.72);--c2:rgba(214,146,178,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">作品复盘</div></div>
 <div class="face back"><div class="tags">11 个仓库 · 简历取舍</div><h3>2026 年 AI / Vibe Coding 作品复盘</h3><p>网站与工具清单，附简历取舍。</p>
-<div class="acts"><a class="primary" href="./assets/github-review/" data-view="github-review">打开</a></div></div>
-</div></div><div class="flip" data-doc="resume-layout" style="--accent:#176b5b;--c1:rgba(180,233,223,0.72);--c2:rgba(125,217,200,0.72)">
+</div>
+</div></div><div class="flip" data-doc="resume-layout" style="--accent:#c96f9a;--c1:rgba(229,185,206,0.72);--c2:rgba(209,133,169,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">排版规范</div></div>
 <div class="face back"><div class="tags">对齐纪律 · 交付清单</div><h3>简历排版规范</h3><p>多轮改版沉淀的 UI 规则。</p>
-<div class="acts"><a class="primary" href="./assets/resume-layout/" data-view="resume-layout">打开</a></div></div>
+</div>
 </div></div>
 </section>
-<section class="col" style="--c:#2456a6">
+<section class="col" style="--c:#2a9db8">
 <div class="col-head"><span class="no">05</span><span class="nm">最新简历</span><span class="en">Latest Resume</span></div>
-<div class="flip" data-doc="tech-ops" style="--accent:#176b5b;--c1:rgba(208,241,235,0.72);--c2:rgba(152,225,211,0.72)">
+<div class="flip" data-doc="tech-ops" style="--accent:#2a9db8;--c1:rgba(208,235,241,0.72);--c2:rgba(152,211,225,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">中文简历</div></div>
 <div class="face back"><div class="tags">整合营销 · 内容策划 · 项目统筹</div><h3>中文简历 · 通用版</h3><p>2026-12-16 更新，8 年整合营销与客户项目统筹。</p>
-<div class="acts"><a class="primary" href="./tech-ops/" data-view="tech-ops">打开</a></div></div>
-</div></div><div class="flip" data-doc="resume-en" style="--accent:#176b5b;--c1:rgba(194,237,229,0.72);--c2:rgba(138,221,205,0.72)">
+</div>
+</div></div><div class="flip" data-doc="resume-en" style="--accent:#2a9db8;--c1:rgba(194,229,237,0.72);--c2:rgba(138,205,221,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">英文简历</div></div>
 <div class="face back"><div class="tags">Integrated Marketing</div><h3>英文简历 · 通用版</h3><p>English version, updated 2026-12-16.</p>
-<div class="acts"><a class="primary" href="./resume-en/" data-view="resume-en">打开</a></div></div>
+</div>
 </div></div>
 </section>
-<section class="col" style="--c:#8a7a5c">
+<section class="col" style="--c:#d18a3d">
 <div class="col-head"><span class="no">06</span><span class="nm">曾用作品集</span><span class="en">Past Portfolio</span></div>
-<div class="flip" data-doc="litho-brief" style="--accent:#2456a6;--c1:rgba(208,221,241,0.72);--c2:rgba(152,180,225,0.72)">
+<div class="flip" data-doc="litho-brief" style="--accent:#d18a3d;--c1:rgba(241,225,208,0.72);--c2:rgba(225,190,152,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">光刻简报</div></div>
 <div class="face back"><div class="tags">半导体设备 · 竞品分析</div><h3>光刻设备双轨战略市场简报</h3><p>竞争格局与线索台账，共 6 页。</p>
-<div class="acts"><a class="primary" href="./portfolio/litho-brief/" data-view="litho-brief">打开</a></div></div>
-</div></div><div class="flip" data-doc="litho-article" style="--accent:#1d6f8e;--c1:rgba(194,225,237,0.72);--c2:rgba(138,198,221,0.72)">
+</div>
+</div></div><div class="flip" data-doc="litho-article" style="--accent:#d18a3d;--c1:rgba(237,216,194,0.72);--c2:rgba(221,181,138,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">光刻文章</div></div>
 <div class="face back"><div class="tags">半导体设备 · 内容写作</div><h3>一台光刻机的价值，不止于制造的那一刻</h3><p>讲清设备全生命周期价值，共 6 页。</p>
-<div class="acts"><a class="primary" href="./portfolio/litho-article/" data-view="litho-article">打开</a></div></div>
-</div></div><div class="flip" data-doc="douyin-report" style="--accent:#a8741a;--c1:rgba(233,214,180,0.72);--c2:rgba(217,183,125,0.72)">
+</div>
+</div></div><div class="flip" data-doc="douyin-report" style="--accent:#d18a3d;--c1:rgba(233,208,180,0.72);--c2:rgba(217,173,125,0.72)">
 <div class="flip-inner">
 <div class="face front"><div class="short">抖音报告</div></div>
 <div class="face back"><div class="tags">抖音本地生活 · 数据洞察</div><h3>2026抖音餐饮线上化生态洞察报告</h3><p>平台数据与获客方式变迁，共 11 页。</p>
-<div class="acts"><a class="primary" href="./portfolio/douyin-report/" data-view="douyin-report">打开</a></div></div>
+</div>
 </div></div>
 </section>
 </div>
@@ -191,10 +195,11 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 <div class="viewer" id="viewer">
 <div class="viewer-bar"><div class="viewer-bar-in">
 <span class="title" id="viewerTitle"></span>
-<button id="viewerHome" type="button">首页</button>
-<a id="openFull" href="#" target="_blank" rel="noopener">在新页面打开</a>
-<a id="dlPdf" href="#">下载 PDF</a>
-<button id="viewerClose" type="button">关闭</button>
+<button id="viewerHome" type="button"><span class="badge">⌂</span>首页</button>
+<a id="dlPdf" href="#"><span class="badge">⬇</span>下载 PDF</a>
+<a id="dlImg" href="#"><span class="badge">▦</span>下载图片</a>
+<a id="openFull" href="#" target="_blank" rel="noopener"><span class="badge">↗</span>在新页面打开</a>
+<button id="viewerClose" type="button"><span class="badge">✕</span>关闭</button>
 </div></div>
 <iframe id="viewerFrame" title="文件预览"></iframe>
 </div>
@@ -202,31 +207,32 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 <script>
 (function () {
   var docs = {
-    'tech-ops': { url: './tech-ops/', title: '中文简历 · 通用版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#176b5b' },
-    'interview-review': { url: './interview-review/', title: '引众面试复盘 · B端获客认知 · 破局剧本', pdf: './interview-review/mkt-interview-review.pdf', accent: '#b06367' },
-    'jd-check': { url: './jd-check/', title: '市场部经理 JD 逐项体检 · 8周补全计划', pdf: './jd-check/mkt-jd-check.pdf', accent: '#2f6f5e' },
+    'tech-ops': { url: './tech-ops/', title: '中文简历 · 通用版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#176b5b', img: './tech-ops/preview.jpg' },
+    'interview-review': { url: './interview-review/', title: '引众面试复盘 · B端获客认知 · 破局剧本', pdf: './interview-review/mkt-interview-review.pdf', accent: '#b06367', img: './interview-review/preview.jpg' },
+    'jd-check': { url: './jd-check/', title: '市场部经理 JD 逐项体检 · 8周补全计划', pdf: './jd-check/mkt-jd-check.pdf', accent: '#2f6f5e', img: './jd-check/preview.jpg' },
     playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F' },
-    'litho-brief': { url: './portfolio/litho-brief/', title: '光刻设备双轨战略市场简报', pdf: './portfolio/litho-brief/litho-market-brief.pdf', accent: '#2456a6' },
-    'litho-article': { url: './portfolio/litho-article/', title: '一台光刻机的价值，不止于制造的那一刻', pdf: './portfolio/litho-article/litho-lifecycle-article.pdf', accent: '#1d6f8e' },
-    'career-positioning': { url: './assets/career-positioning/', title: '职业定位与目标方向（合并版）', pdf: './assets/career-positioning/career-positioning.md', accent: '#7a5ba6' },
-    'github-review': { url: './assets/github-review/', title: '2026 年 AI / Vibe Coding 作品复盘', pdf: './assets/github-review/github-2026-review.md', accent: '#2456a6' },
-    'resume-layout': { url: './assets/resume-layout/', title: '简历排版规范', pdf: './assets/resume-layout/resume-layout.md', accent: '#176b5b' },
-    'resume-en': { url: './resume-en/', title: '英文简历 · 通用版', pdf: './resume-en/resume-en.pdf', accent: '#176b5b' },
-    'salon-plan': { url: './works/salon-plan/', title: '20 人行业沙龙策划案', pdf: './works/salon-plan/salon-plan.pdf', accent: '#b06367' },
-    'material-diagnosis': { url: './works/material-diagnosis/', title: '市场物料诊断', pdf: './works/material-diagnosis/material-diagnosis.pdf', accent: '#2f6f5e' },
-    'annual-plan': { url: './works/annual-plan/', title: '年度市场推广计划', pdf: './works/annual-plan/annual-plan.pdf', accent: '#2456a6' },
-    'gpu-whitepaper': { url: './works/gpu-whitepaper/', title: 'GPU 服务器选型白皮书', pdf: './works/gpu-whitepaper/gpu-whitepaper.pdf', accent: '#7a5ba6' },
-    'excel-model': { url: './works/excel-model/', title: '采购成本核算与质量分析模型', pdf: './works/excel-model/supplier-cost-model.xlsx', accent: '#2f6f5e' },
-    'sql-system': { url: './works/sql-system/', title: '供应商 SQL 分析系统', pdf: './works/sql-system/supplier-sql-demo.zip', accent: '#2456a6' },
-    'supplier-map': { url: './works/supplier-map/', title: '供应商资源地图与准入评估', pdf: './works/supplier-map/', accent: '#a8741a' },
-    'workflow-agent': { url: './works/workflow-agent/', title: 'Workflow & AI Agent Demo', pdf: './works/workflow-agent/embodied-workflow-agent.zip', accent: '#7a5ba6' },
-    'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a' }
+    'litho-brief': { url: './portfolio/litho-brief/', title: '光刻设备双轨战略市场简报', pdf: './portfolio/litho-brief/litho-market-brief.pdf', accent: '#2456a6', img: './portfolio/litho-brief/preview.jpg' },
+    'litho-article': { url: './portfolio/litho-article/', title: '一台光刻机的价值，不止于制造的那一刻', pdf: './portfolio/litho-article/litho-lifecycle-article.pdf', accent: '#1d6f8e', img: './portfolio/litho-article/preview.jpg' },
+    'career-positioning': { url: './assets/career-positioning/', title: '职业定位与目标方向（合并版）', pdf: './assets/career-positioning/career-positioning.md', accent: '#7a5ba6', img: './assets/career-positioning/preview.jpg' },
+    'github-review': { url: './assets/github-review/', title: '2026 年 AI / Vibe Coding 作品复盘', pdf: './assets/github-review/github-2026-review.md', accent: '#2456a6', img: './assets/github-review/preview.jpg' },
+    'resume-layout': { url: './assets/resume-layout/', title: '简历排版规范', pdf: './assets/resume-layout/resume-layout.md', accent: '#176b5b', img: './assets/resume-layout/preview.jpg' },
+    'resume-en': { url: './resume-en/', title: '英文简历 · 通用版', pdf: './resume-en/resume-en.pdf', accent: '#176b5b', img: './resume-en/preview.jpg' },
+    'salon-plan': { url: './works/salon-plan/', title: '20 人行业沙龙策划案', pdf: './works/salon-plan/salon-plan.pdf', accent: '#b06367', img: './works/salon-plan/preview.jpg' },
+    'material-diagnosis': { url: './works/material-diagnosis/', title: '市场物料诊断', pdf: './works/material-diagnosis/material-diagnosis.pdf', accent: '#2f6f5e', img: './works/material-diagnosis/preview.jpg' },
+    'annual-plan': { url: './works/annual-plan/', title: '年度市场推广计划', pdf: './works/annual-plan/annual-plan.pdf', accent: '#2456a6', img: './works/annual-plan/preview.jpg' },
+    'gpu-whitepaper': { url: './works/gpu-whitepaper/', title: 'GPU 服务器选型白皮书', pdf: './works/gpu-whitepaper/gpu-whitepaper.pdf', accent: '#7a5ba6', img: './works/gpu-whitepaper/preview.jpg' },
+    'excel-model': { url: './works/excel-model/', title: '采购成本核算与质量分析模型', pdf: './works/excel-model/supplier-cost-model.xlsx', accent: '#2f6f5e', img: './works/excel-model/preview.jpg' },
+    'sql-system': { url: './works/sql-system/', title: '供应商 SQL 分析系统', pdf: './works/sql-system/supplier-sql-demo.zip', accent: '#2456a6', img: './works/sql-system/preview.jpg' },
+    'supplier-map': { url: './works/supplier-map/', title: '供应商资源地图与准入评估', pdf: './works/supplier-map/', accent: '#a8741a', img: './works/supplier-map/preview.jpg' },
+    'workflow-agent': { url: './works/workflow-agent/', title: 'Workflow & AI Agent Demo', pdf: './works/workflow-agent/embodied-workflow-agent.zip', accent: '#7a5ba6', img: './works/workflow-agent/preview.jpg' },
+    'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a', img: './portfolio/douyin-report/preview.jpg' }
   };
   var shell = document.getElementById('shell');
   var frame = document.getElementById('viewerFrame');
   var title = document.getElementById('viewerTitle');
   var openFull = document.getElementById('openFull');
   var dlPdf = document.getElementById('dlPdf');
+  var dlImg = document.getElementById('dlImg');
   var closeBtn = document.getElementById('viewerClose');
   function openDoc(key) {
     var d = docs[key]; if (!d) return;
@@ -234,6 +240,8 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
     title.textContent = d.title;
     openFull.href = d.url;
     dlPdf.href = d.pdf;
+    dlImg.href = d.img || d.pdf;
+    document.querySelectorAll('.col').forEach(function (sec) { var has = sec.querySelector('[data-doc=' + key + ']'); sec.classList.toggle('collapsed', !has); });
     shell.classList.add('viewing');
     shell.style.setProperty('--accent', d.accent);
     document.querySelectorAll('.flip').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-doc') === key); });
@@ -252,12 +260,20 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
   });
   document.querySelectorAll('.flip').forEach(function (el) {
     el.addEventListener('click', function (ev) {
-      if (shell.classList.contains('viewing')) {
-        if (!ev.target.closest('a')) openDoc(el.getAttribute('data-doc'));
+      if (shell.classList.contains('viewing')) { openDoc(el.getAttribute('data-doc')); return; }
+      if (el.classList.contains('flipped')) {
+        var key = el.getAttribute('data-doc');
+        if (window.innerWidth >= 900) openDoc(key); else window.location.href = docs[key].url;
         return;
       }
-      if (ev.target.closest('a')) return;
-      el.classList.toggle('flipped');
+      document.querySelectorAll('.flip.flipped').forEach(function (o) { o.classList.remove('flipped'); });
+      el.classList.add('flipped');
+    });
+  });
+  document.querySelectorAll('.col-head').forEach(function (head) {
+    head.addEventListener('click', function () {
+      if (!shell.classList.contains('viewing')) return;
+      head.closest('.col').classList.toggle('collapsed');
     });
   });
   closeBtn.addEventListener('click', closeDoc);
