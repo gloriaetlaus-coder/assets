@@ -282,7 +282,10 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
   document.querySelectorAll('.col-head').forEach(function (head) {
     head.addEventListener('click', function () {
       if (!shell.classList.contains('viewing')) return;
-      head.closest('.col').classList.toggle('collapsed');
+      var sec = head.closest('.col');
+      var wasCollapsed = sec.classList.contains('collapsed');
+      document.querySelectorAll('.col').forEach(function (o) { o.classList.add('collapsed'); });
+      if (wasCollapsed) sec.classList.remove('collapsed');
     });
   });
   closeBtn.addEventListener('click', closeDoc);
