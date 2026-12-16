@@ -4,13 +4,13 @@
 <title>简历、复盘与作品集</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;background:#f6f4ef;color:#1e2a32}
+body{font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif;background:#f6f4ef;color:#1e2a32}
 .shell{min-height:100vh}
 .list{max-width:1480px;margin:0 auto;padding:14px 24px 12px}
 header{padding-bottom:8px;border-bottom:2px solid #1e2a32;margin-bottom:12px;cursor:pointer}
 header h1{font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif;font-size:27px;font-weight:700;letter-spacing:1px;line-height:1.2;white-space:nowrap}
 header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.5px;color:#7a857f;margin-left:16px}
-.row{display:flex;align-items:stretch;gap:10px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:118px repeat(3,minmax(0,1fr)) 118px repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px;align-items:stretch}
 .works-wrap{display:flex;gap:10px}
 .works-rows{flex:1;min-width:0}
 .intro-panel{flex:0 0 322px;background:#1e2a32;color:#f2efe6;border-radius:14px;padding:18px 20px;margin-bottom:10px;display:flex;flex-direction:column;justify-content:center}
@@ -23,19 +23,23 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 .sec-label .nm{font-weight:700;font-size:15px;letter-spacing:1px;line-height:1.35}
 .sec-label .en{font-family:Georgia,serif;font-style:italic;font-size:11px;color:#9aa39d}
 .dir{flex:0 0 30px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;letter-spacing:4px;font-weight:700;font-size:13px;color:#fff;background:var(--c);border-radius:10px}
-.flip{flex:0 0 calc((100% - 306px)/6);min-width:0;height:158px;perspective:900px;cursor:pointer}
+.flip{min-width:0;height:158px;perspective:900px;cursor:pointer}
 .flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
 @media(hover:hover){.flip:hover .flip-inner{transform:rotateY(180deg)}}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid #e3ded2;background:#fff}
-.front img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.front .short{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;background:linear-gradient(transparent,rgba(20,28,26,.78));color:#fff;font-weight:700;font-size:16px;letter-spacing:2px}
-.back{transform:rotateY(180deg);padding:12px 14px;display:flex;flex-direction:column;border-top:4px solid var(--accent)}
+.front{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 52%,#ffffff),var(--accent))}
+.front img{display:none}
+.front .short{color:#fff;font-weight:700;font-size:21px;letter-spacing:3px;text-align:center;padding:0 8px;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.row .flip:nth-of-type(3n+1) .front{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 68%,#ffffff),color-mix(in srgb,var(--accent) 88%,#ffffff))}
+.row .flip:nth-of-type(3n+2) .front{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 45%,#ffffff),var(--accent))}
+.row .flip:nth-of-type(3n) .front{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,#ffffff),color-mix(in srgb,var(--accent) 82%,#000000))}
+.back{transform:rotateY(180deg);padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--accent)}
 .back .tags{font-size:11px;font-weight:700;color:var(--accent)}
-.back h3{font-size:14.5px;line-height:1.4;margin:3px 0}
-.back p{font-size:12px;line-height:1.55;color:#3f514d}
+.back h3{font-size:13.5px;line-height:1.35;margin:2px 0}
+.back p{font-size:11.5px;line-height:1.5;color:#3f514d}
 .acts{display:flex;gap:5px;margin-top:auto;flex-wrap:nowrap}
-.acts a{text-decoration:none;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.acts a{text-decoration:none;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;white-space:nowrap}
 .acts .primary{background:var(--accent);color:#fff}
 .acts .ghost{border:1.5px solid var(--accent);color:var(--accent);background:#fff}
 .viewer{display:none}
@@ -72,8 +76,7 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="list">
 <header><h1>简历、复盘与作品集<span class="en">Resume, Reviews &amp; Portfolio</span></h1></header>
 
-<div class="works-wrap"><div class="works-rows">
-<div class="row"><div class="sec-label" style="--c:#b06367"><span class="no">01</span><span class="nm">定向作品集</span><span class="en">Targeted Works</span></div><div class="dir" style="--c:#b06367">市场方向</div><div class="flip" data-doc="salon-plan" style="--accent:#b06367">
+<div class="row"><div class="sec-label" style="--c:#b06367"><span class="no">01</span><span class="nm">市场方向</span><span class="en">Marketing</span></div><div class="flip" data-doc="salon-plan" style="--accent:#b06367">
 <div class="flip-inner">
 <div class="face front"><img src="./works/salon-plan/cover.jpg" alt="20 人行业沙龙策划案封面"><div class="short">沙龙策划</div></div>
 <div class="face back"><div class="tags">活动策划 · 示范作品</div><h3>20 人行业沙龙策划案</h3><p>AI 私有化落地闭门沙龙，20 人规模，共 7 页。</p>
@@ -88,13 +91,13 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="face front"><img src="./works/annual-plan/cover.jpg" alt="年度市场推广计划封面"><div class="short">年度计划</div></div>
 <div class="face back"><div class="tags">年度规划 · 示范版</div><h3>年度市场推广计划</h3><p>2026 年度市场推广计划，共 6 页。</p>
 <div class="acts"><a class="primary" href="./works/annual-plan/" data-view="annual-plan">在线版</a><a class="ghost" href="./works/annual-plan/preview.jpg" data-preview="年度市场推广计划" data-pdf="./works/annual-plan/annual-plan.pdf">预览图</a><a class="ghost" href="./works/annual-plan/annual-plan.pdf">下载 PDF</a></div></div>
-</div></div><div class="flip" data-doc="gpu-whitepaper" style="--accent:#7a5ba6">
+</div></div><div></div><div class="flip" data-doc="gpu-whitepaper" style="--accent:#7a5ba6">
 <div class="flip-inner">
 <div class="face front"><img src="./works/gpu-whitepaper/cover.jpg" alt="GPU 服务器选型白皮书封面"><div class="short">GPU白皮书</div></div>
 <div class="face back"><div class="tags">选型白皮书 · V1.0</div><h3>GPU 服务器选型白皮书</h3><p>算清 AI 落地要花多少钱，共 9 页。</p>
 <div class="acts"><a class="primary" href="./works/gpu-whitepaper/" data-view="gpu-whitepaper">在线版</a><a class="ghost" href="./works/gpu-whitepaper/preview.jpg" data-preview="GPU 服务器选型白皮书" data-pdf="./works/gpu-whitepaper/gpu-whitepaper.pdf">预览图</a><a class="ghost" href="./works/gpu-whitepaper/gpu-whitepaper.pdf">下载 PDF</a></div></div>
 </div></div></div>
-<div class="row"><div class="sec-spacer"></div><div class="dir" style="--c:#2456a6">具身智能</div><div class="flip" data-doc="excel-model" style="--accent:#2f6f5e">
+<div class="row"><div class="sec-label" style="--c:#2456a6"><span class="no">02</span><span class="nm">具身智能</span><span class="en">Embodied AI</span></div><div class="flip" data-doc="excel-model" style="--accent:#2f6f5e">
 <div class="flip-inner">
 <div class="face front"><img src="./works/excel-model/cover.jpg" alt="采购成本核算与质量分析模型封面"><div class="short">成本模型</div></div>
 <div class="face back"><div class="tags">Excel 公式建模</div><h3>采购成本核算与质量分析模型</h3><p>6 张表，成本自动核算与质量分析。</p>
@@ -109,14 +112,13 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="face front"><img src="./works/supplier-map/cover.jpg" alt="供应商资源地图与准入评估封面"><div class="short">资源地图</div></div>
 <div class="face back"><div class="tags">12 家供应商 · 五维评分</div><h3>供应商资源地图与准入评估</h3><p>能力矩阵、合规一票否决、采购模拟。</p>
 <div class="acts"><a class="primary" href="./works/supplier-map/" data-view="supplier-map">在线版</a><a class="ghost" href="./works/supplier-map/preview.jpg" data-preview="供应商资源地图与准入评估" data-pdf="./works/supplier-map/">预览图</a><a class="ghost" href="./works/supplier-map/">在线演示</a></div></div>
-</div></div><div class="flip" data-doc="workflow-agent" style="--accent:#7a5ba6">
+</div></div><div></div><div class="flip" data-doc="workflow-agent" style="--accent:#7a5ba6">
 <div class="flip-inner">
 <div class="face front"><img src="./works/workflow-agent/cover.jpg" alt="Workflow & AI Agent Demo封面"><div class="short">Agent演示</div></div>
 <div class="face back"><div class="tags">匹配→审批→验收→结算</div><h3>Workflow & AI Agent Demo</h3><p>确定性规则引擎加人工审批节点。</p>
 <div class="acts"><a class="primary" href="./works/workflow-agent/" data-view="workflow-agent">在线版</a><a class="ghost" href="./works/workflow-agent/preview.jpg" data-preview="Workflow & AI Agent Demo" data-pdf="./works/workflow-agent/embodied-workflow-agent.zip">预览图</a><a class="ghost" href="./works/workflow-agent/embodied-workflow-agent.zip">下载 ZIP</a></div></div>
 </div></div></div>
-</div></div>
-<div class="row"><div class="sec-label" style="--c:#176b5b"><span class="no">02</span><span class="nm">职业路径规划复盘</span><span class="en">Career Reviews</span></div><div class="flip" data-doc="interview-review" style="--accent:#b06367">
+<div class="row"><div class="sec-label" style="--c:#176b5b"><span class="no">03</span><span class="nm">职业路径规划复盘</span><span class="en">Career Reviews</span></div><div class="flip" data-doc="interview-review" style="--accent:#b06367">
 <div class="flip-inner">
 <div class="face front"><img src="./interview-review/cover.jpg" alt="引众面试复盘 · B端获客认知 · 破局剧本封面"><div class="short">面试复盘</div></div>
 <div class="face back"><div class="tags">B端获客认知</div><h3>引众面试复盘 · B端获客认知 · 破局剧本</h3><p>被拒不是经验不够，是没答出拓客那道题，共 12 页。</p>
@@ -131,7 +133,7 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="face front"><img src="./playbook/cover.jpg" alt="Creator Partnerships 求职作战手册封面"><div class="short">求职手册</div></div>
 <div class="face back"><div class="tags">岗位拆解 · 话术</div><h3>Creator Partnerships 求职作战手册</h3><p>岗位拆解、能力对标、补齐路线，共 11 页。</p>
 <div class="acts"><a class="primary" href="./playbook/" data-view="playbook">在线版</a><a class="ghost" href="./playbook/playbook-preview.jpg" data-preview="Creator Partnerships 求职作战手册" data-pdf="./playbook/creator-partnerships-playbook.pdf">预览图</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div></div>
-</div></div><div class="sec-label" style="--c:#7a5ba6"><span class="no">03</span><span class="nm">个人数字资产</span><span class="en">Digital Assets</span></div><div class="flip" data-doc="career-positioning" style="--accent:#7a5ba6">
+</div></div><div class="sec-label" style="--c:#7a5ba6"><span class="no">04</span><span class="nm">个人数字资产</span><span class="en">Digital Assets</span></div><div class="flip" data-doc="career-positioning" style="--accent:#7a5ba6">
 <div class="flip-inner">
 <div class="face front"><img src="./assets/career-positioning/cover.jpg" alt="职业定位与目标方向（合并版）封面"><div class="short">职业定位</div></div>
 <div class="face back"><div class="tags">目标方向 · 事实边界</div><h3>职业定位与目标方向（合并版）</h3><p>2026-12-16 更新，筛选与面试的统一依据。</p>
@@ -147,7 +149,7 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="face back"><div class="tags">对齐纪律 · 交付清单</div><h3>简历排版规范</h3><p>多轮改版沉淀的 UI 规则。</p>
 <div class="acts"><a class="primary" href="./assets/resume-layout/" data-view="resume-layout">在线版</a><a class="ghost" href="./assets/resume-layout/preview.jpg" data-preview="简历排版规范" data-pdf="./assets/resume-layout/resume-layout.md">预览图</a><a class="ghost" href="./assets/resume-layout/resume-layout.md">下载 MD</a></div></div>
 </div></div></div>
-<div class="row"><div class="sec-label" style="--c:#2456a6"><span class="no">04</span><span class="nm">最新简历</span><span class="en">Latest Resume</span></div><div class="flip" data-doc="tech-ops" style="--accent:#176b5b">
+<div class="row"><div class="sec-label" style="--c:#2456a6"><span class="no">05</span><span class="nm">最新简历</span><span class="en">Latest Resume</span></div><div class="flip" data-doc="tech-ops" style="--accent:#176b5b">
 <div class="flip-inner">
 <div class="face front"><img src="./tech-ops/cover.jpg" alt="中文简历 · 通用版封面"><div class="short">中文简历</div></div>
 <div class="face back"><div class="tags">整合营销 · 内容策划 · 项目统筹</div><h3>中文简历 · 通用版</h3><p>2026-12-16 更新，8 年整合营销与客户项目统筹。</p>
@@ -157,7 +159,7 @@ header h1 .en{font-size:16px;font-weight:400;font-style:italic;letter-spacing:1.
 <div class="face front"><img src="./resume-en/cover.jpg" alt="英文简历 · 通用版封面"><div class="short">英文简历</div></div>
 <div class="face back"><div class="tags">Integrated Marketing</div><h3>英文简历 · 通用版</h3><p>English version, updated 2026-12-16.</p>
 <div class="acts"><a class="primary" href="./resume-en/" data-view="resume-en">在线版</a><a class="ghost" href="./resume-en/preview.jpg" data-preview="英文简历 · 通用版" data-pdf="./resume-en/resume-en.pdf">预览图</a><a class="ghost" href="./resume-en/resume-en.pdf">下载 PDF</a></div></div>
-</div></div><div class="sec-label" style="--c:#8a7a5c"><span class="no">05</span><span class="nm">曾用作品集</span><span class="en">Past Portfolio</span></div><div class="flip" data-doc="litho-brief" style="--accent:#2456a6">
+</div></div><div></div><div class="sec-label" style="--c:#8a7a5c"><span class="no">06</span><span class="nm">曾用作品集</span><span class="en">Past Portfolio</span></div><div class="flip" data-doc="litho-brief" style="--accent:#2456a6">
 <div class="flip-inner">
 <div class="face front"><img src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面"><div class="short">光刻简报</div></div>
 <div class="face back"><div class="tags">半导体设备 · 竞品分析</div><h3>光刻设备双轨战略市场简报</h3><p>竞争格局与线索台账，共 6 页。</p>
