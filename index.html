@@ -33,7 +33,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .col-assets { --col-accent: #7a5ba6; }
 
 /* ---------- cards ---------- */
-.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: stretch; height: 188px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
+.item { --accent: #176b5b; --soft: #d4e8dc; background: #fff; border: 1px solid #e3ded2; border-radius: 14px; overflow: hidden; margin-bottom: 8px; display: flex; align-items: stretch; height: 162px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .3s ease, opacity .3s ease; }
 .item:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(30, 42, 50, .13); border-color: var(--accent); }
 .item[data-doc="playbook"] { --accent: #C97B3F; --soft: #f6e7d8; }
 .item[data-doc="interview-review"] { --accent: #b06367; --soft: #f6e8e9; }
@@ -48,17 +48,44 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .thumb { display: block; flex: 0 0 82px; width: 82px; object-fit: cover; object-position: top center; background: #eef0ee; border-right: 1px solid #eee9db; }
 .thumb-portrait { object-fit: contain; object-position: center; padding: 10px 6px; }
 .thumb-contain { object-fit: contain; object-position: center; background: var(--soft); padding: 8px; }
-.item-body { padding: 12px 14px 13px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.item-body { padding: 10px 13px 10px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .meta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .chip { background: var(--soft); color: var(--accent); font-size: 11.5px; font-weight: 700; padding: 2px 11px; border-radius: 999px; }
 .item h3 { font-size: 15px; line-height: 1.35; margin-bottom: 4px; }
 .tags { font-size: 11.5px; color: var(--accent); font-weight: 700; }
-.desc { font-size: 12.5px; line-height: 1.55; color: #3f514d; }
+.desc { font-size: 12px; line-height: 1.5; color: #3f514d; }
 .item-actions { display: flex; gap: 5px; margin-top: auto; padding-top: 9px; flex-wrap: nowrap; }
 .item-actions a { text-decoration: none; font-size: 11px; font-weight: 700; padding: 5px 7px; border-radius: 999px; white-space: nowrap; transition: filter .15s ease; }
 .item-actions a:hover { filter: brightness(1.07); }
 .primary { background: var(--accent); color: #fff; }
 .ghost { border: 1.5px solid var(--accent); color: var(--accent); background: #fff; }
+
+/* ---------- works band ---------- */
+.works { margin-bottom: 10px; }
+.works .col-head { margin-bottom: 8px; }
+.group-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 8px; }
+.group-label { flex: 0 0 92px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 13.5px; color: #fff; border-radius: 12px; padding: 6px 4px; line-height: 1.45; }
+.group-market { background: #b06367; }
+.group-embodied { background: #2456a6; }
+.mini-grid { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.mini { --accent:#176b5b; --soft:#d4e8dc; background:#fff; border:1px solid #e3ded2; border-radius:12px; overflow:hidden; display:flex; align-items:stretch; height:86px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.mini:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(30,42,50,.12); border-color: var(--accent); }
+.mini.active { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+.mini .thumb { flex: 0 0 62px; width: 62px; }
+.mini-body { padding: 9px 11px 8px; flex:1; min-width:0; display:flex; flex-direction:column; }
+.mini h3 { font-size: 13.5px; line-height: 1.35; margin-bottom: 2px; }
+.mini .tags { font-size: 11px; }
+.mini .item-actions { padding-top: 6px; }
+.item[data-doc="salon-plan"],.mini[data-doc="salon-plan"]{--accent:#b06367;--soft:#f6e8e9}
+.mini[data-doc="material-diagnosis"]{--accent:#2f6f5e;--soft:#e2efe9}
+.mini[data-doc="annual-plan"]{--accent:#2456a6;--soft:#e3ebf7}
+.mini[data-doc="gpu-whitepaper"]{--accent:#7a5ba6;--soft:#efe9f7}
+.mini[data-doc="excel-model"]{--accent:#2f6f5e;--soft:#e2efe9}
+.mini[data-doc="sql-system"]{--accent:#2456a6;--soft:#e3ebf7}
+.mini[data-doc="supplier-map"]{--accent:#a8741a;--soft:#f7ecd4}
+.mini[data-doc="workflow-agent"]{--accent:#7a5ba6;--soft:#efe9f7}
+@media (max-width: 1100px) { .mini-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .group-row { flex-direction: column; } .group-label { flex: none; padding: 6px; } .mini-grid { grid-template-columns: 1fr; } }
 
 /* ---------- viewer (desktop split) ---------- */
 .viewer { display: none; }
@@ -99,7 +126,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
   header h1 .en { display: block; margin: 4px 0 0; font-size: 14px; }
   .thumb { flex-basis: 100px; width: 100px; }
   .item { height: auto; min-height: 154px; }
-  .item-body { padding: 12px 14px 13px; }
+  .item-body { padding: 10px 13px 10px; }
 }
 @media (max-width: 640px) {
   .col-head { flex-wrap: wrap; row-gap: 2px; }
@@ -124,9 +151,81 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 <div class="list">
 <header><h1>简历、复盘与作品集<span class="en">Resume, Reviews &amp; Portfolio</span></h1></header>
 
+<section class="works">
+<div class="col-head"><span class="col-no">01</span><span class="col-arrow">▾</span><h2>定向作品集</h2><span class="col-en">Targeted Works</span></div>
+<div class="group-row"><div class="group-label group-market">市场<br>方向</div><div class="mini-grid">
+<div class="mini" data-doc="salon-plan">
+<img class="thumb thumb-contain" src="./works/salon-plan/cover.jpg" alt="20 人行业沙龙策划案封面">
+<div class="mini-body">
+<div class="tags">活动策划 · 示范作品 · 7 页</div>
+<h3>20 人行业沙龙策划案</h3>
+<div class="item-actions"><a class="primary" href="./works/salon-plan/" data-view="salon-plan">在线版</a><a class="ghost" href="./works/salon-plan/preview.jpg" data-preview="20 人行业沙龙策划案" data-pdf="./works/salon-plan/salon-plan.pdf">预览图</a><a class="ghost" href="./works/salon-plan/salon-plan.pdf">下载 PDF</a></div>
+</div>
+</div>
+<div class="mini" data-doc="material-diagnosis">
+<img class="thumb thumb-contain" src="./works/material-diagnosis/cover.jpg" alt="市场物料诊断封面">
+<div class="mini-body">
+<div class="tags">官网与内容诊断 · 3 页</div>
+<h3>市场物料诊断</h3>
+<div class="item-actions"><a class="primary" href="./works/material-diagnosis/" data-view="material-diagnosis">在线版</a><a class="ghost" href="./works/material-diagnosis/preview.jpg" data-preview="市场物料诊断" data-pdf="./works/material-diagnosis/material-diagnosis.pdf">预览图</a><a class="ghost" href="./works/material-diagnosis/material-diagnosis.pdf">下载 PDF</a></div>
+</div>
+</div>
+<div class="mini" data-doc="annual-plan">
+<img class="thumb thumb-contain" src="./works/annual-plan/cover.jpg" alt="年度市场推广计划封面">
+<div class="mini-body">
+<div class="tags">年度规划 · 示范版 · 6 页</div>
+<h3>年度市场推广计划</h3>
+<div class="item-actions"><a class="primary" href="./works/annual-plan/" data-view="annual-plan">在线版</a><a class="ghost" href="./works/annual-plan/preview.jpg" data-preview="年度市场推广计划" data-pdf="./works/annual-plan/annual-plan.pdf">预览图</a><a class="ghost" href="./works/annual-plan/annual-plan.pdf">下载 PDF</a></div>
+</div>
+</div>
+<div class="mini" data-doc="gpu-whitepaper">
+<img class="thumb thumb-contain" src="./works/gpu-whitepaper/cover.jpg" alt="GPU 服务器选型白皮书封面">
+<div class="mini-body">
+<div class="tags">选型白皮书 · V1.0 · 9 页</div>
+<h3>GPU 服务器选型白皮书</h3>
+<div class="item-actions"><a class="primary" href="./works/gpu-whitepaper/" data-view="gpu-whitepaper">在线版</a><a class="ghost" href="./works/gpu-whitepaper/preview.jpg" data-preview="GPU 服务器选型白皮书" data-pdf="./works/gpu-whitepaper/gpu-whitepaper.pdf">预览图</a><a class="ghost" href="./works/gpu-whitepaper/gpu-whitepaper.pdf">下载 PDF</a></div>
+</div>
+</div>
+</div></div>
+<div class="group-row"><div class="group-label group-embodied">具身智能<br>方向</div><div class="mini-grid">
+<div class="mini" data-doc="excel-model">
+<img class="thumb thumb-contain" src="./works/excel-model/cover.jpg" alt="采购成本核算与质量分析模型封面">
+<div class="mini-body">
+<div class="tags">Excel 公式建模 · 6 张表</div>
+<h3>采购成本核算与质量分析模型</h3>
+<div class="item-actions"><a class="primary" href="./works/excel-model/" data-view="excel-model">在线版</a><a class="ghost" href="./works/excel-model/preview.jpg" data-preview="采购成本核算与质量分析模型" data-pdf="./works/excel-model/supplier-cost-model.xlsx">预览图</a><a class="ghost" href="./works/excel-model/supplier-cost-model.xlsx">下载 Excel</a></div>
+</div>
+</div>
+<div class="mini" data-doc="sql-system">
+<img class="thumb thumb-contain" src="./works/sql-system/cover.jpg" alt="供应商 SQL 分析系统封面">
+<div class="mini-body">
+<div class="tags">SQLite · 10 条查询</div>
+<h3>供应商 SQL 分析系统</h3>
+<div class="item-actions"><a class="primary" href="./works/sql-system/" data-view="sql-system">在线版</a><a class="ghost" href="./works/sql-system/preview.jpg" data-preview="供应商 SQL 分析系统" data-pdf="./works/sql-system/supplier-sql-demo.zip">预览图</a><a class="ghost" href="./works/sql-system/supplier-sql-demo.zip">下载 ZIP</a></div>
+</div>
+</div>
+<div class="mini" data-doc="supplier-map">
+<img class="thumb thumb-contain" src="./works/supplier-map/cover.jpg" alt="供应商资源地图与准入评估封面">
+<div class="mini-body">
+<div class="tags">12 家供应商 · 五维评分</div>
+<h3>供应商资源地图与准入评估</h3>
+<div class="item-actions"><a class="primary" href="./works/supplier-map/" data-view="supplier-map">在线版</a><a class="ghost" href="./works/supplier-map/preview.jpg" data-preview="供应商资源地图与准入评估" data-pdf="./works/supplier-map/">预览图</a><a class="ghost" href="./works/supplier-map/">在线演示</a></div>
+</div>
+</div>
+<div class="mini" data-doc="workflow-agent">
+<img class="thumb thumb-contain" src="./works/workflow-agent/cover.jpg" alt="Workflow & AI Agent Demo封面">
+<div class="mini-body">
+<div class="tags">匹配→审批→验收→结算</div>
+<h3>Workflow & AI Agent Demo</h3>
+<div class="item-actions"><a class="primary" href="./works/workflow-agent/" data-view="workflow-agent">在线版</a><a class="ghost" href="./works/workflow-agent/preview.jpg" data-preview="Workflow & AI Agent Demo" data-pdf="./works/workflow-agent/embodied-workflow-agent.zip">预览图</a><a class="ghost" href="./works/workflow-agent/embodied-workflow-agent.zip">下载 ZIP</a></div>
+</div>
+</div>
+</div></div>
+</section>
+
 <div class="columns">
 <section class="col-resume">
-<div class="col-head"><span class="col-no">01</span><span class="col-arrow">▾</span><h2>职业路径规划复盘</h2><span class="col-en">Career Reviews</span></div>
+<div class="col-head"><span class="col-no">02</span><span class="col-arrow">▾</span><h2>职业路径规划复盘</h2><span class="col-en">Career Reviews</span></div>
 
 <div class="item" data-doc="interview-review">
 <img class="thumb thumb-portrait" src="./interview-review/preview.jpg" alt="引众面试复盘预览">
@@ -161,7 +260,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </section>
 
 <section class="col-assets">
-<div class="col-head"><span class="col-no">02</span><span class="col-arrow">▾</span><h2>个人数字资产</h2><span class="col-en">Digital Assets</span></div>
+<div class="col-head"><span class="col-no">03</span><span class="col-arrow">▾</span><h2>个人数字资产</h2><span class="col-en">Digital Assets</span></div>
 
 <div class="item" data-doc="career-positioning">
 <img class="thumb thumb-contain" src="./assets/career-positioning/cover.jpg" alt="职业定位与目标方向封面">
@@ -195,7 +294,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </section>
 
 <section class="col-latest">
-<div class="col-head"><span class="col-no">03</span><span class="col-arrow">▾</span><h2>最新简历</h2><span class="col-en">Latest Resume</span></div>
+<div class="col-head"><span class="col-no">04</span><span class="col-arrow">▾</span><h2>最新简历</h2><span class="col-en">Latest Resume</span></div>
 
 <div class="item" data-doc="tech-ops">
 <img class="thumb thumb-portrait" src="./tech-ops/cover.jpg" alt="中文简历 · 通用版预览">
@@ -219,7 +318,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </section>
 
 <section class="col-archive">
-<div class="col-head"><span class="col-no">04</span><span class="col-arrow">▾</span><h2>曾用作品集</h2><span class="col-en">Past Portfolio</span></div>
+<div class="col-head"><span class="col-no">05</span><span class="col-arrow">▾</span><h2>曾用作品集</h2><span class="col-en">Past Portfolio</span></div>
 
 <div class="item" data-doc="litho-brief">
 <img class="thumb thumb-contain" src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面">
@@ -285,6 +384,14 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
     'github-review': { url: './assets/github-review/', title: '2026 年 AI / Vibe Coding 作品复盘', pdf: './assets/github-review/github-2026-review.md', accent: '#2456a6' },
     'resume-layout': { url: './assets/resume-layout/', title: '简历排版规范', pdf: './assets/resume-layout/resume-layout.md', accent: '#176b5b' },
     'resume-en': { url: './resume-en/', title: '英文简历 · 通用版', pdf: './resume-en/resume-en.pdf', accent: '#176b5b' },
+    'salon-plan': { url: './works/salon-plan/', title: '20 人行业沙龙策划案', pdf: './works/salon-plan/salon-plan.pdf', accent: '#b06367' },
+    'material-diagnosis': { url: './works/material-diagnosis/', title: '市场物料诊断', pdf: './works/material-diagnosis/material-diagnosis.pdf', accent: '#2f6f5e' },
+    'annual-plan': { url: './works/annual-plan/', title: '年度市场推广计划', pdf: './works/annual-plan/annual-plan.pdf', accent: '#2456a6' },
+    'gpu-whitepaper': { url: './works/gpu-whitepaper/', title: 'GPU 服务器选型白皮书', pdf: './works/gpu-whitepaper/gpu-whitepaper.pdf', accent: '#7a5ba6' },
+    'excel-model': { url: './works/excel-model/', title: '采购成本核算与质量分析模型', pdf: './works/excel-model/supplier-cost-model.xlsx', accent: '#2f6f5e' },
+    'sql-system': { url: './works/sql-system/', title: '供应商 SQL 分析系统', pdf: './works/sql-system/supplier-sql-demo.zip', accent: '#2456a6' },
+    'supplier-map': { url: './works/supplier-map/', title: '供应商资源地图与准入评估', pdf: './works/supplier-map/', accent: '#a8741a' },
+    'workflow-agent': { url: './works/workflow-agent/', title: 'Workflow & AI Agent Demo', pdf: './works/workflow-agent/embodied-workflow-agent.zip', accent: '#7a5ba6' },
     'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a' }
   };
   var shell = document.getElementById('shell');
@@ -304,7 +411,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
     document.querySelectorAll('.item').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-doc') === key); });
     var activeItem = document.querySelector('.item.active');
     var activeSection = activeItem ? activeItem.closest('section') : null;
-    document.querySelectorAll('.columns section').forEach(function (sec) {
+    document.querySelectorAll('.columns section, .works').forEach(function (sec) {
       sec.classList.toggle('collapsed', sec !== activeSection);
     });
     if (history.replaceState) history.replaceState(null, '', '#view=' + key);
@@ -313,7 +420,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
     frame.removeAttribute('src');
     shell.classList.remove('viewing');
     document.querySelectorAll('.item').forEach(function (el) { el.classList.remove('active'); });
-    document.querySelectorAll('.columns section').forEach(function (sec) { sec.classList.remove('collapsed'); });
+    document.querySelectorAll('.columns section, .works').forEach(function (sec) { sec.classList.remove('collapsed'); });
     if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
   document.querySelectorAll('[data-view]').forEach(function (a) {
