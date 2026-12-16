@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 年 AI / Vibe Coding 作品复盘</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;background:#f6f4ef;color:#1e2a32;font-size:15.5px;line-height:1.75}
+.site-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;background:#2456a6;color:#fff;padding:10px 16px;font-size:14px}
+.site-nav a{color:#fff;text-decoration:none;font-weight:700}
+.wrap{max-width:880px;margin:0 auto;padding:36px 24px 64px}
+h1{font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif;font-size:30px;line-height:1.35;margin-bottom:18px}
+h2{font-size:21px;margin:34px 0 12px;padding-bottom:8px;border-bottom:2px solid #2456a6;color:#2456a6}
+h3{font-size:17px;margin:24px 0 8px}
+h4{font-size:15.5px;margin:18px 0 6px}
+p{margin:8px 0;text-align:justify}
+ul,ol{margin:8px 0 8px 22px}
+li{margin:5px 0;text-align:justify}
+blockquote{border-left:3px solid #2456a6;background:#fff;padding:10px 16px;margin:12px 0;color:#3f514d}
+hr{border:0;border-top:1px solid #ddd6c4;margin:28px 0}
+code{background:#eee9db;padding:1px 6px;border-radius:4px;font-size:13.5px}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;font-size:14px}
+th,td{border:1px solid #e3ded2;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e3ebf7}
+a{color:#2456a6}
+@media print{.site-nav{display:none!important}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head><body>
+<div class="site-nav"><a href="../../">&larr; 简历首页</a><a href="./github-2026-review.md">下载 MD</a></div>
+<div class="wrap">
+<h1>2026 年 AI / Vibe Coding 作品复盘（给另一个 Agent 的背景说明）</h1>
+<p>核查日期：2026-12-16。GitHub 账号：gloriaetlaus-coder。以下数量按「去重后的独立工具/网站」计算，早期版本、占位页、旧版不重复充数。</p>
+<h2>一句话结论</h2>
+<p>她是 8 年乙方广告代理媒介/客户项目背景、零代码背景。2026 年用 AI 编程工具（Vibe Coding）从想法、界面、功能、测试调整到部署上线，独立做了一批真实在用的个人网站和业务 Demo：GitHub 上 11 个公开仓库、全部开了 GitHub Pages；因为主站仓库里还装了多个子站，去重后约 15 个实质在线工具/网站（另有 1 个旧版 career、1 个占位页 Bless 不计入实质数），外加 4 个未公开部署的具身智能供应商管理 Demo。她不是工程师，不能写成会独立手写代码或做过真实客户的软件交付；准确说法是：能把业务想法拆成功能规格，用 AI 工具做成可运行、可部署、可迭代的网页应用和数据工具。</p>
+<h2>GitHub 上具体有什么（11 个公开仓库）</h2>
+<ol>
+<li>gloriaetlaus-coder.github.io（2026-01 建，主站）：里面不是一个站，是一组子站——Neverland 个人门户（聚合学习/生活/求职入口）、English 英语自习（never-speaking，每日英语 Tips+一读，持续更新）、News 每日简报、Exam 考试清单、Good Day 今朝抽卡小应用、career 旧版个人简历站（已被 resume 站取代）、Bless 时令小卡（目前只是占位页）。</li>
+<li>resume（2026-12）：简历手册与作品集站。通用版简历、求职作战手册、引众面试复盘、市场部经理 JD 体检，作品集含光刻设备双轨战略市场简报、公众号文章《一台光刻机的价值，不止于制造的那一刻》、2026 抖音餐饮线上化生态洞察报告；每件有封面卡、在线阅读页、预览图、PDF 下载。</li>
+<li>CRM（2026-12）：星衡 CRM 客户成功中心，虚构演示数据。云端 SaaS 原型，接 Supabase 数据库和 DeepSeek API，带业务知识库与 AI 智能检索答疑，仓库里有 docs 和 supabase 建表脚本。</li>
+<li>chip（2026-11）：Chip 芯片入门，30 天半导体/芯片/硬件自习室，每天 3 条因果链讲解，配真实图片、测验、进度保存，已更新到 20 多天。</li>
+<li>code（2026-11）：Code 代码自习，30 天 HTML/CSS/JS 零基础课程，单词配对、填空、测验、进度保存。</li>
+<li>sql（2026-10）：SQL 自习计划，30 天零基础课程，她已学完；配对、测验、进度保存。</li>
+<li>growth（2026-10）：生长轨迹，个人记录站（一棵树+时间线+笔记），接了云端存储。</li>
+<li>calendar（2026-11）：聊天记录月历，把聊天历史做成可视化月历。</li>
+<li>health（2026-11）：Health 健康打卡，药膏/牙贴/面膜按周打卡。</li>
+<li>jobkit（2026-09）：求职看板，岗位跟踪、话术、面试题、强项整理等（10 月后已停更，不要写成在持续运营的求职系统）。</li>
+<li>playground（2026-01）：小工具实验场，里面是 English 和 Good Day 的早期版本，属于迭代前身，不要和正式版重复计数。</li>
+</ol>
+<p>另外，2026 年 2-8 月她还做过多个涉及个人信息、不便公开的网站，只能说「另有多个未公开作品」，不要编造名称和功能。</p>
+<h2>没上 GitHub、但今年做出来的东西</h2>
+<ul>
+<li>具身智能数据供应商管理四件套（2026-12，全部虚构模拟数据，第三、四件按她的意思暂未公开部署）：① Excel 采购成本核算与质量分析工作簿（6 张表、公式自动核算、Dashboard）；② SQLite SQL 分析系统（5 家虚构供应商、120 条订单/交付/质检/成本记录、10 条分析查询、Streamlit 演示界面）；③ 供应商资源地图与准入评估系统（网页，12 家供应商档案、能力矩阵、五维评分权重可调、合规一票否决、采购模拟推荐、最多 3 家对比）；④ Workflow &amp; AI Agent Demo（网页走完匹配→人工审批→验收异常→结算全流程，另有 Python 确定性规则引擎、SQLite 数据库、10 个测试）。</li>
+<li>Neverland 多端同步（2026-12）：新建 Supabase 项目，把 Neverland 门户和 Chip、Code、SQL、Health、Exam 等 6 处站点的学习/打卡进度做成跨设备云端同步（本地先渲染、后写为准）。这是她从单机 localStorage 升级到云端数据的关键一步；但目前是个人使用、匿名读写，Auth 登录加固还没做，不能写成生产级安全架构。</li>
+<li>韩语点读小站（标准韩国语第 13/14 课）、Bless 时令小卡、Likes 点赞合集等 App 内小工具，属于个人学习/生活工具。</li>
+<li>自动化工作流（不是网站，但体现 AI 应用能力）：每日英语 6 点推送并同步公开站、Chip 每天 15 点推 3 条、国外远程岗位每日搜索分级并写入 Google Sheets 跟踪表（含投递话术列）、各类周期提醒。她负责定规则、验收和纠偏，Agent 负责执行。</li>
+</ul>
+<h2>技术栈（只写证据支持的）</h2>
+<p>HTML/CSS/JavaScript 单文件网页应用、GitHub Pages 部署、localStorage 本地进度、Supabase 云端数据库与多端同步、DeepSeek API 接入与知识库问答、SQLite 与 SQL 查询、Excel 公式建模与 Dashboard、Streamlit 演示、Python 脚本做数据生成/构建/部署（AI 辅助）、Google Sheets 在线跟踪表、定时 Agent 工作流。SQL 30 天已学完，HTML/CSS/JS 正在学。不要写 React/Vue/后端开发/独立编程。</p>
+<h2>哪些能放简历，怎么放</h2>
+<p>第一梯队，可单独成条（按岗位挑 2-3 个，不要全塞）：</p>
+<ul>
+<li>星衡 CRM Demo：投 AI 售前/客户成功/运营时放。写「围绕 CRM 客户管理场景设计云端 SaaS 原型，接入 DeepSeek API 与业务知识库，实现 AI 智能检索答疑，GitHub Pages+Supabase 部署」，必须标注虚构演示、不是真实客户项目。</li>
+<li>具身智能供应商四件套：投供应链/采购/运营/售前时放。主线是「最低报价不等于最低成本」，体现成本建模、SQL 分析、供应商评估、流程与审批节点设计；标注虚构模拟数据。</li>
+<li>简历手册与作品集站：投市场/商务时放，它本身就是作品集载体，里面的光刻简报、抖音报告是内容与行业研究能力的证据。</li>
+<li>Neverland 多端同步：体现产品拆解和云端数据意识，一句话带过即可，别展开成架构师叙事。</li>
+<li>Chip/SQL/Code 三个 30 天自习系统：体现快速学习和把知识做成产品的能力，投芯片/半导体销售市场岗时 Chip 可单独提。</li>
+</ul>
+<p>第二梯队，一句话概括：无代码背景下以 Vibe Coding 方式独立完成 10+（实际去重约 15 个）网站的搭建与部署。这句已经在她简历里，不要再堆数字。</p>
+<p>不要放简历、面试聊天可提：Growth、Health、Calendar、Good Day、Bless、News、English 个人版、Exam、韩语点读、JobKit。它们证明持续动手和产品感，但和岗位无关，写进去会稀释方向。playground 早期版、career 旧版、Bless 占位页不要计数、不要展示。</p>
+<h2>准确性红线（另一个 Agent 必须遵守）</h2>
+<ul>
+<li>她以往是广告代理公司媒介+客户对接，没有独立拓客经验，不要写 B2B 销售、服务 B 端客户、主讲提案。</li>
+<li>所有 Demo 都是虚构数据、个人作品，不要写成真实客户交付、真实业务数据或商业化产品。</li>
+<li>她是零代码背景用 AI 工具做出来的，不要写成软件工程师、独立开发（可写独立完成搭建与部署）。</li>
+<li>学历只写华东师范大学法学本科，不解释专转本路径。</li>
+<li>数字没来源就删；岗位方向一次只突出一个，不要一份简历同时投所有方向。</li>
+</ul>
+</div>
+<script>if(window.self!==window.top){var n=document.querySelector('.site-nav');if(n)n.style.display='none';}</script>
+</body></html>
