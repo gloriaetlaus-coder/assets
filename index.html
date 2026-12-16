@@ -60,8 +60,8 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 .viewer-bar{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-bottom:1px solid #e3ded2}
 .viewer-bar-in{padding:0 20px;display:flex;align-items:center;justify-content:center;gap:38px;height:54px}
 .viewer-bar .title{flex:none;min-width:0;max-width:40%;color:#1e2a32;font-weight:700;font-size:16px;padding-bottom:3px;border-bottom:2.5px solid var(--accent,#176b5b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.viewer-bar button,.viewer-bar a{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:700;color:#3f514d;background:none;border:0;cursor:pointer;text-decoration:none;white-space:nowrap}
-.viewer-bar .badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--accent,#176b5b);color:#fff;font-size:11px;line-height:1}
+.viewer-bar button,.viewer-bar a{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:var(--accent,#176b5b);border:0;border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.viewer-bar .badge{display:inline-flex;align-items:center;line-height:0}
 #viewerFrame{flex:1;width:100%;border:0;background:#fff}
 @media(max-width:1100px){.columns{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.shell.viewing{display:block}.shell.viewing .viewer{display:none}.shell.viewing .list{max-height:none}}
@@ -203,11 +203,11 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 <div class="viewer" id="viewer">
 <div class="viewer-bar"><div class="viewer-bar-in">
 <span class="title" id="viewerTitle"></span>
-<button id="viewerHome" type="button"><span class="badge">⌂</span>首页</button>
-<a id="dlPdf" href="#"><span class="badge">⬇</span>下载 PDF</a>
-<a id="dlImg" href="#"><span class="badge">▦</span>下载图片</a>
-<a id="openFull" href="#" target="_blank" rel="noopener"><span class="badge">↗</span>在新页面打开</a>
-<button id="viewerClose" type="button"><span class="badge">✕</span>关闭</button>
+<button id="viewerHome" type="button"><span class="badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></span>首页</button>
+<a id="dlPdf" href="#"><span class="badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg></span>下载 PDF</a>
+<a id="dlImg" href="#"><span class="badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg></span>下载图片</a>
+<a id="openFull" href="#" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6"/><path d="M9 6h9v9"/></svg></span>在新页面打开</a>
+<button id="viewerClose" type="button"><span class="badge"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>关闭</button>
 </div></div>
 <iframe id="viewerFrame" title="文件预览"></iframe>
 </div>
