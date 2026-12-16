@@ -62,7 +62,8 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 .shell.viewing header h1 { font-size: 22px; white-space: normal; }
 .shell.viewing header h1 .en { display: block; margin: 4px 0 0; font-size: 13px; }
 .shell.viewing .columns { grid-template-columns: 1fr; gap: 8px; }
-.shell.viewing .col-head { margin-bottom: 12px; }
+.shell.viewing .col-head { margin-bottom: 12px; flex-wrap: wrap; row-gap: 2px; }
+.shell.viewing .col-head .col-en { flex-basis: 100%; margin-left: 40px; }
 .shell.viewing .thumb, .shell.viewing .desc { display: none; }
 .shell.viewing .item:not(.active) { filter: blur(2px); opacity: .55; cursor: pointer; }
 .shell.viewing .item { margin-bottom: 12px; }
@@ -92,8 +93,9 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
   .item-body { padding: 12px 14px 13px; }
 }
 @media (max-width: 640px) {
+  .col-head { flex-wrap: wrap; row-gap: 2px; }
   .col-head h2 { font-size: 19px; }
-  .col-head .col-en { font-size: 12px; letter-spacing: .5px; }
+  .col-head .col-en { font-size: 12px; letter-spacing: .5px; flex-basis: 100%; margin-left: 40px; }
   .col-no { font-size: 24px; }
   .item-actions { flex-wrap: nowrap; gap: 6px; }
   .item-actions a { flex: 1 1 0; text-align: center; padding: 7px 2px; font-size: 12px; }
@@ -115,7 +117,7 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 
 <div class="columns">
 <section class="col-resume">
-<div class="col-head"><span class="col-no">01</span><span class="col-arrow">▾</span><h2>简历与复盘</h2><span class="col-en">Resume &amp; Reviews</span></div>
+<div class="col-head"><span class="col-no">01</span><span class="col-arrow">▾</span><h2>职业路径规划复盘</h2><span class="col-en">Career Planning &amp; Reviews</span></div>
 
 <div class="item" data-doc="interview-review">
 <img class="thumb thumb-portrait" src="./interview-review/preview.jpg" alt="引众面试复盘预览">
@@ -137,15 +139,6 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </div>
 </div>
 
-<div class="item" data-doc="tech-ops">
-<img class="thumb thumb-portrait" src="./tech-ops/resume-tech-ops-preview.png" alt="中文简历 · 通用版预览">
-<div class="item-body">
-<div class="meta-row"><span class="chip">通用版</span><span class="tags">客户项目管理 · 客户维护 · 项目统筹</span></div>
-<h3>中文简历 · 通用版</h3>
-<p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
-<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
-</div>
-</div>
 
 <div class="item" data-doc="playbook">
 <img class="thumb thumb-portrait" src="./playbook/playbook-preview.jpg" alt="Creator Partnerships 求职作战手册预览">
@@ -159,7 +152,17 @@ header h1 .en { font-size: 17px; font-weight: 400; font-style: italic; letter-sp
 </section>
 
 <section class="col-portfolio">
-<div class="col-head"><span class="col-no">02</span><span class="col-arrow">▾</span><h2>作品集</h2><span class="col-en">Portfolio</span></div>
+<div class="col-head"><span class="col-no">02</span><span class="col-arrow">▾</span><h2>最新简历与作品集</h2><span class="col-en">Latest Resume &amp; Portfolio</span></div>
+
+<div class="item" data-doc="tech-ops">
+<img class="thumb thumb-portrait" src="./tech-ops/resume-tech-ops-preview.png" alt="中文简历 · 通用版预览">
+<div class="item-body">
+<div class="meta-row"><span class="chip">通用版</span><span class="tags">客户项目管理 · 客户维护 · 项目统筹</span></div>
+<h3>中文简历 · 通用版</h3>
+<p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
+<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
+</div>
+</div>
 
 <div class="item" data-doc="litho-brief">
 <img class="thumb thumb-contain" src="./portfolio/litho-brief/cover.jpg" alt="光刻设备双轨战略市场简报封面">
