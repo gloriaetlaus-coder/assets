@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历排版规范</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;background:#f6f4ef;color:#1e2a32;font-size:15.5px;line-height:1.75}
+.site-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;background:#176b5b;color:#fff;padding:10px 16px;font-size:14px}
+.site-nav a{color:#fff;text-decoration:none;font-weight:700}
+.wrap{max-width:880px;margin:0 auto;padding:36px 24px 64px}
+h1{font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif;font-size:30px;line-height:1.35;margin-bottom:18px}
+h2{font-size:21px;margin:34px 0 12px;padding-bottom:8px;border-bottom:2px solid #176b5b;color:#176b5b}
+h3{font-size:17px;margin:24px 0 8px}
+h4{font-size:15.5px;margin:18px 0 6px}
+p{margin:8px 0;text-align:justify}
+ul,ol{margin:8px 0 8px 22px}
+li{margin:5px 0;text-align:justify}
+blockquote{border-left:3px solid #176b5b;background:#fff;padding:10px 16px;margin:12px 0;color:#3f514d}
+hr{border:0;border-top:1px solid #ddd6c4;margin:28px 0}
+code{background:#eee9db;padding:1px 6px;border-radius:4px;font-size:13.5px}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff;font-size:14px}
+th,td{border:1px solid #e3ded2;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#d4e8dc}
+a{color:#176b5b}
+@media print{.site-nav{display:none!important}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head><body>
+<div class="site-nav"><a href="../../">&larr; 简历首页</a><a href="./resume-layout.md">下载 MD</a></div>
+<div class="wrap">
+<h1>简历排版规范（黄文艳版）</h1>
+<blockquote>沉淀日期：2026-12-16。来源：通用版简历多轮修改的全部结论 + 本次 MiniMax 版纠错。</blockquote>
+<blockquote>用途：以后任何工具（Muse / MiniMax / GPT / 其他 Agent）改这份简历时，先读这份规范再动手，逐条对照交付。</blockquote>
+<h2>一、版式骨架（不许自由发挥）</h2>
+<ul>
+<li>A4 两页，页边距：上 11mm、左右 12mm、下 10mm；在线版版心与 PDF 同宽（body 834px、.page 794px）。</li>
+<li>字体：Noto Sans CJK SC（简体字形，渲染脚本必须显式指定简体 index，日文字形会把「门」画错）。</li>
+<li>主色深青 #176b5b（重点字、抬头、能力小标题），标题深青 #124f44，正文 #17211f，次级文字 #3f514d，日期/页脚灰 #667672 / #7d8b88，能力卡小方块标记金 #d39335。</li>
+<li>页脚：左下姓名、右下页码（1 / 2），8pt，顶部一条 #d8e0de 细线。</li>
+<li>通用版不要任何灰色横线装饰（h2 下的 #c9d6d3 分隔线除外）。</li>
+</ul>
+<h2>二、头部</h2>
+<ul>
+<li>姓名 24pt 粗体，字距 1px；下面一行抬头（方向标签，11pt 粗体深青）；再下面一行联系方式（11pt，年限 | 现居城市 | 电话 | 邮箱，竖线用浅灰）。</li>
+<li>证件照在右：30×40mm，边框 #d8e0de，圆角 1mm，与文字左距 6mm，居中裁切。</li>
+<li>抬头只写方向标签，不写求职意向、不写死单个岗位；「客户成功」「商业运营」不进抬头。</li>
+</ul>
+<h2>三、对齐纪律（最容易翻车的地方）</h2>
+<ul>
+<li>所有正文段落两端对齐（text-align: justify）：每行第一个字左边缘齐平、最后一个字右边缘齐平。职业概述、核心能力卡内文、关键业绩行、工作经历每条 bullet，全部如此。</li>
+<li>核心能力是两列网格：两列等宽、列距 7mm，左右两列的文字块左边缘必须在同一条竖线上，不许整块偏左或偏右；卡内小标题和内文左对齐同一基线（标记方块在左 3.8mm 处）。</li>
+<li>同一段落内不许出现字距忽宽忽窄、单词被硬拆、标点悬空；英文词组（ROI、KOL/KOC、SEM / SEO）前后空格统一，数字与中文之间留一个空格，日期区间用「 - 」（两侧空格），普通数字后不留空格。</li>
+<li>日期一律靠右对齐、同一列右边缘齐平；职位行是「职位 · 公司」在左、日期在右，中间留白，不许挤成一串。</li>
+</ul>
+<h2>四、间距与呼吸感</h2>
+<ul>
+<li>板块间距 4.6mm，h2 与内容间距 1.8mm；条目间距 1.7mm，行高正文 1.62、概述 1.7、能力卡内文 1.6。</li>
+<li>字不能挤：行高低于 1.5、条目贴在一起就是不合格；宁可留白，不要塞满。修改阶段超两页就超页，不要强行压缩字号和行距，她自己会调整取舍。</li>
+<li>换行要在语义停顿处：一条 bullet 内部自然折行，续行与首行文字左对齐（悬挂缩进 5.2mm），不许续行顶到最左边跟标记重叠。</li>
+</ul>
+<h2>五、结构顺序（时间倒序是铁律）</h2>
+<ul>
+<li>板块顺序：职业概述 → 核心能力（+关键业绩行）→ 工作经历 → 工具实操 → 教育背景与证书。</li>
+<li>工作经历严格按时间倒序：2026 独立项目/自主提升永远在第一段，其后 2021 恒沐、2020 悦普、2018 阳光恒美。拆分版本调整侧重时也不许把 2026 段挪到任何正式工作下面。</li>
+<li>精选项目板块已删除（2026-12-16 定）：项目细节写进对应工作经历条目里，不再单独成段重复。</li>
+<li>每段工作：职位行（职位 · 公司 + 右侧日期）→ bullet 列表；bullet 小标题加粗深青，后接冒号再写内容。</li>
+</ul>
+<h2>六、措辞与事实边界</h2>
+<ul>
+<li>背景只用「数字营销 / 媒介（乙方广告代理）」，禁用 B端 / B2B / 服务B端客户 / 品牌营销包装；不编拓客经验、不写主讲提案、提案会上是旁观者。</li>
+<li>概述第一句讲年限与经验；2026 阶段写「独立项目与行业研究阶段」，不写「（非在职）」这类括号备注。</li>
+<li>个人项目必须标明个人/原型/作品、虚构演示数据；学习类内容不包装成正式工作经验。</li>
+<li>学历只写学校 + 学位 + 年份，不解释专转本路径；数字没有来源就删。</li>
+<li>中文完整句用逗号连接分句、最后才用句号，不许几个字一个句号。</li>
+<li>改某句啰嗦只改指明的那部分，其余保留，保持条目长度与格式对称；关键词高亮只改点名的片段。</li>
+</ul>
+<h2>七、交付检查清单（逐项打勾再发）</h2>
+<ol>
+<li>两页整，页脚页码正确，照片尺寸位置对。</li>
+<li>从姓名一路往下扫左边缘：所有文字块左对齐同一竖线；扫右边缘：段落两端对齐、日期右齐平。</li>
+<li>核心能力两列等宽、不偏左，关键业绩行两端对齐。</li>
+<li>工作经历时间倒序，2026 段在最上面；职位行左职位右日期不挤。</li>
+<li>没有精选项目板块、没有「（非在职）」、没有禁用词。</li>
+<li>行距呼吸感够，换行不叠字；预览只发 PDF，不发图片、不单独发 HTML。</li>
+<li>上线前在正式链接亲手打开验证，交互走一遍，不说「应该可以」。</li>
+</ol>
+</div>
+<script>if(window.self!==window.top){var n=document.querySelector('.site-nav');if(n)n.style.display='none';}</script>
+</body></html>
