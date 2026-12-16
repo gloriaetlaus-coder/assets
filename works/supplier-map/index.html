@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>具身智能数据供应商资源地图与准入评估系统（虚构演示）</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#16324a;--teal:#0f766e;--teal-l:#e6f4f1;--amber:#b45309;--amber-l:#fef3c7;
+    --red:#b91c1c;--red-l:#fee2e2;--ink:#1f2937;--muted:#6b7280;--line:#e2e8f0;
+    --bg:#f4f6f8;--card:#fff;--blue:#2563eb;--blue-l:#dbeafe;--gold:#a16207;--gold-l:#fef9c3;
+  }
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+  header{background:linear-gradient(120deg,#16324a,#0f766e);color:#fff;padding:26px 20px 20px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header h1{font-size:23px;font-weight:700;letter-spacing:.5px}
+  header p{opacity:.88;margin-top:6px;font-size:13.5px;max-width:860px}
+  .badge{display:inline-block;background:#facc15;color:#713f12;font-weight:700;font-size:12px;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .kpi{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px}
+  .kpi b{font-size:24px;display:block}
+  .kpi span{font-size:12.5px;opacity:.9}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:20}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto}
+  nav button{border:0;background:none;padding:13px 14px;font-size:14.5px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit}
+  nav button.on{color:var(--teal);font-weight:700;border-bottom-color:var(--teal)}
+  main{padding:20px 0 40px}
+  section{display:none}
+  section.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:17px;color:var(--navy);margin-bottom:6px}
+  .card h3{font-size:15px;color:var(--navy);margin:14px 0 8px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow .step{background:var(--teal-l);color:var(--teal);font-weight:600;border-radius:8px;padding:7px 11px;font-size:13px}
+  .flow .step.gate{background:var(--red-l);color:var(--red)}
+  .flow .arr{color:var(--muted)}
+  .bar-row{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+  .bar{height:12px;background:#eef2f5;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+  .filters label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  select,input[type=number],input[type=text]{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+  .tblwrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+  th{background:#f1f5f8;color:var(--navy);text-align:left;padding:10px 9px;border-bottom:2px solid var(--line);white-space:nowrap}
+  td{padding:9px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:hover td{background:#f8fbfb}
+  .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;margin:1px 2px 1px 0;white-space:nowrap}
+  .t-type{background:var(--blue-l);color:var(--blue)}
+  .t-stage{background:var(--teal-l);color:var(--teal)}
+  .g-strategic{background:#fef9c3;color:#854d0e}.g-core{background:var(--teal-l);color:var(--teal)}
+  .g-general{background:var(--blue-l);color:var(--blue)}.g-watch{background:var(--amber-l);color:var(--amber)}
+  .g-out{background:var(--red-l);color:var(--red)}
+  .risk-low{color:var(--teal);font-weight:700}.risk-mid{color:var(--amber);font-weight:700}
+  .risk-high{color:#ea580c;font-weight:700}.risk-severe{color:var(--red);font-weight:700}
+  .btn{border:1px solid var(--teal);color:var(--teal);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;font-family:inherit}
+  .btn:hover{background:var(--teal-l)}
+  .btn.primary{background:var(--teal);color:#fff;font-weight:700;padding:10px 22px;font-size:14.5px}
+  .btn.primary:hover{background:#115e59}
+  .dot{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .dot.no{background:#eef2f5;color:#c3ccd4}
+  td.center,th.center{text-align:center}
+  .scorebar{display:grid;grid-template-columns:64px 1fr 34px;gap:7px;align-items:center;font-size:12px;margin:3px 0;min-width:190px}
+  .scorebar .bar{height:8px}
+  .gate-note{background:var(--red-l);border:1px solid #fecaca;border-radius:10px;padding:12px 14px;color:#7f1d1d;font-size:13.5px;margin-bottom:14px}
+  .weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:8px}
+  .weights label{font-size:13px;color:var(--muted);display:block}
+  .weights input[type=range]{width:100%;accent-color:var(--teal)}
+  .weights b{color:var(--navy)}
+  .sim-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end}
+  .sim-form label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  .checks{display:flex;gap:12px;font-size:14px;color:var(--ink);padding:8px 0}
+  .checks label{flex-direction:row;align-items:center;gap:5px;font-size:14px;color:var(--ink)}
+  .reco{background:linear-gradient(120deg,#ecfdf5,#f0fdfa);border:1.5px solid var(--teal);border-radius:14px;padding:18px;margin:16px 0}
+  .reco h3{margin-top:0;color:var(--teal);font-size:16px}
+  .reco ul{margin:8px 0 0 18px}
+  .excl{font-size:13px;color:var(--muted)}
+  .excl li{margin:5px 0 5px 18px}
+  .warn{color:var(--amber);font-weight:600}
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;overflow-y:auto;padding:24px 12px}
+  .modal-bg.on{display:block}
+  .modal{background:#fff;border-radius:16px;max-width:820px;margin:0 auto;padding:24px}
+  .modal h2{color:var(--navy);font-size:20px}
+  .modal .close{float:right;border:0;background:#eef2f5;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:14px}
+  @media(max-width:640px){.detail-grid{grid-template-columns:1fr}}
+  .detail-grid div{border-bottom:1px dashed var(--line);padding-bottom:7px}
+  .detail-grid dt{font-size:12px;color:var(--muted)}
+  .detail-grid dd{font-size:14px;margin-top:2px}
+  .best{background:#ecfdf5!important;font-weight:700;color:var(--teal)}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:22px 16px 34px}
+  .empty{color:var(--muted);text-align:center;padding:26px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">虚构演示 · 全部供应商与数据均为模拟，不对应任何真实企业</span>
+    <h1>具身智能数据供应商资源地图与准入评估系统</h1>
+    <p>以供应链管理专员视角，模拟一家机器人公司从 0 到 1 建立数据服务供应商体系：寻源建库 → 能力矩阵 → 合规准入（一票否决）→ 综合评分分级 → 按采购需求自动筛候选并给出推荐。数据类型覆盖真机 / Ego 第一视角 / UMI 操作示范，服务环节覆盖采集 / 标注 / 质检。</p>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</header>
+<nav><div class="wrap" id="tabs">
+  <button data-tab="overview" class="on">总览</button>
+  <button data-tab="library">供应商库</button>
+  <button data-tab="matrix">能力矩阵</button>
+  <button data-tab="eval">综合评估</button>
+  <button data-tab="sim">采购模拟</button>
+  <button data-tab="compare">供应商对比</button>
+</div></nav>
+<main class="wrap">
+
+<section id="tab-overview" class="on">
+  <div class="card">
+    <h2>从 0 到 1 的供应商体系怎么建</h2>
+    <p class="sub">先定需求口径，再寻源建库；合规审查放在评分之前，严重合规风险直接拦截，不进入比价；通过准入的才打分分级，小批量试单验证后再签框架协议，之后按季度复评升降级。</p>
+    <div class="flow">
+      <span class="step">1 定义数据需求</span><span class="arr">→</span>
+      <span class="step">2 寻源建库（12 家）</span><span class="arr">→</span>
+      <span class="step">3 能力核验</span><span class="arr">→</span>
+      <span class="step gate">4 合规审查 · 一票否决</span><span class="arr">→</span>
+      <span class="step">5 评分分级</span><span class="arr">→</span>
+      <span class="step">6 小批量试单</span><span class="arr">→</span>
+      <span class="step">7 框架协议</span><span class="arr">→</span>
+      <span class="step">8 季度复评</span>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>供应商分级分布</h2><p class="sub">按当前评分权重实时计算，合规门槛优先于总分。</p><div id="gradeDist"></div></div>
+    <div class="card"><h2>资源覆盖</h2><p class="sub">每类数据、每个环节各有几家能供，避免单点依赖。</p><div id="coverage"></div></div>
+  </div>
+  <div class="card">
+    <h2>三条管理原则</h2>
+    <h3>合规是门槛，不是加分项</h3>
+    <p>合规分低于 60 直接淘汰、不予准入，价格再低、产能再大也不能抵消；60–69 分封顶「待观察」，整改复审通过后才解除。本库里云采智能数据报价全场最低，就是因为数据来源授权不清被拦截——它根本不进比价环节。</p>
+    <h3>采集与质检尽量分离</h3>
+    <p>同一家既采集又质检，等于自己给自己打分。采购模拟默认只买「采集 + 标注」，质检单独交给第三方（如质检先锋科技），验收口径才独立。</p>
+    <h3>最低报价不等于最低成本</h3>
+    <p>返工率、验收合格率、交付周期都会把便宜报价吃回去。评估时成本竞争力只占 20% 权重，数据质量占 30%，就是为了防止只看单价做决定。</p>
+  </div>
+</section>
+
+<section id="tab-library">
+  <div class="card">
+    <h2>供应商数据库（12 家虚构供应商）</h2>
+    <p class="sub">筛选条件与「能力矩阵」共用。点「详情」看全部 16 项档案，勾选「对比」可到对比页并排比较（最多 3 家）。</p>
+    <div class="filters" id="filters"></div>
+    <div class="tblwrap"><table id="libTable"></table></div>
+    <p class="sub" id="libCount" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<section id="tab-matrix">
+  <div class="card">
+    <h2>供应商能力矩阵</h2>
+    <p class="sub">纵轴是供应商，横轴是「数据类型 × 服务环节」共 9 个组合，绿点表示该组合能交付。用上方筛选（在供应商库页调整）或直接改这里的条件，两个页面同步。</p>
+    <div class="filters" id="filters2"></div>
+    <div class="tblwrap"><table id="matrixTable"></table></div>
+  </div>
+</section>
+
+<section id="tab-eval">
+  <div class="card">
+    <h2>综合评估与分级</h2>
+    <div class="gate-note"><b>合规门槛（一票否决）：</b>合规能力分 &lt; 60 → 直接「淘汰供应商 / 不予准入」，其他四项再高也不能抵消；60–69 → 封顶「待观察供应商」，整改复审后才可升级。拖动下方权重可以模拟不同采购策略，但门槛规则不变。</div>
+    <div class="weights" id="weights"></div>
+    <p class="sub" id="weightNote"></p>
+    <div class="tblwrap"><table id="evalTable"></table></div>
+    <h3>分级标准</h3>
+    <p>综合分 ≥ 85 战略合作供应商 · 75–84 核心供应商 · 65–74 一般供应商 · 55–64 待观察供应商 · &lt; 55 或合规不达标 淘汰供应商。战略与核心供应商优先给框架协议和预测订单，一般供应商按项目询价，待观察只给小批量试单，淘汰的移出供应商池。</p>
+  </div>
+</section>
+
+<section id="tab-sim">
+  <div class="card">
+    <h2>采购需求模拟</h2>
+    <p class="sub">默认需求：采购 30 万条 UMI 数据（采集 + 标注，质检独立外包），30 天内交付，综合单价不超过 36 元/条，验收合格率不低于 95%。改任意条件，系统重新筛选。</p>
+    <div class="sim-form">
+      <label>数据类型
+        <select id="simType"><option>UMI</option><option>Ego</option><option>真机</option></select>
+      </label>
+      <label>服务环节
+        <span class="checks">
+          <label><input type="checkbox" id="simStage1" checked> 采集</label>
+          <label><input type="checkbox" id="simStage2" checked> 标注</label>
+          <label><input type="checkbox" id="simStage3"> 质检</label>
+        </span>
+      </label>
+      <label>采购数量（万条）<input type="number" id="simQty" value="30" min="1"></label>
+      <label>交付期限（天）<input type="number" id="simDays" value="30" min="1"></label>
+      <label>综合单价上限（元/条）<input type="number" id="simBudget" value="36" min="1"></label>
+      <label>验收合格率下限（%）<input type="number" id="simAccept" value="95" min="0" max="100" step="0.1"></label>
+      <label><span class="checks"><label><input type="checkbox" id="simCross"> 要求跨境数据处理能力</label></span></label>
+      <button class="btn primary" id="simRun">筛选候选供应商</button>
+    </div>
+    <div id="simResult"></div>
+  </div>
+</section>
+
+<section id="tab-compare">
+  <div class="card">
+    <h2>供应商能力对比</h2>
+    <p class="sub">在供应商库勾选最多 3 家，这里并排对比，绿色底是该项最优。</p>
+    <div id="compareBox"></div>
+  </div>
+</section>
+
+</main>
+<footer>具身智能数据供应商资源地图与准入评估系统 · 求职作品集 Demo<br>全部供应商名称、报价与绩效数据均为虚构模拟，不对应任何真实企业，请勿据此做真实采购决策。</footer>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<script>
+/* ============ 供应商数据库（全部虚构） ============
+   caps: 能交付的「数据类型-服务环节」组合
+   price: 各数据类型采集单价（元/条），anno/qc 为标注、质检单价，null 表示不提供
+   scores: 成本竞争力 / 数据质量 / 交付能力 / 技术能力 / 合规能力（0-100） */
+const SUPPLIERS = [
+ {id:1,name:"云帆数据科技",country:"中国",region:"上海",regionGroup:"中国",
+  types:["真机","Ego","UMI"],stages:["采集","标注","质检"],
+  caps:["真机-采集","真机-标注","真机-质检","Ego-采集","Ego-标注","Ego-质检","UMI-采集","UMI-标注","UMI-质检"],
+  scale:500,monthly:60,price:{"真机":128,"Ego":48,"UMI":28},anno:6.5,qc:3.2,
+  qualityHist:"近12个月交付48批次，一次验收通过率96.8%，无重大质量事故",
+  accept:98.6,rework:2.1,cycle:14,
+  tech:"真机工位120套、UMI夹爪200套、Ego头显150台；标注团队180人，自研质检平台",
+  security:"通过ISO 27001，数据不出境，采集人员签署肖像与场景授权，审计日志完整",
+  cross:"境内处理为主，可承接海外客户数据入境处理，原始数据不出境",
+  crossOk:true,risk:"低",admission:"已准入",
+  scores:{cost:62,quality:96,delivery:94,tech:95,compliance:96}},
+ {id:2,name:"星驰智能采集",country:"中国",region:"北京",regionGroup:"中国",
+  types:["Ego","UMI"],stages:["采集","标注"],
+  caps:["Ego-采集","Ego-标注","UMI-采集","UMI-标注"],
+  scale:300,monthly:45,price:{"Ego":38,"UMI":22},anno:5.0,qc:null,
+  qualityHist:"近12个月交付36批次，Ego数据口碑好，UMI为近一年新扩产线",
+  accept:97.8,rework:3.4,cycle:18,
+  tech:"Ego头显220台、UMI夹爪120套；采集员培训体系完善，标注团队90人",
+  security:"通过ISO 27001，场景授权流程规范，数据本地存储",
+  cross:"可处理入境数据，不提供原始数据出境服务",
+  crossOk:false,risk:"低",admission:"已准入",
+  scores:{cost:70,quality:88,delivery:84,tech:85,compliance:88}},
+ {id:3,name:"优米数联",country:"中国",region:"深圳",regionGroup:"中国",
+  types:["Ego","UMI"],stages:["采集","标注","质检"],
+  caps:["Ego-采集","Ego-标注","Ego-质检","UMI-采集","UMI-标注","UMI-质检"],
+  scale:400,monthly:70,price:{"Ego":34,"UMI":19.5},anno:4.6,qc:2.6,
+  qualityHist:"近12个月交付52批次，UMI产线成熟，扩产后合格率保持稳定",
+  accept:96.9,rework:4.8,cycle:12,
+  tech:"UMI夹爪350套为全库最大产能，自动化预标注管线，标注团队140人",
+  security:"通过ISO 27001与数据安全三级等保，授权链完整",
+  cross:"支持脱敏后数据跨境交付，原始数据境内留存",
+  crossOk:true,risk:"低",admission:"已准入",
+  scores:{cost:80,quality:88,delivery:95,tech:86,compliance:88}},
+ {id:4,name:"精标数据服务",country:"中国",region:"成都",regionGroup:"中国",
+  types:["真机","Ego","UMI"],stages:["标注","质检"],
+  caps:["真机-标注","Ego-标注","UMI-标注","Ego-质检","UMI-质检"],
+  scale:800,monthly:120,price:{},anno:2.8,qc:1.6,
+  qualityHist:"标注量大价低，但近12个月返工批次占比偏高，连续多月一次通过率低于90%",
+  accept:92.3,rework:14.6,cycle:9,
+  tech:"标注团队400人，工具链成熟，但预标注模型版本较旧",
+  security:"基础安全制度齐全，人员流动大，权限回收偶有延迟",
+  cross:"不承接跨境数据",
+  crossOk:false,risk:"中",admission:"观察中",
+  scores:{cost:95,quality:64,delivery:78,tech:62,compliance:72}},
+ {id:5,name:"质检先锋科技",country:"中国",region:"武汉",regionGroup:"中国",
+  types:["真机","Ego","UMI"],stages:["质检"],
+  caps:["真机-质检","Ego-质检","UMI-质检"],
+  scale:600,monthly:100,price:{},anno:null,qc:2.2,
+  qualityHist:"专做第三方质检，近12个月出具质检报告210份，结论被复核推翻率低于1%",
+  accept:98.1,rework:1.8,cycle:7,
+  tech:"自研轨迹有效性检测工具，质检团队110人，抽检比例可定制",
+  security:"通过ISO 27001，只接触脱敏数据，与采集供应商无股权关联",
+  cross:"可质检入境数据，报告可跨境交付",
+  crossOk:true,risk:"低",admission:"已准入",
+  scores:{cost:80,quality:90,delivery:84,tech:70,compliance:88}},
+ {id:6,name:"Mekong Data Labs",country:"越南",region:"胡志明市",regionGroup:"东南亚",
+  types:["Ego","UMI"],stages:["采集","标注"],
+  caps:["Ego-采集","Ego-标注","UMI-采集","UMI-标注"],
+  scale:350,monthly:55,price:{"Ego":26,"UMI":15},anno:3.4,qc:null,
+  qualityHist:"近12个月交付30批次，家庭场景丰富，合格率稳步提升",
+  accept:95.4,rework:6.2,cycle:21,
+  tech:"Ego头显180台、UMI夹爪150套；英语项目经理对接，标注团队120人",
+  security:"符合越南个人数据保护法，授权文件双语留存",
+  cross:"支持跨境传输，数据可回传中国与北美机房",
+  crossOk:true,risk:"中",admission:"已准入",
+  scores:{cost:90,quality:80,delivery:76,tech:74,compliance:78}},
+ {id:7,name:"Luzon Annotate",country:"菲律宾",region:"马尼拉",regionGroup:"东南亚",
+  types:["真机","Ego","UMI"],stages:["标注","质检"],
+  caps:["真机-标注","Ego-标注","UMI-标注","Ego-质检","UMI-质检"],
+  scale:900,monthly:150,price:{},anno:2.4,qc:1.4,
+  qualityHist:"英语标注产能大，近12个月交付64批次，质量波动与人员排班相关",
+  accept:93.8,rework:9.7,cycle:16,
+  tech:"标注团队600人，24小时轮班，支持英文指令标注",
+  security:"通过SOC 2 Type I，数据在云端隔离环境处理",
+  cross:"纯云端跨境协作，支持多国数据回传",
+  crossOk:true,risk:"中",admission:"已准入",
+  scores:{cost:94,quality:68,delivery:72,tech:66,compliance:70}},
+ {id:8,name:"Bharat Robotics Data",country:"印度",region:"班加罗尔",regionGroup:"南亚",
+  types:["真机","UMI"],stages:["采集","标注"],
+  caps:["真机-采集","真机-标注","UMI-采集","UMI-标注"],
+  scale:280,monthly:38,price:{"真机":86,"UMI":17},anno:3.8,qc:null,
+  qualityHist:"近12个月交付24批次，工程能力强，交付节奏受节假日影响明显",
+  accept:94.6,rework:7.9,cycle:24,
+  tech:"真机工位60套、UMI夹爪100套；自研数据管线，工程师占比高",
+  security:"符合印度DPDP法，安全审计进行中",
+  cross:"支持跨境传输，可签数据处理协议",
+  crossOk:true,risk:"中",admission:"已准入",
+  scores:{cost:86,quality:78,delivery:70,tech:82,compliance:74}},
+ {id:9,name:"云采智能数据",country:"中国",region:"杭州",regionGroup:"中国",
+  types:["Ego","UMI"],stages:["采集","标注","质检"],
+  caps:["Ego-采集","Ego-标注","Ego-质检","UMI-采集","UMI-标注","UMI-质检"],
+  scale:450,monthly:80,price:{"Ego":18,"UMI":11},anno:2.6,qc:1.5,
+  qualityHist:"报价全库最低、产能大，但近12个月多次出现场景授权缺失与重复数据",
+  accept:89.4,rework:16.8,cycle:10,
+  tech:"UMI夹爪280套，采集网点多，但设备校准记录不完整",
+  security:"未通过数据安全审计，部分采集场景无授权文件，数据来源链不清",
+  cross:"声称可跨境，但无合规证明文件",
+  crossOk:false,risk:"严重",admission:"不予准入",
+  scores:{cost:98,quality:58,delivery:84,tech:70,compliance:38}},
+ {id:10,name:"Rhein Embodied GmbH",country:"德国",region:"慕尼黑",regionGroup:"欧洲",
+  types:["真机","Ego"],stages:["采集","质检"],
+  caps:["真机-采集","真机-质检","Ego-采集","Ego-质检"],
+  scale:120,monthly:15,price:{"真机":165,"Ego":72},anno:null,qc:5.5,
+  qualityHist:"欧洲家庭与工业场景数据，近12个月交付18批次，零重大缺陷",
+  accept:99.1,rework:1.2,cycle:30,
+  tech:"真机工位40套、动作捕捉实验室，工程师团队30人",
+  security:"GDPR全流程合规，数据保护官专职负责，审计报告可公开查验",
+  cross:"欧盟境内处理，跨境传输走标准合同条款",
+  crossOk:true,risk:"低",admission:"已准入",
+  scores:{cost:45,quality:97,delivery:72,tech:96,compliance:98}},
+ {id:11,name:"Sakura Motion Data",country:"日本",region:"东京",regionGroup:"东亚海外",
+  types:["真机","UMI"],stages:["采集"],
+  caps:["真机-采集","UMI-采集"],
+  scale:150,monthly:20,price:{"真机":142,"UMI":36},anno:null,qc:null,
+  qualityHist:"日式家居场景精细操作数据，近12个月交付20批次，口碑极佳",
+  accept:98.4,rework:2.6,cycle:26,
+  tech:"真机工位35套、UMI夹爪60套，采集员均为长期雇员",
+  security:"符合日本个人信息保护法，授权流程严谨",
+  cross:"支持跨境交付，合同条款成熟",
+  crossOk:true,risk:"低",admission:"已准入",
+  scores:{cost:55,quality:94,delivery:78,tech:92,compliance:94}},
+ {id:12,name:"Nusantara Capture",country:"印度尼西亚",region:"雅加达",regionGroup:"东南亚",
+  types:["Ego"],stages:["采集","标注"],
+  caps:["Ego-采集","Ego-标注"],
+  scale:200,monthly:30,price:{"Ego":16},anno:2.9,qc:null,
+  qualityHist:"新供应商，试单2批次合格率波动大，尚未完成正式准入审核",
+  accept:91.7,rework:11.4,cycle:28,
+  tech:"Ego头显80台，标注团队45人，设备维护记录待补",
+  security:"安全制度已提交，第三方审计未完成，授权文件抽查有缺项",
+  cross:"可跨境回传，但合规文件待补齐",
+  crossOk:true,risk:"高",admission:"待审核",
+  scores:{cost:92,quality:66,delivery:62,tech:58,compliance:62}}
+];
+
+const DIMS=[["cost","成本竞争力"],["quality","数据质量"],["delivery","交付能力"],["tech","技术能力"],["compliance","合规能力"]];
+let weights={cost:20,quality:30,delivery:20,tech:15,compliance:15};
+const compareSet=new Set([3,1]);
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("zh-CN");
+
+function totalScore(s){
+  const sum=DIMS.reduce((a,[k])=>a+weights[k],0)||1;
+  return DIMS.reduce((a,[k])=>a+s.scores[k]*weights[k],0)/sum;
+}
+/* 合规门槛优先：<60 淘汰，60-69 封顶待观察，其余按总分分级 */
+function gradeOf(s){
+  const c=s.scores.compliance,t=totalScore(s);
+  if(c<60) return {label:"淘汰供应商",cls:"g-out",gate:"合规一票否决"};
+  if(c<70) return {label:"待观察供应商",cls:"g-watch",gate:"合规封顶"};
+  if(t>=85) return {label:"战略合作供应商",cls:"g-strategic"};
+  if(t>=75) return {label:"核心供应商",cls:"g-core"};
+  if(t>=65) return {label:"一般供应商",cls:"g-general"};
+  if(t>=55) return {label:"待观察供应商",cls:"g-watch"};
+  return {label:"淘汰供应商",cls:"g-out"};
+}
+function priceRange(s){
+  const ps=[...Object.values(s.price),s.anno,s.qc].filter(v=>v!=null);
+  return Math.min(...ps)+" – "+Math.max(...ps)+" 元/条";
+}
+function unitPrice(s,type,stages){
+  let p=0;
+  if(stages.includes("采集")){ if(s.price[type]==null) return null; p+=s.price[type]; }
+  if(stages.includes("标注")){ if(s.anno==null) return null; p+=s.anno; }
+  if(stages.includes("质检")){ if(s.qc==null) return null; p+=s.qc; }
+  return Math.round(p*100)/100;
+}
+function riskCls(r){return {"低":"risk-low","中":"risk-mid","高":"risk-high","严重":"risk-severe"}[r]}
+
+/* ---------- 筛选 ---------- */
+const FILTER_DEFS=[
+ ["fType","数据类型",["全部","真机","Ego","UMI"]],
+ ["fStage","服务环节",["全部","采集","标注","质检"]],
+ ["fRegion","地域",["全部","中国","东南亚","南亚","东亚海外","欧洲"]],
+ ["fPrice","UMI采集价",["全部","≤15 元","15–25 元",">25 元","不提供UMI采集"]],
+ ["fCap","交付能力（月产能）",["全部","高 ≥50万条","中 25–49万条","低 <25万条"]],
+ ["fComp","合规状态",["全部","通过（≥70）","警告（60–69）","不通过（<60）"]],
+ ["fAdm","准入状态",["全部","已准入","观察中","待审核","不予准入"]]
+];
+function buildFilters(boxId,prefix){
+  $(boxId).innerHTML=FILTER_DEFS.map(([id,label,opts])=>
+    `<label>${label}<select id="${prefix}${id}" onchange="syncFilters('${prefix}')">${opts.map(o=>`<option>${o}</option>`).join("")}</select></label>`
+  ).join("")+`<label>搜索名称<input type="text" id="${prefix}fSearch" placeholder="输入供应商名" oninput="syncFilters('${prefix}')"></label>`;
+}
+function syncFilters(from){
+  const to=from==="a"?"b":"a";
+  [...FILTER_DEFS.map(d=>d[0]),"fSearch"].forEach(id=>{$(to+id).value=$(from+id).value});
+  renderLibrary();renderMatrix();
+}
+function filtered(){
+  const v=id=>$("a"+id).value;
+  return SUPPLIERS.filter(s=>{
+    if(v("fType")!=="全部"&&!s.types.includes(v("fType")))return false;
+    if(v("fStage")!=="全部"&&!s.stages.includes(v("fStage")))return false;
+    if(v("fRegion")!=="全部"&&s.regionGroup!==v("fRegion"))return false;
+    const up=s.price["UMI"];
+    if(v("fPrice")==="≤15 元"&&!(up!=null&&up<=15))return false;
+    if(v("fPrice")==="15–25 元"&&!(up!=null&&up>15&&up<=25))return false;
+    if(v("fPrice")===">25 元"&&!(up!=null&&up>25))return false;
+    if(v("fPrice")==="不提供UMI采集"&&up!=null)return false;
+    if(v("fCap").startsWith("高")&&s.monthly<50)return false;
+    if(v("fCap").startsWith("中")&&(s.monthly<25||s.monthly>=50))return false;
+    if(v("fCap").startsWith("低")&&s.monthly>=25)return false;
+    const c=s.scores.compliance;
+    if(v("fComp").startsWith("通过")&&c<70)return false;
+    if(v("fComp").startsWith("警告")&&(c<60||c>=70))return false;
+    if(v("fComp").startsWith("不通过")&&c>=60)return false;
+    if(v("fAdm")!=="全部"&&s.admission!==v("fAdm"))return false;
+    if(v("fSearch")&&!s.name.includes(v("fSearch")))return false;
+    return true;
+  });
+}
+
+/* ---------- 总览 ---------- */
+function renderOverview(){
+  const admitted=SUPPLIERS.filter(s=>s.admission==="已准入").length;
+  const key=SUPPLIERS.filter(s=>["战略合作供应商","核心供应商"].includes(gradeOf(s).label)).length;
+  const blocked=SUPPLIERS.filter(s=>s.scores.compliance<60).length;
+  const cap=SUPPLIERS.filter(s=>s.admission==="已准入").reduce((a,s)=>a+s.monthly,0);
+  $("kpis").innerHTML=[
+    [SUPPLIERS.length+" 家","库内虚构供应商"],[admitted+" 家","已准入"],
+    [key+" 家","战略 + 核心供应商"],[blocked+" 家","合规拦截（一票否决）"],
+    [cap+" 万条/月","已准入供应商月产能合计"]
+  ].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+
+  const grades=["战略合作供应商","核心供应商","一般供应商","待观察供应商","淘汰供应商"];
+  const colors=["#ca8a04","#0f766e","#2563eb","#d97706","#dc2626"];
+  $("gradeDist").innerHTML=grades.map((g,i)=>{
+    const n=SUPPLIERS.filter(s=>gradeOf(s).label===g).length;
+    return `<div class="bar-row"><span>${g}</span><div class="bar"><i style="width:${n/SUPPLIERS.length*100}%;background:${colors[i]}"></i></div><b>${n} 家</b></div>`;
+  }).join("");
+
+  const cov=[...["真机","Ego","UMI"].map(t=>[t+"数据",SUPPLIERS.filter(s=>s.types.includes(t)).length]),
+             ...["采集","标注","质检"].map(t=>[t+"环节",SUPPLIERS.filter(s=>s.stages.includes(t)).length])];
+  $("coverage").innerHTML=cov.map(([label,n])=>
+    `<div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${n/SUPPLIERS.length*100}%;background:#16324a"></i></div><b>${n} 家</b></div>`).join("");
+}
+
+/* ---------- 供应商库 ---------- */
+function renderLibrary(){
+  const rows=filtered();
+  $("libTable").innerHTML=`<tr><th>供应商</th><th>数据类型</th><th>服务环节</th><th>月产能</th><th>UMI采集价</th><th>验收合格率</th><th>返工率</th><th>风险</th><th>准入状态</th><th>分级</th><th>操作</th></tr>`+
+   (rows.length?rows.map(s=>{const g=gradeOf(s);return `<tr>
+    <td><b>${s.name}</b><br><span style="color:var(--muted)">${s.country} · ${s.region}</span></td>
+    <td>${s.types.map(t=>`<span class="tag t-type">${t}</span>`).join("")}</td>
+    <td>${s.stages.map(t=>`<span class="tag t-stage">${t}</span>`).join("")}</td>
+    <td>${s.monthly} 万条</td>
+    <td>${s.price["UMI"]!=null?s.price["UMI"]+" 元/条":"—"}</td>
+    <td>${s.accept}%</td><td>${s.rework}%</td>
+    <td class="${riskCls(s.risk)}">${s.risk}</td>
+    <td>${s.admission}</td>
+    <td><span class="tag ${g.cls}">${g.label}</span></td>
+    <td style="white-space:nowrap"><button class="btn" onclick="showDetail(${s.id})">详情</button>
+      <label style="font-size:13px;margin-left:6px"><input type="checkbox" ${compareSet.has(s.id)?"checked":""} onchange="toggleCompare(${s.id},this)"> 对比</label></td>
+   </tr>`}).join(""):`<tr><td colspan="11" class="empty">没有符合筛选条件的供应商，换个条件试试。</td></tr>`);
+  $("libCount").textContent=`共 ${rows.length} / ${SUPPLIERS.length} 家`;
+}
+
+/* ---------- 能力矩阵 ---------- */
+function renderMatrix(){
+  const combos=[];["真机","Ego","UMI"].forEach(t=>["采集","标注","质检"].forEach(st=>combos.push(t+"-"+st)));
+  const rows=filtered();
+  $("matrixTable").innerHTML=`<tr><th>供应商</th>${combos.map(c=>`<th class="center">${c.replace("-","<br>")}</th>`).join("")}<th class="center">覆盖组合</th></tr>`+
+   (rows.length?rows.map(s=>`<tr><td><b>${s.name}</b><br><span style="color:var(--muted)">${s.country} · ${s.region}</span></td>
+     ${combos.map(c=>`<td class="center"><span class="dot ${s.caps.includes(c)?"":"no"}">${s.caps.includes(c)?"✓":"·"}</span></td>`).join("")}
+     <td class="center"><b>${s.caps.length} / 9</b></td></tr>`).join("")
+    :`<tr><td colspan="11" class="empty">没有符合筛选条件的供应商。</td></tr>`);
+}
+
+/* ---------- 综合评估 ---------- */
+function renderWeights(){
+  $("weights").innerHTML=DIMS.map(([k,label])=>
+    `<label>${label}权重 <b id="wv-${k}"></b><input type="range" min="0" max="50" step="5" value="${weights[k]}" oninput="setWeight('${k}',this.value)"></label>`).join("");
+  updateWeightNote();
+}
+function setWeight(k,v){weights[k]=+v;updateWeightNote();renderEval();renderOverview();renderLibrary();runSim(false)}
+function updateWeightNote(){
+  const sum=DIMS.reduce((a,[k])=>a+weights[k],0)||1;
+  DIMS.forEach(([k])=>$("wv-"+k).textContent=Math.round(weights[k]/sum*100)+"%");
+  $("weightNote").textContent="权重自动归一化。默认口径：成本20% / 质量30% / 交付20% / 技术15% / 合规15%，合规门槛规则不随权重变化。";
+}
+function renderEval(){
+  const rows=[...SUPPLIERS].sort((a,b)=>totalScore(b)-totalScore(a));
+  $("evalTable").innerHTML=`<tr><th>排名</th><th>供应商</th><th>五维评分</th><th>综合分</th><th>分级</th><th>说明</th></tr>`+
+   rows.map((s,i)=>{const g=gradeOf(s);return `<tr>
+    <td><b>${i+1}</b></td>
+    <td><b>${s.name}</b><br><span style="color:var(--muted)">${s.country} · ${s.region} · ${s.admission}</span></td>
+    <td>${DIMS.map(([k,label])=>`<div class="scorebar"><span>${label}</span><div class="bar"><i style="width:${s.scores[k]}%;background:${k==="compliance"&&s.scores[k]<60?"#dc2626":k==="compliance"&&s.scores[k]<70?"#d97706":"#0f766e"}"></i></div><b>${s.scores[k]}</b></div>`).join("")}</td>
+    <td style="font-size:17px"><b>${totalScore(s).toFixed(1)}</b></td>
+    <td><span class="tag ${g.cls}">${g.label}</span></td>
+    <td>${g.gate?`<span class="warn">${g.gate}：合规分 ${s.scores.compliance}，总分再高也不升级</span>`:"按综合分分级"}</td>
+   </tr>`}).join("");
+}
+
+/* ---------- 采购模拟 ---------- */
+function runSim(scroll=true){
+  const type=$("simType").value;
+  const stages=[["simStage1","采集"],["simStage2","标注"],["simStage3","质检"]].filter(([id])=>$(id).checked).map(([,s])=>s);
+  const qty=+$("simQty").value,days=+$("simDays").value,budget=+$("simBudget").value,
+        minAccept=+$("simAccept").value,needCross=$("simCross").checked;
+  if(!stages.length){$("simResult").innerHTML=`<p class="empty">至少勾选一个服务环节。</p>`;return}
+  const cands=[],excluded=[];
+  SUPPLIERS.forEach(s=>{
+    const reasons=[];
+    const missing=stages.filter(st=>!s.caps.includes(type+"-"+st));
+    if(missing.length)reasons.push(`不能交付 ${type} 的${missing.join("、")}`);
+    if(s.scores.compliance<60)reasons.push(`合规一票否决（合规分 ${s.scores.compliance}，${s.security.split("，")[0]}）`);
+    else if(s.scores.compliance<70)reasons.push(`合规封顶待观察（合规分 ${s.scores.compliance}），未完成整改复审`);
+    if(s.admission==="不予准入"||s.admission==="待审核")reasons.push(`准入状态为「${s.admission}」`);
+    const unit=unitPrice(s,type,stages);
+    if(unit!=null&&unit>budget)reasons.push(`综合单价 ${unit} 元/条 超出上限 ${budget} 元`);
+    const capInDays=s.monthly*days/30;
+    if(capInDays<qty)reasons.push(`产能不足：${days} 天最多交付 ${capInDays.toFixed(0)} 万条 < 需求 ${qty} 万条`);
+    if(s.accept<minAccept)reasons.push(`验收合格率 ${s.accept}% 低于下限 ${minAccept}%`);
+    if(needCross&&!s.crossOk)reasons.push("不具备跨境数据处理能力");
+    if(reasons.length)excluded.push({s,reasons});
+    else cands.push({s,unit,total:qty*10000*unit,util:qty/capInDays*100,
+      estDays:Math.ceil(qty/s.monthly*30)+5,score:totalScore(s)});
+  });
+  cands.sort((a,b)=>b.score-a.score);
+  const risks=c=>{
+    const r=[];
+    if(c.util>85)r.push("产能利用率超85%，排产吃紧，建议预留缓冲或分单");
+    if(c.s.rework>6)r.push(`返工率 ${c.s.rework}% 偏高，验收与返工周期要写进合同`);
+    if(c.s.risk!=="低")r.push(`供应商风险等级「${c.s.risk}」，建议小批量试单先行`);
+    if(c.s.country!=="中国")r.push("海外供应商，注意跨境传输合规与时区沟通成本");
+    if(c.s.admission==="观察中")r.push("处于观察期，只建议小批量试单");
+    return r.length?r.join("；"):"无明显风险";
+  };
+  let html="";
+  if(cands.length){
+    const best=cands[0],cheapest=[...cands].sort((a,b)=>a.unit-b.unit)[0];
+    html+=`<div class="reco"><h3>推荐供应商：${best.s.name}（${best.s.country} · ${best.s.region}）</h3>
+      <ul>
+        <li>候选里综合分最高（${best.score.toFixed(1)} 分，${gradeOf(best.s).label}），合规分 ${best.s.scores.compliance} 通过门槛审查。</li>
+        <li>综合单价 ${best.unit} 元/条，总价约 ${(best.total/10000).toFixed(0)} 万元${best!==cheapest?`，比最低价候选 ${cheapest.s.name}（${cheapest.unit} 元/条）贵 ${((best.unit/cheapest.unit-1)*100).toFixed(0)}%，但验收合格率 ${best.s.accept}%、返工率 ${best.s.rework}%，综合成本更稳`:"，同时也是候选里报价最低的"}。</li>
+        <li>月产能 ${best.s.monthly} 万条，本单产能利用率 ${best.util.toFixed(0)}%，预计 ${best.estDays} 天交付（含5天验收缓冲），在 ${days} 天期限内有余量。</li>
+        <li>建议动作：先下 ${Math.max(1,Math.round(qty*0.1))} 万条试单验证合格率，达标后转框架协议；质检单独委托第三方，保持验收独立。</li>
+      </ul></div>`;
+    html+=`<h3>候选供应商名单（${cands.length} 家，按综合分排序）</h3>
+      <div class="tblwrap"><table><tr><th>供应商</th><th>能力差异</th><th>综合单价</th><th>总价</th><th>交付能力</th><th>质量</th><th>风险提示</th></tr>
+      ${cands.map(c=>`<tr>
+        <td><b>${c.s.name}</b><br><span class="tag ${gradeOf(c.s).cls}">${gradeOf(c.s).label}</span><br><span style="color:var(--muted)">${c.s.country} · ${c.s.region}</span></td>
+        <td>${c.s.types.map(t=>`<span class="tag t-type">${t}</span>`).join("")}${c.s.stages.map(t=>`<span class="tag t-stage">${t}</span>`).join("")}<br><span style="color:var(--muted)">覆盖 ${c.s.caps.length}/9 组合</span></td>
+        <td><b>${c.unit} 元/条</b></td><td>${(c.total/10000).toFixed(0)} 万元</td>
+        <td>月产能 ${c.s.monthly} 万条<br>利用率 ${c.util.toFixed(0)}% · 约 ${c.estDays} 天</td>
+        <td>合格率 ${c.s.accept}%<br>返工率 ${c.s.rework}%</td>
+        <td>${risks(c)}</td></tr>`).join("")}</table></div>`;
+  }else{
+    html+=`<p class="empty">没有供应商同时满足全部条件。可以放宽单价上限、合格率下限或交付期限，或把需求拆给两家供应商分单。</p>`;
+  }
+  html+=`<h3>被排除的供应商及原因（${excluded.length} 家）</h3><ul class="excl">`+
+    excluded.map(({s,reasons})=>`<li><b>${s.name}</b>：${reasons.join("；")}</li>`).join("")+"</ul>";
+  $("simResult").innerHTML=html;
+}
+
+/* ---------- 对比 ---------- */
+function toggleCompare(id,box){
+  if(box.checked){
+    if(compareSet.size>=3){box.checked=false;alert("最多同时对比 3 家，先取消一家再选。");return}
+    compareSet.add(id);
+  }else compareSet.delete(id);
+  renderCompare();
+}
+function renderCompare(){
+  const list=[...compareSet].map(id=>SUPPLIERS.find(s=>s.id===id));
+  if(list.length<2){$("compareBox").innerHTML=`<p class="empty">已选 ${list.length} 家，再到供应商库勾选至少 1 家就能对比。</p>`;return}
+  const rows=[
+    ["所在国家及地区",s=>s.country+" · "+s.region],
+    ["数据类型覆盖",s=>s.types.join(" / ")],
+    ["服务环节覆盖",s=>s.stages.join(" / ")],
+    ["可提供数据规模",s=>s.scale+" 万条",s=>s.scale,1],
+    ["月度交付产能",s=>s.monthly+" 万条/月",s=>s.monthly,1],
+    ["参考报价区间",s=>priceRange(s)],
+    ["UMI采集单价",s=>s.price["UMI"]!=null?s.price["UMI"]+" 元/条":"不提供",s=>s.price["UMI"]??1e9,-1],
+    ["验收合格率",s=>s.accept+"%",s=>s.accept,1],
+    ["返工率",s=>s.rework+"%",s=>s.rework,-1],
+    ["标准交付周期",s=>s.cycle+" 天",s=>s.cycle,-1],
+    ["综合分",s=>totalScore(s).toFixed(1),s=>totalScore(s),1],
+    ["合规分",s=>s.scores.compliance,s=>s.scores.compliance,1],
+    ["风险等级",s=>s.risk],
+    ["准入状态",s=>s.admission],
+    ["分级",s=>gradeOf(s).label]
+  ];
+  $("compareBox").innerHTML=`<div class="tblwrap"><table style="min-width:560px">
+    <tr><th>对比项</th>${list.map(s=>`<th>${s.name}</th>`).join("")}</tr>
+    ${rows.map(([label,show,val,dir])=>{
+      let bestIdx=-1;
+      if(val){const vs=list.map(val);const best=dir>0?Math.max(...vs):Math.min(...vs);
+        if(vs.filter(v=>v===best).length===1)bestIdx=vs.indexOf(best);}
+      return `<tr><td><b>${label}</b></td>${list.map((s,i)=>`<td class="${i===bestIdx?"best":""}">${show(s)}</td>`).join("")}</tr>`;
+    }).join("")}</table></div>`;
+}
+
+/* ---------- 详情 ---------- */
+function showDetail(id){
+  const s=SUPPLIERS.find(x=>x.id===id),g=gradeOf(s);
+  const fields=[
+    ["1. 供应商名称",s.name+"（虚构）"],
+    ["2. 所在国家及地区",s.country+" · "+s.region],
+    ["3. 数据类型覆盖",s.types.join(" / ")],
+    ["4. 服务环节覆盖",s.stages.join(" / ")],
+    ["5. 可提供的数据规模",s.scale+" 万条（累计可交付）"],
+    ["6. 月度交付产能",s.monthly+" 万条/月"],
+    ["7. 参考报价区间",priceRange(s)+"；"+Object.entries(s.price).map(([k,v])=>k+"采集 "+v+" 元/条").join("，")+(s.anno!=null?"，标注 "+s.anno+" 元/条":"")+(s.qc!=null?"，质检 "+s.qc+" 元/条":"")],
+    ["8. 过往交付质量",s.qualityHist],
+    ["9. 验收合格率",s.accept+"%"],
+    ["10. 返工率",s.rework+"%"],
+    ["11. 交付周期","标准订单约 "+s.cycle+" 天"],
+    ["12. 技术设备及人员能力",s.tech],
+    ["13. 数据安全与合规能力",s.security+"（合规分 "+s.scores.compliance+"）"],
+    ["14. 跨境数据处理能力",s.cross],
+    ["15. 供应商风险等级",s.risk],
+    ["16. 准入状态",s.admission+" · "+g.label+(g.gate?"（"+g.gate+"）":"")+" · 综合分 "+totalScore(s).toFixed(1)]
+  ];
+  $("modalBox").innerHTML=`<button class="close" onclick="closeDetail()">✕</button>
+    <h2>${s.name}</h2><p class="sub">${s.country} · ${s.region} · <span class="tag ${g.cls}">${g.label}</span> 虚构供应商档案</p>
+    <dl class="detail-grid">${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  $("modalBg").classList.add("on");
+}
+function closeDetail(){$("modalBg").classList.remove("on")}
+$("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeDetail()});
+
+/* ---------- 页签与初始化 ---------- */
+$("tabs").addEventListener("click",e=>{
+  const btn=e.target.closest("button");if(!btn)return;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===btn));
+  document.querySelectorAll("main section").forEach(sec=>sec.classList.toggle("on",sec.id==="tab-"+btn.dataset.tab));
+});
+$("simRun").addEventListener("click",()=>runSim());
+buildFilters("filters","a");buildFilters("filters2","b");
+renderOverview();renderLibrary();renderMatrix();renderWeights();renderEval();runSim(false);renderCompare();
+</script>
+</body>
+</html>
