@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>待试清单 · Todo List</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#1e2a32;font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 52px}
+h1{text-align:center;font-size:28px;font-style:italic;margin:0 0 8px;letter-spacing:3px}
+.sub{text-align:center;color:#8a927f;font-style:italic;margin:0 0 28px}
+.card{background:rgba(255,255,255,.92);border:1px solid #e7dfd2;border-radius:18px;padding:24px 28px;box-shadow:0 10px 24px rgba(60,70,66,.08);margin-bottom:16px}
+.card h2{text-align:center;font-size:17px;font-style:italic;margin:0 0 14px;color:#c2544a;letter-spacing:2px}
+p,li{line-height:1.9;font-size:15px}
+.todo{display:flex;gap:14px;align-items:flex-start}
+.todo input{width:20px;height:20px;margin-top:5px;flex:none;accent-color:#c2544a;cursor:pointer}
+.todo .body{flex:1}
+.todo .name{font-size:16px;font-weight:700}
+.todo.done .name{text-decoration:line-through;color:#9aa39d}
+.todo p{margin:4px 0}
+.todo a{color:#c2544a;font-weight:700}
+.note{color:#8a927f;font-size:13px;text-align:center}
+</style></head><body><main>
+<h1>待试清单</h1>
+<p class="sub">Todo List · 以后想试的东西先记在这里，试完打勾</p>
+<section class="card">
+<div class="todo" data-todo="proofsheet">
+<input type="checkbox" id="todo-proofsheet">
+<div class="body">
+<div class="name"><label for="todo-proofsheet">试试 Proofsheet：免费做作品集站，还能绑自己域名</label></div>
+<p>在浏览器里点着文字就能改页面，改完发布到自己的 GitHub 账号托管，不用写代码维护。以后想调整个人站、或者给公司官网找个轻量改法时，可以拿它先试一版。</p>
+<p>提醒一句：GitHub Pages 版的仓库是公开的，站里的文件别人都能看到，私人材料别往里放。</p>
+<p><a href="https://github.com/ethanrsklar/proofsheet" target="_blank" rel="noopener">Proofsheet · GitHub</a></p>
+</div>
+</div>
+</section>
+<p class="note">勾选状态保存在这个浏览器里</p>
+</main>
+<script>
+(function(){
+  var KEY='assets-todo-list';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  document.querySelectorAll('.todo').forEach(function(el){
+    var id=el.getAttribute('data-todo');
+    var box=el.querySelector('input[type=checkbox]');
+    box.checked=!!state[id];
+    el.classList.toggle('done',box.checked);
+    box.addEventListener('change',function(){
+      state[id]=box.checked;
+      el.classList.toggle('done',box.checked);
+      try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+    });
+  });
+})();
+</script>
+</body></html>
