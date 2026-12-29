@@ -5,6 +5,8 @@
 main{max-width:760px;margin:0 auto;padding:44px 22px 52px}
 h1{text-align:center;font-size:28px;font-style:italic;margin:0 0 8px;letter-spacing:3px}
 .sub{text-align:center;color:#8a927f;font-style:italic;margin:0 0 28px}
+.group{text-align:center;font-size:15px;font-style:italic;font-weight:700;color:#c2544a;letter-spacing:4px;margin:26px 0 12px}
+.group:first-of-type{margin-top:0}
 .card{background:rgba(255,255,255,.92);border:1px solid #e7dfd2;border-radius:18px;padding:24px 28px;box-shadow:0 10px 24px rgba(60,70,66,.08);margin-bottom:16px}
 .card h2{text-align:center;font-size:17px;font-style:italic;margin:0 0 14px;color:#c2544a;letter-spacing:2px}
 p,li{line-height:1.9;font-size:15px}
@@ -19,6 +21,19 @@ p,li{line-height:1.9;font-size:15px}
 </style></head><body><main>
 <h1>待试清单</h1>
 <p class="sub">Todo List · 以后想试的东西先记在这里，试完打勾</p>
+<h2 class="group">近期</h2>
+<section class="card">
+<div class="todo" data-todo="linkedin-check">
+<input type="checkbox" id="todo-linkedin-check">
+<div class="body">
+<div class="name"><label for="todo-linkedin-check">入职一周后对照 LinkedIn 资料</label></div>
+<p>时间点：2027-01-11，入职满一周后。LinkedIn 也打算工作一周后再更新，正好一起做。</p>
+<p>做法：先攒同一岗位的 10 条招聘信息，再拿反复出现的技能对照自己的 LinkedIn 资料，只补做过却没写出来的本事，没做过的绝不硬凑。</p>
+<p><a href="https://www.youtube.com/watch?v=qCsn3jVPtU0" target="_blank" rel="noopener">视频：岗位都在要，资料没写</a></p>
+</div>
+</div>
+</section>
+<h2 class="group">有空试试</h2>
 <section class="card">
 <div class="todo" data-todo="proofsheet">
 <input type="checkbox" id="todo-proofsheet">
@@ -30,14 +45,15 @@ p,li{line-height:1.9;font-size:15px}
 </div>
 </div>
 </section>
+<h2 class="group">以后再说</h2>
 <section class="card">
-<div class="todo" data-todo="linkedin-check">
-<input type="checkbox" id="todo-linkedin-check">
+<div class="todo" data-todo="linkedin-sell">
+<input type="checkbox" id="todo-linkedin-sell">
 <div class="body">
-<div class="name"><label for="todo-linkedin-check">入职一周后对照 LinkedIn 资料</label></div>
-<p>时间点：2027-01-11，入职满一周后。LinkedIn 也打算工作一周后再更新，正好一起做。</p>
-<p>做法：先攒同一岗位的 10 条招聘信息，再拿反复出现的技能对照自己的 LinkedIn 资料，只补做过却没写出来的本事，没做过的绝不硬凑。</p>
-<p><a href="https://www.youtube.com/watch?v=qCsn3jVPtU0" target="_blank" rel="noopener">视频：岗位都在要，资料没写</a></p>
+<div class="name"><label for="todo-linkedin-sell">以后在领英上卖服务</label></div>
+<p>能卖的三类：服务（帮小公司做市场诊断、搭官网、做 GEO）、咨询（按小时收费，聊传统行业市场怎么从零做）、数字产品（攒下的模板、清单、框架图打包）。靠发帖让人先认识、先信任，再私信成交。</p>
+<p>前提：先在化工公司做出真实案例，卖起来才有底气；领英账号先攒人看，2027-01-11 之后开始更新就是在攒这个。</p>
+<p>边界：不接跟公司业务冲突的活，不用公司资源，不跟公司抢客户。</p>
 </div>
 </div>
 </section>
