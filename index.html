@@ -7,12 +7,19 @@
 body{font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif;color:#1e2a32;
 background:radial-gradient(900px 500px at 15% -10%,#f3ecdd 0%,transparent 60%),radial-gradient(900px 520px at 88% -8%,#e9efe9 0%,transparent 60%),#faf7f1;min-height:100vh}
 .shell{min-height:100vh}
-.list{max-width:1500px;margin:0 auto;padding:26px 26px 22px;height:100dvh;display:flex;flex-direction:column}
-header{text-align:center;padding-bottom:16px;border-bottom:1px solid #d5cfbe;margin-bottom:20px;cursor:pointer}
+.list{max-width:1500px;margin:0 auto;padding:20px 26px 16px;height:100dvh;display:flex;flex-direction:column}
+header{text-align:center;padding-bottom:12px;border-bottom:1px solid #d5cfbe;margin-bottom:12px;cursor:pointer}
 header h1{font-size:30px;font-weight:700;letter-spacing:6px;line-height:1.25;white-space:nowrap}
 header h1 .en{font-size:15px;font-weight:400;font-style:italic;letter-spacing:2px;color:#8a927f;margin-left:14px}
-.columns{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr));gap:14px}
+.columns{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr));gap:11px}
 .col{display:contents}
+.top{display:block;margin-bottom:12px}
+.col-head.top-head{flex-direction:row;align-items:baseline;justify-content:center;gap:12px;margin-bottom:9px}
+.col-head.top-head .no{font-size:23px}
+.col-head.top-head .nm{font-size:17px}
+.top-cards{display:flex;justify-content:center;gap:14px}
+.top-cards .flip{flex:1 1 0;height:88px}
+.top-cards .front .short{font-size:19px}
 .col-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;margin-bottom:0;min-height:0;padding-bottom:2px;cursor:pointer}
 .col-head .no{font-style:italic;font-size:23px;color:var(--c);line-height:1}
 .col-head .nm{font-style:italic;font-weight:700;font-size:16px;letter-spacing:2px;line-height:1.35}
@@ -42,6 +49,11 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 .shell.viewing header h1{font-size:20px;white-space:normal}
 .shell.viewing header h1 .en{display:block;margin:2px 0 0;font-size:12.5px}
 .shell.viewing .columns{display:block}
+.shell.viewing .top{margin-bottom:0}
+.shell.viewing .top-cards{display:block}
+.shell.viewing .top-cards .flip{height:46px}
+.shell.viewing .col-head.top-head .en{display:none}
+.shell.viewing .col-head.top-head .nm{white-space:nowrap}
 .shell.viewing .col{display:block}
 .shell.viewing .col-head{flex-direction:row;align-items:baseline;justify-content:flex-start;text-align:left;gap:8px;min-height:0;margin:12px 0 6px}
 .shell.viewing .col-head::after{content:"▾";font-size:13px;color:var(--c);transition:transform .3s ease}
@@ -71,7 +83,7 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 #viewerFrame{flex:1;width:100%;border:0;background:#fff}
 @media(max-width:1100px){.list{height:auto}.columns{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.col-head,.flip{grid-column:auto!important;grid-row:auto!important}.flip{height:140px}}
 @media(max-width:899px){.shell.viewing{display:block}.shell.viewing .viewer{display:none}.shell.viewing .list{max-height:none}}
-@media(max-width:640px){.columns{grid-template-columns:repeat(2,minmax(0,1fr))}header h1{font-size:22px;white-space:normal}header h1 .en{display:block;margin:2px 0 0;font-size:13px}.flip{height:140px}}
+@media(max-width:640px){.top-cards{flex-direction:column;align-items:center}.top-cards .flip{flex:none;width:100%;height:110px}.col-head.top-head{flex-wrap:wrap}.columns{grid-template-columns:repeat(2,minmax(0,1fr))}header h1{font-size:22px;white-space:normal}header h1 .en{display:block;margin:2px 0 0;font-size:13px}.flip{height:140px}}
 </style>
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -79,6 +91,30 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
 <div class="shell" id="shell">
 <div class="list">
 <header><h1>个人数字资产<span class="en">Personal Assets</span></h1></header>
+<section class="col top" style="--c:#c2544a">
+<div class="col-head top-head"><span class="no">00</span><span class="nm">0-1 市场工作开展方法</span><span class="en">From Zero to One</span></div>
+<div class="top-cards"><div class="flip" data-doc="first-steps" style="--accent:#c2544a;--c1:rgba(251,243,243,0.72);--c2:rgba(246,230,229,0.72)">
+<div class="flip-inner">
+<div class="face front"><div class="short">新工作第一步</div></div>
+<div class="face back"><div class="tags">SEO + GEO · 官网 · Agent</div><h3>新工作第一步 · 一页纸</h3><p>入职前先放着：打法、顺序和头三个月排期。</p>
+</div>
+</div></div><div class="flip" data-doc="wemd" style="--accent:#c2544a;--c1:rgba(249,238,237,0.72);--c2:rgba(244,223,221,0.72)">
+<div class="flip-inner">
+<div class="face front"><div class="short">公众号排版</div></div>
+<div class="face back"><div class="tags">WeMD · Markdown</div><h3>公众号排版 · WeMD</h3><p>Markdown 写公众号，复制过去版式还在，本地保存不用注册。</p>
+</div>
+</div></div><div class="flip" data-doc="one-page-report" style="--accent:#c2544a;--c1:rgba(247,233,232,0.72);--c2:rgba(241,216,214,0.72)">
+<div class="flip-inner">
+<div class="face front"><div class="short">一页纸汇报</div></div>
+<div class="face back"><div class="tags">新主管 · 头几周</div><h3>一页纸汇报</h3><p>开会前一页写清进度、卡点和需要的帮助。</p>
+</div>
+</div></div><div class="flip" data-doc="linkedin-check" style="--accent:#c2544a;--c1:rgba(245,228,227,0.72);--c2:rgba(239,209,206,0.72)">
+<div class="flip-inner">
+<div class="face front"><div class="short">资料对照</div></div>
+<div class="face back"><div class="tags">10 条招聘 · 对照 LinkedIn</div><h3>资料对照 · 岗位都在要，资料没写</h3><p>拿反复出现的技能对照资料，只补做过没写的。</p>
+</div>
+</div></div></div>
+</section>
 <div class="columns">
 <section class="col" style="--c:#8a6fc9">
 <div class="col-head" style="grid-column:1;grid-row:1"><span class="no">01</span><span class="nm">市场方向</span><span class="en">Marketing</span></div>
@@ -240,7 +276,11 @@ background:rgba(255,255,255,.45);backdrop-filter:blur(14px);-webkit-backdrop-fil
     'supplier-map': { url: './works/supplier-map/', title: '供应商资源地图与准入评估', pdf: './works/supplier-map/', accent: '#a8741a', img: './works/supplier-map/preview.jpg' },
     'workflow-agent': { url: './works/workflow-agent/', title: 'Workflow & AI Agent Demo', pdf: './works/workflow-agent/embodied-workflow-agent.zip', accent: '#7a5ba6', img: './works/workflow-agent/preview.jpg' },
     'douyin-report': { url: './portfolio/douyin-report/', title: '2026抖音餐饮线上化生态洞察报告', pdf: './portfolio/douyin-report/douyin-catering-report.pdf', accent: '#a8741a', img: './portfolio/douyin-report/preview.jpg' },
-    'wishlist': { url: 'assets/wishlist/', title: '想做但没时间做的事 · 总清单', pdf: 'assets/wishlist/wishlist.md', accent: '#c96f9a', img: 'assets/wishlist/preview.jpg' }
+    'wishlist': { url: 'assets/wishlist/', title: '想做但没时间做的事 · 总清单', pdf: 'assets/wishlist/wishlist.md', accent: '#c96f9a', img: 'assets/wishlist/preview.jpg' },
+    'first-steps': { url: './works/first-steps/', title: '新工作第一步 · 一页纸', pdf: './works/first-steps/', accent: '#c2544a' },
+    'wemd': { url: './works/wemd/', title: '公众号排版 · WeMD', pdf: './works/wemd/', accent: '#c2544a' },
+    'one-page-report': { url: './works/one-page-report/', title: '一页纸汇报', pdf: './works/one-page-report/', accent: '#c2544a' },
+    'linkedin-check': { url: './works/linkedin-check/', title: '资料对照 · 岗位都在要，资料没写', pdf: './works/linkedin-check/', accent: '#c2544a' }
   };
   var shell = document.getElementById('shell');
   var frame = document.getElementById('viewerFrame');
