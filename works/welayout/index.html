@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeLayout · Word 转公众号排版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#1e2a32;font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 52px}
+h1{text-align:center;font-size:28px;font-style:italic;margin:0 0 8px;letter-spacing:3px}
+.sub{text-align:center;color:#8a927f;font-style:italic;margin:0 0 28px}
+.card{background:rgba(255,255,255,.92);border:1px solid #e7dfd2;border-radius:18px;padding:24px 28px;box-shadow:0 10px 24px rgba(60,70,66,.08);margin-bottom:16px}
+.card h2{text-align:center;font-size:17px;font-style:italic;margin:0 0 14px;color:#c2544a;letter-spacing:2px}
+p,li{line-height:1.9;font-size:15px}
+ul,ol{margin:0;padding-left:22px}
+code{background:#f3ecdd;border-radius:6px;padding:1px 7px;font-size:13.5px}
+.link{text-align:center}
+.link a{display:inline-block;text-decoration:none;font-weight:700;color:#fff;background:#c2544a;border-radius:999px;padding:9px 26px;font-size:14px;margin:0 6px}
+</style></head><body><main>
+<h1>WeLayout</h1>
+<p class="sub">Word 稿不用重排 · 一键排成公众号格式</p>
+<section class="card"><h2>这是什么</h2>
+<p>WeLayout 能把 Word 的 .docx 稿和 Markdown 稿，直接排成能粘进公众号编辑器的格式。Word 里的标题、列表编号、表格、脚注、超链接都能读出来，排的时候就避开公众号编辑器会改写的写法，所以表格和列表粘过去不容易走样；外链自动转成文末参考链接，稿子里的本机图片会列成待上传清单，粘贴版里留好占位。</p>
+<p>排版全在本机算完，不经过模型，文章不会被发出去。预览没问题，一键复制，粘进公众号后台就能发。</p>
+</section>
+<section class="card"><h2>怎么用</h2>
+<ol>
+<li>本机页面：粘贴 Markdown，或打开 .md / .docx 文件</li>
+<li>看右侧预览，顺手过一遍它按公众号规则做的检查</li>
+<li>点「复制到公众号」，粘贴到公众号后台；也可以下载成 .html 文件</li>
+<li>图片按它列的清单，在公众号后台手动上传到占位处</li>
+</ol>
+<p>注意一个门槛：本机页面没有 Pro 时只能免费排 2 篇自己的稿件（不用登录，同一篇两小时内反复排算同一次），排新的稿件需要 Pro。先拿两篇真稿子试，顺手了再决定要不要付费。</p>
+<p>也能装进 AI 编程工具里用，Claude Code、Codex、Cursor 里跑 <code>npx -y wechat-markdown-article-format-welayout-mcp@latest install</code> 就装上了，之后让 AI 直接调用它排版。</p>
+</section>
+<section class="card"><h2>和公众号排版（WeMD）的区别</h2>
+<p>两个工具接的稿子不一样。WeMD 是自己用 Markdown 写公众号时用的，打开网页写、复制过去；WeLayout 接的是现成的稿子，尤其是 Word 稿。</p>
+<p>入职后写公众号，自己起草的稿子用 WeMD 就够；要是领导或同事甩过来一份 Word 稿让你发，别在微信后台手动重排一遍，丢给 WeLayout 转，表格和列表保得住，省下的时间拿去改内容。</p>
+</section>
+<section class="card link"><h2>工具链接</h2>
+<p><a href="https://github.com/gifts1912/wechat-markdown-article-format-welayout" target="_blank" rel="noopener">WeLayout · GitHub</a><a href="https://zhiyuanv.com/welayout.html" target="_blank" rel="noopener">产品页</a></p>
+</section>
+</main></body></html>
