@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国内 GEO 查 · geo-check-cn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#1e2a32;font-family:Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif}
+main{max-width:760px;margin:0 auto;padding:44px 22px 52px}
+h1{text-align:center;font-size:28px;font-style:italic;margin:0 0 8px;letter-spacing:3px}
+.sub{text-align:center;color:#8a927f;font-style:italic;margin:0 0 28px}
+.card{background:rgba(255,255,255,.92);border:1px solid #e7dfd2;border-radius:18px;padding:24px 28px;box-shadow:0 10px 24px rgba(60,70,66,.08);margin-bottom:16px}
+.card h2{text-align:center;font-size:17px;font-style:italic;margin:0 0 14px;color:#c2544a;letter-spacing:2px}
+p,li{line-height:1.9;font-size:15px}
+ul,ol{margin:0;padding-left:22px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f3ecdd;border-radius:6px;padding:1px 6px}
+pre{background:#2b2b28;color:#f5efe2;border-radius:12px;padding:14px 18px;overflow-x:auto;line-height:1.8}
+pre code{background:none;color:inherit;padding:0}
+.link{text-align:center}
+.link a{display:inline-block;text-decoration:none;font-weight:700;color:#fff;background:#c2544a;border-radius:999px;padding:9px 26px;font-size:14px}
+</style></head><body><main>
+<h1>国内 GEO 查</h1>
+<p class="sub">geo-check-cn · 查国内四家 AI 能不能读到你的网页</p>
+<section class="card"><h2>这是什么</h2>
+<p>geo-check-cn 是一个免费开源的单页体检工具，2026 年 12 月 28 日新建。不用注册、不用 API 密钥，输入一个网址，它就查国内四家 AI 的抓取程序能不能进你的页面、能不能从页面里提取出答案、有没有足够的引用信号，最后给一份按优先级排好的中文修复清单。它只读不改，不会动你的网站。</p>
+<p>查的四家是：豆包（抓取程序叫 Bytespider）、腾讯元宝（YuanbaoBot）、Kimi（KimiBot）、DeepSeek（DeepSeekBot）。打分满分 100，分三块：抓取能不能进门 40 分、内容能不能被提取成答案 35 分、会不会被引用 25 分。</p>
+</section>
+<section class="card"><h2>怎么用</h2>
+<p>需要 Node.js 18 以上。从 GitHub 或官方下载页拿到源码包，解压后不用安装，直接运行（<code>--lang zh</code> 是让报告出中文）：</p>
+<pre><code>node bin/geo-check.js https://your-site.com --lang zh</code></pre>
+<p>也可以装离线包，装完命令变成 <code>geo-check</code>：</p>
+<pre><code>npm install -g ./geo-check-cn-0.1.0.tgz
+geo-check https://your-site.com --lang zh</code></pre>
+</section>
+<section class="card"><h2>--fix 生成什么</h2>
+<p>命令后面加 <code>--fix</code>，它会在当前目录生成一个 <code>geo-check-fix</code> 文件夹，里面是填好占位内容就能拿去部署的模板：</p>
+<ul>
+<li><code>robots-snippet.txt</code>：robots.txt 是网站门口的告示牌，告诉各家抓取程序能不能进、能进哪些页面。这个片段是把被拦住的国内 AI 抓取程序放行的写法，合并进网站的 robots.txt 里。</li>
+<li><code>llms.txt</code>：给 AI 看的站点说明书，一页写清公司是做什么的、关键页面在哪、关键事实是什么，AI 读网站时先看它，省得自己乱猜。</li>
+<li><code>jsonld-organization.json</code> 和 <code>jsonld-faq.json</code>：JSON-LD 结构化数据，就是把公司信息、常见问答按 AI 能直接读懂的格式写好嵌进页面，AI 引用时不用从正文里硬抠。</li>
+<li><code>README-FIX.md</code>：合并顺序和优先修复清单，照着一步步做。</li>
+</ul>
+<p>它只生成模板，不会自动改网站。填好占位内容、部署上去，再跑一次体检看分数涨没涨。</p>
+</section>
+<section class="card"><h2>对搭官网的用处</h2>
+<ul>
+<li>官网页面上线前先查一遍：国内四家 AI 到底读不读得到，别等上线几个月才发现一直被 robots.txt 拦在门外</li>
+<li>照着按优先级排好的修复清单逐条修，先修最挡路的</li>
+<li>--fix 生成的三个文件正好是新站最容易漏的：放行规则、AI 站点说明书、结构化数据，一次补齐</li>
+<li>改完再跑一次，前后分数对比能直接写进汇报里</li>
+</ul>
+</section>
+<section class="card link"><h2>工具链接</h2>
+<p><a href="https://github.com/apollozhg/geo-check-cn" target="_blank" rel="noopener">geo-check-cn · GitHub</a></p>
+</section>
+</main></body></html>
